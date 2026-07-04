@@ -2,16 +2,24 @@
 
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { categoryLabels, projects, type Project } from '@/data/projects';
 import { BlurText } from '@/components/interactive/BlurText';
-import { ScrollReveal } from '@/components/interactive/ScrollReveal';
 import { AnimatedList } from '@/components/interactive/AnimatedList';
 import { ReflectiveCard } from '@/components/interactive/ReflectiveCard';
 import { FadeContent } from '@/components/interactive/FadeContent';
 import { ProjectsParticles } from '@/components/interactive/ProjectsParticles';
 
-const semesterOrder = ['Semester 6', 'Semester 5', 'Semester 4', 'Semester 3', 'Semester 2', 'Semester 1', 'Additional'];
+const semesterOrder = [
+  'Semester 6',
+  'Semester 5',
+  'Semester 4',
+  'Semester 3',
+  'Semester 2',
+  'Semester 1',
+  'Additional',
+];
 
 const groupedProjects = semesterOrder
   .map((semester) => ({
@@ -32,7 +40,7 @@ function ProjectRow({ project }: { project: Project }) {
           View Details <ArrowRight size={14} aria-hidden className="ml-2 inline" />
         </Link>
       </div>
-      
+
       <div className="all-project-card-body">
         <p>{project.description}</p>
         <ul className="mt-2 list-inside list-disc space-y-1" style={{ color: 'var(--muted)' }}>
@@ -44,7 +52,9 @@ function ProjectRow({ project }: { project: Project }) {
 
       <div className="all-project-card-footer">
         <div className="tag-list">
-          {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+          {project.tech.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
         </div>
       </div>
     </ReflectiveCard>
@@ -54,20 +64,22 @@ function ProjectRow({ project }: { project: Project }) {
 export default function ProjectsPage() {
   return (
     <main className="site-shell relative min-h-screen">
+      {/* Fixed particle background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-black">
-        <ProjectsParticles 
-          particleColors={['#ffffff', '#a1a1aa', '#71717a']} 
-          particleCount={3500} 
-          particleSpread={8} 
-          speed={0.03} 
-          particleBaseSize={200} 
-          alphaParticles={true} 
-          disableRotation={false} 
+        <ProjectsParticles
+          particleColors={['#ffffff', '#a1a1aa', '#71717a']}
+          particleCount={3500}
+          particleSpread={8}
+          speed={0.03}
+          particleBaseSize={200}
+          alphaParticles={true}
+          disableRotation={false}
           cameraDistance={15}
         />
       </div>
       <SiteNav />
 
+      {/* Hero section */}
       <section className="projects-hero section-container relative z-10 pt-20 md:pt-0">
         <Link href="/" className="back-link">
           <ArrowLeft size={16} aria-hidden /> Back to home
@@ -89,17 +101,39 @@ export default function ProjectsPage() {
         </FadeContent>
       </section>
 
+      {/* Project archive — sticky sidebar + scrolling cards */}
       <section className="section-container project-archive relative z-10">
         {groupedProjects.map((group) => (
-          <div key={group.semester} id={group.semester.toLowerCase().replaceAll(' ', '-')} className="project-group">
-            <ScrollReveal className="project-group-heading">
-              <div>
+          <div
+            key={group.semester}
+            id={group.semester.toLowerCase().replaceAll(' ', '-')}
+            className="project-group"
+          >
+            {/*
+              Sticky heading column.
+              IMPORTANT: No overflow:hidden ancestor allowed here — it breaks position:sticky.
+              We use a plain motion.div (no ScrollReveal) for the entrance animation.
+            */}
+            <div className="project-group-heading">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+              >
                 <p className="eyebrow">{group.semester}</p>
-                <h2>{group.items.length} {group.items.length === 1 ? 'project' : 'projects'}</h2>
-              </div>
-            </ScrollReveal>
+                <h2>
+                  {group.items.length}{' '}
+                  {group.items.length === 1 ? 'project' : 'projects'}
+                </h2>
+              </motion.div>
+            </div>
+
+            {/* Scrolling cards column */}
             <AnimatedList className="all-project-list">
-              {group.items.map((project) => <ProjectRow key={project.slug} project={project} />)}
+              {group.items.map((project) => (
+                <ProjectRow key={project.slug} project={project} />
+              ))}
             </AnimatedList>
           </div>
         ))}

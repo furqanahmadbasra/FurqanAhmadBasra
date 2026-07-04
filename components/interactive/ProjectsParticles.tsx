@@ -216,6 +216,18 @@ export function ProjectsParticles({
     let lastTime = performance.now();
     let elapsed = 0;
 
+    // Scroll parallax variables
+    let targetScrollProgress = 0;
+    let currentScrollProgress = 0;
+
+    const handleScroll = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      targetScrollProgress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
     const update = (t: number) => {
       animationFrameId = requestAnimationFrame(update);
       const delta = t - lastTime;
@@ -224,9 +236,17 @@ export function ProjectsParticles({
 
       program.uniforms.uTime.value = elapsed * 0.001;
 
+      // Smoothly interpolate scroll progress
+      currentScrollProgress += (targetScrollProgress - currentScrollProgress) * 0.08;
+
+      // Translate camera Y to create a 3D vertical parallax shift
+      const rangeY = resolvedSpread * 0.45;
+      camera.position.y = (0.5 - currentScrollProgress) * rangeY;
+
       if (!disableRotation) {
         particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
-        particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
+        // Shift rotation on Y axis slightly based on scroll direction/depth
+        particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15 + (currentScrollProgress - 0.5) * 0.6;
         particles.rotation.z += 0.01 * speed;
       }
 
@@ -237,6 +257,7 @@ export function ProjectsParticles({
 
     return () => {
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', handleScroll);
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
