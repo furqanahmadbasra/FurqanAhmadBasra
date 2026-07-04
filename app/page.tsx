@@ -85,8 +85,8 @@ export default function Home() {
           </FadeContent>
         </div>
 
-        {/* Lanyard card — visible on desktop only, sits above particle layer */}
-        <div className="hidden lg:block w-full h-full" style={{ minHeight: 520, position: 'relative', zIndex: 10 }}>
+        {/* Lanyard card — visible on all screen sizes with responsive height */}
+        <div className="lanyard-container" style={{ position: 'relative', zIndex: 10 }}>
           <LanyardCard
             imageSrc="/your_picture.jpeg"
             gravity={40}

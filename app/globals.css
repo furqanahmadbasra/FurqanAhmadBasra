@@ -133,6 +133,25 @@ select {
   z-index: 1;
 }
 
+/* Lanyard card container — responsive height at every breakpoint */
+.lanyard-container {
+  width: 100%;
+  height: 520px;        /* Desktop: tall enough for card to swing freely */
+}
+
+@media (max-width: 980px) {
+  .lanyard-container {
+    height: 400px;      /* Tablet: comfortable below the hero text */
+  }
+}
+
+@media (max-width: 680px) {
+  .lanyard-container {
+    height: 320px;      /* Mobile: compact but fully usable */
+  }
+}
+
+
 .hero-copy h1,
 .projects-hero h1,
 .section-heading h2,

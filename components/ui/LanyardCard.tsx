@@ -107,6 +107,14 @@ interface BandProps {
   height: number;
 }
 
+// ---------------------------------------------------------------------------
+// Rope stretch constants — defined at module scope to avoid per-frame allocation
+// ---------------------------------------------------------------------------
+/** Maximum world-space distance the card can be pulled from the fixed anchor. */
+const MAX_ROPE_LENGTH = 4.5;
+/** World position of the fixed anchor (group y=4, RigidBody at local [0,0,0]). */
+const ANCHOR_POS = new THREE.Vector3(0, 4, 0);
+
 function Band({
   cardImageSrc,
   cardColor,
@@ -129,6 +137,9 @@ function Band({
   const ang = new THREE.Vector3();
   const rot = new THREE.Vector3();
   const dir = new THREE.Vector3();
+  // Pre-allocated vectors for drag-clamping (avoids GC pressure in useFrame)
+  const desired = new THREE.Vector3();
+  const fromAnchor = new THREE.Vector3();
 
   const segmentProps = {
     type: 'dynamic' as const,
@@ -220,11 +231,26 @@ function Band({
         .unproject(state.camera);
       dir.copy(vec).sub(state.camera.position).normalize();
       vec.add(dir.multiplyScalar(state.camera.position.length()));
+
+      // Desired card world position (after subtracting grab offset)
+      desired.set(
+        vec.x - (dragged as THREE.Vector3).x,
+        vec.y - (dragged as THREE.Vector3).y,
+        vec.z - (dragged as THREE.Vector3).z,
+      );
+
+      // Clamp to MAX_ROPE_LENGTH from the anchor point
+      fromAnchor.copy(desired).sub(ANCHOR_POS);
+      if (fromAnchor.length() > MAX_ROPE_LENGTH) {
+        fromAnchor.setLength(MAX_ROPE_LENGTH);
+        desired.copy(ANCHOR_POS).add(fromAnchor);
+      }
+
       [card, j1, j2, j3, fixed].forEach((r) => r.current?.wakeUp());
       card.current?.setNextKinematicTranslation({
-        x: vec.x - (dragged as THREE.Vector3).x,
-        y: vec.y - (dragged as THREE.Vector3).y,
-        z: vec.z - (dragged as THREE.Vector3).z,
+        x: desired.x,
+        y: desired.y,
+        z: desired.z,
       });
     }
 
