@@ -1,51 +1,119 @@
-'use client';
+"use client";
 
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 const LanyardCard = dynamic(
-  () => import('@/components/ui/LanyardCard').then((m) => m.LanyardCard),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[460px] sm:h-[520px] flex items-center justify-center">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-white/40">
-          Initializing 3D Lanyard Physics…
-        </span>
-      </div>
-    ),
-  }
+  () => import("@/components/ui/LanyardCard").then((m) => m.LanyardCard),
+  { ssr: false },
 );
 
-export function LanyardCardClient() {
-  return (
-    <div className="relative w-full h-[460px] sm:h-[520px] select-none">
-      {/* Subtle top-edge fade so the lanyard strap emerges seamlessly from darkness */}
-      <div
-        className="w-full h-full"
-        style={{
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, black 8%, black 100%)',
-          maskImage:
-            'linear-gradient(to bottom, transparent 0%, black 8%, black 100%)',
-        }}
-      >
-        <LanyardCard
-          imageSrc="/portrait.webp"
-          clipColor="#EF5514"
-          cardColor="#0D0F15"
-          stringColor="#12151E"
-          gravity={40}
-          cameraDistance={20}
-          startPosition="right"
-          lightingIntensity={58}
-        />
-      </div>
+class GraphicsBoundary extends Component<
+  { children: ReactNode; onFailure: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFailure();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#07080B]/80 backdrop-blur-md">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A1AABD] whitespace-nowrap">
-          Drag &amp; Release ID Card · Physics Active
-        </span>
-      </div>
+export function LanyardCardClient() {
+  const host = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [allowed, setAllowed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [nudge, setNudge] = useState(0);
+  const onReady = useCallback(() => setReady(true), []);
+  useEffect(() => {
+    const element = host.current!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () =>
+      setAllowed(!motion.matches && Boolean(window.WebGL2RenderingContext));
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
+    observer.observe(element);
+    motion.addEventListener("change", syncMotion);
+    syncMotion();
+    const contextLost = (event: Event) => {
+      event.preventDefault();
+      setFailed(true);
+    };
+    element.addEventListener("webglcontextlost", contextLost, true);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", syncMotion);
+      element.removeEventListener("webglcontextlost", contextLost, true);
+    };
+  }, []);
+  const interactive = allowed && !failed;
+  const initialized = interactive && ready;
+  return (
+    <div
+      ref={host}
+      aria-label="Furqan’s lanyard"
+      className="relative h-[400px] w-full select-none sm:h-[480px]"
+    >
+      {!initialized && (
+        <div
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"
+          aria-hidden="true"
+        >
+          <div className="h-[32%] w-3 border-x border-[#828794] bg-[#363b46]" />
+          <div className="h-5 w-5 rounded-full border-[3px] border-[#ef935d]" />
+          <div className="w-[115px] rounded-lg border border-white/25 bg-[#181b23] p-2 sm:w-[142px]">
+            <Image
+              src="/portrait.webp"
+              width={130}
+              height={130}
+              alt=""
+              className="aspect-square w-full object-cover"
+            />
+            <p className="mb-0 mt-2 text-[11px] font-semibold text-white sm:text-xs">
+              Furqan Ahmad Basra
+            </p>
+          </div>
+        </div>
+      )}
+      {interactive && (
+        <div
+          className={
+            initialized ? "absolute inset-0" : "invisible absolute inset-0"
+          }
+        >
+          <GraphicsBoundary onFailure={() => setFailed(true)}>
+            <LanyardCard active={visible} nudge={nudge} onReady={onReady} />
+          </GraphicsBoundary>
+        </div>
+      )}
+      {initialized && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-1 flex items-center justify-center gap-3 text-xs text-[#A1AABD]">
+          <span>Drag the ID card</span>
+          <button
+            type="button"
+            className="pointer-events-auto rounded-md border border-white/25 px-3 py-2 hover:text-white focus-visible:outline"
+            onClick={() => setNudge((value) => value + 1)}
+          >
+            Swing card
+          </button>
+        </div>
+      )}
     </div>
   );
 }

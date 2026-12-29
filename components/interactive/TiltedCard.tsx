@@ -1,25 +1,38 @@
-'use client';
+"use client";
 
-import { useRef, useState, useEffect } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { useRef, useSyncExternalStore } from "react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 
+function subscribeToCompactLayout(onChange: () => void) {
+  const query = window.matchMedia(
+    "(max-width: 768px), (prefers-reduced-motion: reduce)",
+  );
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function isCompactLayout() {
+  return window.matchMedia(
+    "(max-width: 768px), (prefers-reduced-motion: reduce)",
+  ).matches;
+}
 export function TiltedCard({
   children,
-  className = '',
+  className = "",
 }: {
   children: React.ReactNode;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)');
-    setIsMobile(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
+  const isMobile = useSyncExternalStore(
+    subscribeToCompactLayout,
+    isCompactLayout,
+    () => true,
+  );
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -37,8 +50,8 @@ export function TiltedCard({
     const height = rect.height;
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
-    const xPct = (mouseX / width) - 0.5;
-    const yPct = (mouseY / height) - 0.5;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
     x.set(xPct);
     y.set(yPct);
   };
@@ -67,13 +80,13 @@ export function TiltedCard({
       style={{
         rotateX,
         rotateY,
-        transformStyle: 'preserve-3d',
+        transformStyle: "preserve-3d",
         perspective: 1000,
       }}
       className={className}
     >
-      <div 
-        style={{ transform: 'translateZ(20px)' }} 
+      <div
+        style={{ transform: "translateZ(20px)" }}
         className="h-full w-full bg-[var(--surface)] rounded-[inherit]"
       >
         {children}

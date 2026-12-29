@@ -320,7 +320,7 @@ export function Ferrofluid({
       }
     };
     if (mouseInteraction) {
-      canvas.addEventListener('pointermove', onPointerMove as any);
+      canvas.addEventListener('pointermove', onPointerMove);
     }
 
     const loop = (t: number) => {
@@ -352,7 +352,7 @@ export function Ferrofluid({
 
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      if (mouseInteraction) canvas.removeEventListener('pointermove', onPointerMove as any);
+      if (mouseInteraction) canvas.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
       if (canvas.parentElement === container) {
         container.removeChild(canvas);

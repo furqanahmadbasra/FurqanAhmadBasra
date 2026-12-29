@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef } from "react";
+import { useInView, useMotionValue, useSpring } from "framer-motion";
 
 export function CountUp({
   to,
   from = 0,
   duration = 2,
-  className = '',
-  suffix = '',
+  className = "",
+  suffix = "",
 }: {
   to: number;
   from?: number;
@@ -17,7 +17,7 @@ export function CountUp({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px' });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   const motionValue = useMotionValue(from);
   const springValue = useSpring(motionValue, {
     duration: duration * 1000,
@@ -31,12 +31,18 @@ export function CountUp({
   }, [inView, motionValue, to]);
 
   useEffect(() => {
-    return springValue.on('change', (latest) => {
+    return springValue.on("change", (latest) => {
       if (ref.current) {
-        ref.current.textContent = Intl.NumberFormat('en-US').format(Math.floor(latest)) + suffix;
+        ref.current.textContent =
+          Intl.NumberFormat("en-US").format(Math.floor(latest)) + suffix;
       }
     });
   }, [springValue, suffix]);
 
-  return <span ref={ref} className={className}>{from}{suffix}</span>;
+  return (
+    <span ref={ref} className={className}>
+      {from}
+      {suffix}
+    </span>
+  );
 }

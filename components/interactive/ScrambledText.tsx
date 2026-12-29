@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from "react";
 
 interface ScrambledTextProps {
   text: string;
@@ -11,7 +11,8 @@ interface ScrambledTextProps {
   className?: string;
 }
 
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*+-/[]{}<>';
+const chars =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*+-/[]{}<>";
 
 export function ScrambledText({
   text,
@@ -19,51 +20,50 @@ export function ScrambledText({
   delay = 0,
   scrambleCount = 3,
   triggerOnHover = false,
-  className = '',
+  className = "",
 }: ScrambledTextProps) {
   const [displayText, setDisplayText] = useState(text);
-  const [isAnimating, setIsAnimating] = useState(false);
+
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const startAnimation = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
+  const startAnimation = useCallback(() => {
+    if (timerRef.current) return;
 
     let iteration = 0;
-    if (timerRef.current) clearInterval(timerRef.current);
 
     timerRef.current = setInterval(() => {
-      setDisplayText((prev) =>
+      setDisplayText(
         text
-          .split('')
+          .split("")
           .map((char, index) => {
-            if (char === ' ') return ' ';
+            if (char === " ") return " ";
             if (index < iteration) {
               return text[index];
             }
             return chars[Math.floor(Math.random() * chars.length)];
           })
-          .join('')
+          .join(""),
       );
 
       if (iteration >= text.length) {
         if (timerRef.current) clearInterval(timerRef.current);
-        setIsAnimating(false);
+        timerRef.current = null;
       }
 
       iteration += 1 / scrambleCount;
     }, speed);
-  };
+  }, [text, speed, scrambleCount]);
 
   useEffect(() => {
-    if (!triggerOnHover) {
-      const startDelay = setTimeout(startAnimation, delay);
-      return () => clearTimeout(startDelay);
-    }
+    const startDelay = triggerOnHover
+      ? undefined
+      : setTimeout(startAnimation, delay);
     return () => {
+      clearTimeout(startDelay);
       if (timerRef.current) clearInterval(timerRef.current);
+      timerRef.current = null;
     };
-  }, [text, delay, triggerOnHover]);
+  }, [delay, startAnimation, triggerOnHover]);
 
   return (
     <span

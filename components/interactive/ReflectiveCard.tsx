@@ -1,17 +1,13 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState, type ComponentPropsWithoutRef } from "react";
+import { motion } from "framer-motion";
 
-export function ReflectiveCard({ 
-  children, 
-  className = '', 
+export function ReflectiveCard({
+  children,
+  className = "",
   ...props
-}: { 
-  children: React.ReactNode, 
-  className?: string,
-  [key: string]: any
-}) {
+}: ComponentPropsWithoutRef<"article"> & { children: React.ReactNode }) {
   const cardRef = useRef<HTMLElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
@@ -38,7 +34,9 @@ export function ReflectiveCard({
         }}
         animate={{ opacity: isHovering ? 1 : 0 }}
       />
-      <div className="relative z-10 h-full w-full flex flex-col">{children}</div>
+      <div className="relative z-10 h-full w-full flex flex-col">
+        {children}
+      </div>
     </article>
   );
 }
