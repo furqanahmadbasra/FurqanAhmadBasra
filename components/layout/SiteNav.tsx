@@ -1,130 +1,139 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
-type NavItem = {
-  label: string;
-  href: string;
-};
-
-const defaultItems: NavItem[] = [
+const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Project Filter', href: '/work' },
   { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Filter', href: '/work' },
+  { label: 'Lab', href: '/lab' },
   { label: 'Contact', href: '/contact' },
 ];
 
-interface SiteNavProps {
-  items?: NavItem[];
-}
+export function SiteNav() {
+  const pathname = usePathname();
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const isOpen = openPath === pathname;
 
-export function SiteNav({ items = defaultItems }: SiteNavProps) {
-  const { scrollY } = useScroll();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  
-  // Transform background blur and shadow based on scroll
-  // Dark surface color for brutalist dark mode ensures text remains visible
-  const backgroundY = useTransform(scrollY, [0, 50], ['rgba(17, 17, 17, 0)', 'rgba(17, 17, 17, 0.85)']);
-  const shadowY = useTransform(scrollY, [0, 50], ['0px 0px 0px rgba(0,0,0,0)', '0px 4px 20px rgba(0, 0, 0, 0.5)']);
-  const backdropBlur = useTransform(scrollY, [0, 50], ['blur(0px)', 'blur(16px)']);
-
-  // Prevent scrolling when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!isOpen) {
       document.body.style.overflow = '';
+      return;
     }
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenPath(null);
+    };
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
-  }, [isMobileMenuOpen]);
+  }, [isOpen]);
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href === '/work') return pathname === '/work' || pathname.startsWith('/work/');
+    return pathname === href;
+  };
 
   return (
-    <motion.header 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-[18px] left-0 right-0 z-[60] flex justify-center px-4"
-    >
-      <motion.div 
-        layout
-        transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-        style={isMobileMenuOpen ? {
-          background: 'var(--surface)',
-          boxShadow: '0px 8px 32px rgba(0, 0, 0, 0.4)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-        } : {
-          background: backgroundY,
-          boxShadow: shadowY,
-          backdropFilter: backdropBlur,
-          WebkitBackdropFilter: backdropBlur,
-        }}
-        className={`flex flex-col border border-[var(--line)] max-w-[800px] w-full overflow-hidden ${isMobileMenuOpen ? 'rounded-[24px]' : 'rounded-[32px]'}`}
-      >
-        <div className="flex items-center justify-between px-4 py-3 w-full">
-          <Link 
-            href="/" 
-            className="flex items-center justify-center w-10 h-10 bg-black text-white font-bold rounded-full text-sm hover:scale-105 transition-transform shadow-md" 
-            aria-label="Furqan Ahmad Basra home"
-            style={{ color: 'white' }}
-            onClick={() => setIsMobileMenuOpen(false)}
+    <header className="fixed top-4 left-0 right-0 z-[70] flex justify-center px-4 pointer-events-none">
+      <div className="pointer-events-auto w-full max-w-[820px] rounded-[24px] border border-white/12 bg-[#07080B]/88 backdrop-blur-xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.85)] overflow-hidden">
+        <div className="flex items-center justify-between px-3.5 py-2">
+          <Link
+            href="/"
+            aria-label="Furqan Ahmad Basra Home"
+            className="flex items-center gap-2.5 group pr-2"
+            onClick={() => setOpenPath(null)}
           >
-            FAB
+            <span className="size-8 rounded-lg bg-[#EF5514] text-white font-display font-bold text-xs flex items-center justify-center transition-transform duration-200 group-hover:rotate-6">
+              FB
+            </span>
+            <span className="hidden sm:block font-display text-sm font-semibold tracking-tight text-white">
+              Furqan Basra
+            </span>
           </Link>
-          
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-[var(--muted)] font-medium text-sm">
-            {items.map((item) => (
-              <Link 
-                key={`${item.href}-${item.label}`} 
-                href={item.href}
-                className="relative py-1 hover:text-[var(--ink)] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[var(--accent-strong)] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left"
-              >
-                {item.label}
-              </Link>
-            ))}
+
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] font-display font-medium transition-colors duration-150 ${
+                    active
+                      ? 'bg-[#120094] text-white font-semibold'
+                      : 'text-[#A1AABD] hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rounded-full bg-[#EF5514]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Mobile Menu Toggle Button */}
-          <button 
-            className="md:hidden flex items-center justify-center text-[var(--ink)] p-2 hover:bg-[var(--surface-soft)] rounded-full transition-colors"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+          <Link
+            href="/contact"
+            className="hidden md:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white text-[#07080B] font-display text-xs font-bold hover:bg-[#EF5514] hover:text-white transition-colors"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            Get in Touch
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setOpenPath(isOpen ? null : pathname)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            className="md:hidden size-9 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+          >
+            {isOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
           </button>
         </div>
 
-        {/* Mobile Menu Dropdown */}
-        {isMobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.2, delay: 0.1 }}
-            className="md:hidden flex flex-col items-start px-2 pb-4 w-full"
-          >
-            <div className="w-[calc(100%-32px)] mx-auto h-[1px] bg-[var(--line)] mb-2" />
-            <div className="flex flex-col w-full">
-              {items.map((item) => (
-                <Link 
-                  key={`${item.href}-${item.label}-mobile`}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-[var(--ink)] font-normal text-[1.05rem] hover:text-white hover:bg-[var(--surface-soft)] rounded-xl mx-2 px-4 py-3 transition-colors text-left"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </motion.div>
-    </motion.header>
+        <AnimatePresence>
+          {isOpen && (
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="md:hidden border-t border-white/10 px-3 pb-3.5 pt-2 flex flex-col gap-1"
+            >
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpenPath(null)}
+                    className={`px-4 py-2.5 rounded-xl font-display text-sm font-semibold flex items-center justify-between ${
+                      active ? 'bg-[#120094] text-white' : 'text-[#A1AABD] hover:bg-white/5 hover:text-white'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {active && <span className="size-2 rounded-full bg-[#EF5514]" aria-hidden="true" />}
+                  </Link>
+                );
+              })}
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
   );
 }

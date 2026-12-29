@@ -1,171 +1,212 @@
-'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
-import { certifications } from '@/data/certifications';
-import { experience } from '@/data/experience';
-import { skillModules } from '@/data/skills';
-import { BlurText } from '@/components/interactive/BlurText';
-import { ScrollReveal } from '@/components/interactive/ScrollReveal';
-import { TiltedCard } from '@/components/interactive/TiltedCard';
-import { AnimatedList } from '@/components/interactive/AnimatedList';
-import { FadeContent } from '@/components/interactive/FadeContent';
-import { Magnet } from '@/components/interactive/Magnet';
-import { ScrollingLine } from '@/components/interactive/ScrollingLine';
-
-const quickStats = [
-  { label: 'Location', value: 'Islamabad, Pakistan' },
-  { label: 'University', value: 'NUST' },
-  { label: 'CGPA', value: '3.16 / 4.00' },
-  { label: 'Focus', value: 'AI/ML, full-stack, systems' },
-];
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { RevealBlock } from '@/components/visuals/GsapChoreography';
+import { MiniIsoCube } from '@/components/visuals/KineticBoxes';
+import {
+  capabilityConstellations,
+  chaptersOfJourney,
+  craftSignals,
+} from '@/data/story';
 
 export default function AboutPage() {
   return (
-    <main className="site-shell relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-        <ScrollingLine />
-      </div>
+    <div className="canvas-shell band-dom">
       <SiteNav />
 
-      <section className="page-hero section-container">
-        <Link href="/" className="back-link">
-          <ArrowLeft size={16} aria-hidden /> Back to home
-        </Link>
-        <FadeContent yOffset={10}>
-          <p className="eyebrow">About</p>
-        </FadeContent>
-        <BlurText text="Engineer in progress, building across AI, web, and systems." />
-        <FadeContent delay={0.4}>
-          <p>
-            I am Furqan Ahmad Basra, a Computer Science student at NUST. My work moves between
-            practical AI systems, full-stack products, data-heavy applications, and lower-level
-            engineering projects such as search engines, compilers, and reliability simulators.
-          </p>
-        </FadeContent>
-      </section>
+      {/* =====================================================================
+          01. COMPACT STUDIO PORTRAIT & TECHNICAL IDENTITY
+          ===================================================================== */}
+      <section className="relative pt-32 pb-16 sm:pt-38 sm:pb-24 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 50% 45% at 80% 30%, rgba(18, 0, 148, 0.28), transparent 70%)',
+          }}
+        />
 
-      <section className="section-container about-grid content-section">
-        <div className="about-story">
-          <ScrollReveal>
-            <h2>How I work</h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <p>
-              I like projects where the interface, data model, backend, and algorithmic core all have
-              to fit together. That is why my portfolio includes RAG systems, real-time collaboration,
-              ML analytics, custom indexing, compiler construction, and operating-system simulations.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <p>
-              I care about clean implementation, readable UI, and proof that a system works. The best
-              projects in this portfolio are not only demos; they show how I think through tradeoffs,
-              performance, reliability, and user experience.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.3}>
-            <div className="about-callout">
-              <GraduationCap size={20} aria-hidden />
-              <span>BS Computer Science at National University of Sciences and Technology, 2023 to present.</span>
+        <div className="frame relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2.5">
+              <MiniIsoCube />
+              <span className="micro-accent">Profile · NUST Islamabad</span>
             </div>
-          </ScrollReveal>
-        </div>
-        <FadeContent delay={0.3}>
-          <aside className="profile-panel">
-            <p className="panel-label">Profile</p>
-            <div className="profile-facts">
-              {quickStats.map((item) => (
-                <div key={item.label}>
-                  <span>{item.label}</span>
-                  <strong>{item.value}</strong>
+
+            <h1 className="display-giant text-[clamp(2.4rem,5.4vw,4.4rem)] m-0">
+              Connecting low-level systems rigor with{' '}
+              <span className="text-[#EF5514]">applied intelligence</span>.
+            </h1>
+
+            <p className="text-base sm:text-lg text-[#A1AABD] leading-relaxed max-w-[56ch] m-0">
+              I am Furqan Ahmad Basra, a final-year Computer Science undergraduate at NUST Islamabad. My engineering work spans quantized edge inference, contrastive retrieval pipelines, lock-free distributed canvases, and multi-pass compiler design.
+            </p>
+
+            <p className="text-sm sm:text-base text-[#A1AABD] leading-relaxed max-w-[56ch] m-0">
+              Rather than treating models, databases, and user interfaces as isolated silos, I focus on end-to-end system coherence—where data representation, memory layout, and interactive clarity reinforce one another.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[340px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/12 bg-[#0D0F15] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+              <Image
+                src="/portrait.webp"
+                alt="Furqan Ahmad Basra"
+                fill
+                sizes="(max-width: 1024px) 340px, 340px"
+                className="object-cover object-top"
+                priority
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07080B]/35 via-transparent to-[#07080B]"
+              />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <div>
+                  <span className="font-display font-bold text-sm text-white block">
+                    Furqan Ahmad Basra
+                  </span>
+                  <span className="font-mono text-[11px] text-[#A1AABD]">
+                    B.S. Computer Science · NUST
+                  </span>
                 </div>
-              ))}
+                <span className="size-2.5 rounded-sm bg-[#EF5514]" aria-hidden="true" />
+              </div>
             </div>
-            <div className="panel-divider" />
-            <p className="panel-text">
-              <MapPin size={16} aria-hidden /> Open to internships, junior software roles, and meaningful AI/full-stack collaborations.
-            </p>
-          </aside>
-        </FadeContent>
+          </div>
+        </div>
       </section>
 
-      <section id="skills" className="section-container content-section split-section">
-        <div className="section-heading sticky-heading">
-          <ScrollReveal>
-            <p className="eyebrow">Skills</p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h2>Technical range with a product mindset</h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <p>These are the skill areas behind the projects, grouped into practical engineering modules.</p>
-          </ScrollReveal>
+      {/* =====================================================================
+          02. APPLIED PRACTICE & ENVIRONMENTS
+          ===================================================================== */}
+      <section className="band-sec py-18 sm:py-24">
+        <div className="frame">
+          <RevealBlock className="mb-10">
+            <span className="micro-accent block mb-2">Experience &amp; Practice</span>
+            <h2 className="display-lg text-[clamp(1.9rem,3.6vw,2.8rem)] m-0">
+              Environments where these systems ship
+            </h2>
+          </RevealBlock>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {craftSignals.map((sig, i) => (
+              <article
+                key={sig.role}
+                className="rounded-2xl border border-white/12 bg-[#080A10]/85 p-6 flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#A1AABD]">
+                    <span>{sig.place}</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-white">
+                      {sig.time}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-white m-0">
+                    {sig.role}
+                  </h3>
+                  <p className="text-sm text-[#A1AABD] leading-relaxed m-0">
+                    {sig.line}
+                  </p>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className={`h-1 w-12 rounded-full ${
+                    i === 0 ? 'bg-[#EF5514]' : i === 1 ? 'bg-[#3A2AEB]' : 'bg-white'
+                  }`}
+                />
+              </article>
+            ))}
+          </div>
         </div>
-        <AnimatedList className="skills-grid">
-          {skillModules.map((module) => (
-            <TiltedCard key={module.id} className="skill-card-clean">
-              <h3>{module.title.replaceAll('_', ' ').replace('&', ' & ')}</h3>
-              <div className="tag-list">
-                {module.skills.map((skill) => <span key={skill}>{skill}</span>)}
+      </section>
+
+      {/* =====================================================================
+          03. FOUR-STAGE PROGRESSION
+          ===================================================================== */}
+      <section className="band-dom py-18 sm:py-24">
+        <div className="frame">
+          <RevealBlock className="mb-10">
+            <span className="micro-accent block mb-2">Progression</span>
+            <h2 className="display-lg text-[clamp(1.9rem,3.6vw,2.8rem)] m-0">
+              Technical evolution across layers
+            </h2>
+          </RevealBlock>
+
+          <div className="divide-y divide-white/10 border-y border-white/10">
+            {chaptersOfJourney.map((ch, i) => (
+              <div
+                key={ch.period}
+                className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+              >
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <span className="font-mono text-xs text-[#EF5514]">0{i + 1}</span>
+                  <span className="micro-index text-white/75">{ch.period}</span>
+                </div>
+                <div className="md:col-span-4">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-white m-0">
+                    {ch.heading}
+                  </h3>
+                </div>
+                <div className="md:col-span-5">
+                  <p className="text-sm text-[#A1AABD] leading-relaxed m-0">
+                    {ch.note}
+                  </p>
+                </div>
               </div>
-            </TiltedCard>
-          ))}
-        </AnimatedList>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="section-container content-section">
-        <div className="section-heading">
-          <ScrollReveal>
-            <p className="eyebrow">Experience</p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h2>Education, internship, and client work</h2>
-          </ScrollReveal>
-        </div>
-        <AnimatedList className="timeline-clean">
-          {experience.map((entry) => (
-            <article key={entry.id} className="timeline-item-clean">
-              <div>
-                <span>{entry.timestamp}</span>
-                <h3>{entry.title}</h3>
-                <p>{entry.organization}</p>
+      {/* =====================================================================
+          04. TECHNICAL STACK MATRIX
+          ===================================================================== */}
+      <section className="band-dom-lift py-18 sm:py-24 rule-top">
+        <div className="frame">
+          <RevealBlock className="mb-10">
+            <span className="micro-accent block mb-2">Technical Inventory</span>
+            <h2 className="display-lg text-[clamp(1.9rem,3.6vw,2.8rem)] m-0">
+              Core languages, runtimes &amp; toolchains
+            </h2>
+          </RevealBlock>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {capabilityConstellations.map((group) => (
+              <div key={group.name} className="panel-obsidian rounded-2xl p-6">
+                <h3 className="font-display font-bold text-base text-white m-0 mb-4 flex items-center gap-2">
+                  <span className="size-2 rounded-sm bg-[#EF5514]" aria-hidden="true" />
+                  {group.name}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 rounded-lg border border-white/10 bg-white/[0.03] font-mono text-xs text-[#E2E8F0]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <ul>
-                {entry.details.map((detail) => <li key={detail}>{detail}</li>)}
-              </ul>
-            </article>
-          ))}
-        </AnimatedList>
-      </section>
+            ))}
+          </div>
 
-      <section className="section-container content-section credentials-section">
-        <div className="section-heading">
-          <ScrollReveal>
-            <p className="eyebrow">Certifications</p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h2>Structured learning</h2>
-          </ScrollReveal>
+          <div className="mt-12 flex flex-wrap gap-3.5">
+            <Link href="/projects" className="btn-vermilion">
+              Explore Archive <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/contact" className="btn-outline">
+              Contact <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        <AnimatedList className="credentials-grid">
-          {certifications.map((cert) => (
-            <article key={cert.title} className="credential-card">
-              <h3>{cert.title}</h3>
-              <p>{cert.issuer} - {cert.platform}</p>
-            </article>
-          ))}
-        </AnimatedList>
       </section>
 
-      <section className="section-container page-bottom-cta">
-        <Magnet strength={0.15} className="w-full md:w-auto">
-          <Link href="/projects" className="button-primary w-full justify-center md:w-auto">
-            See all projects <ArrowRight size={17} aria-hidden />
-          </Link>
-        </Magnet>
-      </section>
-    </main>
+      <SiteFooter />
+    </div>
   );
 }

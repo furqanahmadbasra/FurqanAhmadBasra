@@ -1,30 +1,52 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { CustomCursor } from "@/components/interactive/CustomCursor";
 import { ClickSpark } from "@/components/interactive/ClickSpark";
 import { SmoothScroller } from "@/components/layout/SmoothScroller";
 import "./globals.css";
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#07080B",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Furqan Ahmad Basra | AI/ML and Full-Stack Developer",
+  metadataBase: new URL("https://furqanahmadbasra.vercel.app"),
+  title: {
+    default: "Furqan Ahmad Basra — Applied AI, Distributed Systems & Compilers",
+    template: "%s · Furqan Ahmad Basra",
+  },
   description:
-    "Clean portfolio for Furqan Ahmad Basra, a NUST computer science student building AI/ML, full-stack, search, compiler, and systems projects.",
-  keywords: [
-    "Furqan Ahmad Basra",
-    "AI engineer",
-    "ML engineer",
-    "full-stack developer",
-    "portfolio",
-    "RAG",
-    "NLP",
-    "search engine",
-    "systems engineering",
-    "Next.js",
-    "React",
-  ],
+    "Engineering portfolio of Furqan Ahmad Basra — quantized edge intelligence, low-latency retrieval architectures, CRDT distributed systems, and compiler toolchains.",
   authors: [{ name: "Furqan Ahmad Basra" }],
   openGraph: {
-    title: "Furqan Ahmad Basra | Portfolio",
-    description: "AI/ML, full-stack, and systems engineering projects.",
+    title: "Furqan Ahmad Basra — Applied AI & Systems Engineering",
+    description:
+      "Quantized edge intelligence, low-latency retrieval architectures, CRDT distributed systems, and compiler toolchains.",
+    url: "https://furqanahmadbasra.vercel.app",
+    siteName: "Furqan Ahmad Basra",
     type: "website",
   },
 };
@@ -35,12 +57,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body suppressHydrationWarning>
+        <a href="#main-canvas" className="skip-link">
+          Skip to content
+        </a>
         <SmoothScroller />
         <CustomCursor />
         <ClickSpark />
-        {children}
+        <div id="main-canvas">{children}</div>
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Canvas, extend, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, extend, useFrame, type ThreeEvent } from '@react-three/fiber';
 import {
   useGLTF,
   useTexture,
@@ -12,6 +12,7 @@ import {
   BallCollider,
   CuboidCollider,
   Physics,
+  RapierRigidBody,
   RigidBody,
   useRopeJoint,
   useSphericalJoint,
@@ -127,11 +128,12 @@ function Band({
 }: BandProps) {
   const band = useRef<THREE.Mesh>(null!);
   const materialRef = useRef<MeshLineMaterial>(null!);
-  const fixed = useRef<any>(null!);
-  const j1 = useRef<any>(null!);
-  const j2 = useRef<any>(null!);
-  const j3 = useRef<any>(null!);
-  const card = useRef<any>(null!);
+  type LerpedBody = RapierRigidBody & { lerped?: THREE.Vector3 };
+  const fixed = useRef<RapierRigidBody>(null!);
+  const j1 = useRef<LerpedBody>(null!);
+  const j2 = useRef<LerpedBody>(null!);
+  const j3 = useRef<RapierRigidBody>(null!);
+  const card = useRef<RapierRigidBody>(null!);
 
   const vec = new THREE.Vector3();
   const ang = new THREE.Vector3();
@@ -149,7 +151,9 @@ function Band({
     linearDamping: 4,
   };
 
-  const { nodes, materials } = useGLTF(CARD_GLB_URL) as any;
+  const { nodes } = useGLTF(CARD_GLB_URL) as unknown as {
+    nodes: Record<string, THREE.Mesh>;
+  };
 
   // Load string texture
   const [stringTexture, setStringTexture] = useState<THREE.Texture | null>(null);
@@ -174,7 +178,7 @@ function Band({
   // Update rope material reactively
   useEffect(() => {
     if (!materialRef.current) return;
-    const mat = materialRef.current as any;
+    const mat = materialRef.current as unknown as Record<string, unknown>;
     mat.color = new THREE.Color(stringTexture ? '#FFFFFF' : stringColor);
     mat.depthTest = false;
     mat.resolution = new THREE.Vector2(width, height);
@@ -194,15 +198,16 @@ function Band({
   }, [cardTexture]);
 
   // Catmull-Rom curve for the rope
-  const [curve] = useState(
-    () =>
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(),
-        new THREE.Vector3(),
-        new THREE.Vector3(),
-        new THREE.Vector3(),
-      ])
-  );
+  const [curve] = useState(() => {
+    const c = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(),
+      new THREE.Vector3(),
+      new THREE.Vector3(),
+      new THREE.Vector3(),
+    ]);
+    c.curveType = 'chordal';
+    return c;
+  });
 
   const [dragged, setDragged] = useState<THREE.Vector3 | false>(false);
   const [hovered, setHovered] = useState(false);
@@ -269,18 +274,17 @@ function Band({
       });
 
       curve.points[0].copy(j3.current.translation());
-      curve.points[1].copy(j2.current.lerped);
-      curve.points[2].copy(j1.current.lerped);
+      curve.points[1].copy(j2.current.lerped ?? j2.current.translation());
+      curve.points[2].copy(j1.current.lerped ?? j1.current.translation());
       curve.points[3].copy(fixed.current.translation());
       (band.current.geometry as MeshLineGeometry).setPoints(curve.getPoints(32));
 
       ang.copy(card.current.angvel());
       rot.copy(card.current.rotation() as unknown as THREE.Vector3);
-      card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z });
+      card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z }, true);
     }
   });
 
-  curve.curveType = 'chordal';
   const [cardX, cardY] = cardStartPosition;
 
   return (
@@ -311,15 +315,15 @@ function Band({
             position={[0, -1.2, -0.05]}
             onPointerOver={() => setHovered(true)}
             onPointerOut={() => setHovered(false)}
-            onPointerUp={(e: any) => {
+            onPointerUp={(e: ThreeEvent<PointerEvent>) => {
               if (!interactive) return;
-              e.target.releasePointerCapture(e.pointerId);
+              (e.target as unknown as Element).releasePointerCapture(e.pointerId);
               setDragged(false);
               e.stopPropagation();
             }}
-            onPointerDown={(e: any) => {
+            onPointerDown={(e: ThreeEvent<PointerEvent>) => {
               if (!interactive) return;
-              e.target.setPointerCapture(e.pointerId);
+              (e.target as unknown as Element).setPointerCapture(e.pointerId);
               if (card.current) {
                 setDragged(
                   new THREE.Vector3()
@@ -329,7 +333,7 @@ function Band({
               }
               e.stopPropagation();
             }}
-            onPointerMove={(e: any) => {
+            onPointerMove={(e: ThreeEvent<PointerEvent>) => {
               if (interactive && dragged) e.stopPropagation();
             }}
           >
