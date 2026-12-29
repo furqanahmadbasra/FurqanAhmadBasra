@@ -31,21 +31,23 @@ export default function WorkPage() {
       {/* =====================================================================
           01. FILTER CONSOLE HEADER
           ===================================================================== */}
-      <section className="band-sec pt-32 pb-14 sm:pt-38 sm:pb-18">
+      <section className="band-sec pt-32 pb-14 sm:pt-36 sm:pb-16">
         <div className="frame space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl space-y-3">
-              <div className="inline-flex items-center gap-2.5">
+            <div className="max-w-3xl space-y-4">
+              <div className="eyebrow-pill">
                 <MiniIsoCube />
-                <span className="micro-accent">Domain Filter</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
+                  Domain Filter · {visible.length} of {projects.length} Systems
+                </span>
               </div>
-              <h1 className="display-giant text-[clamp(2.1rem,4.2vw,3.8rem)] m-0">
+              <h1 className="display-giant text-[clamp(2.05rem,3.7vw,3.5rem)] m-0">
                 Inspect systems by{' '}
                 <span className="text-[#EF5514]">technical track</span>.
               </h1>
             </div>
 
-            <div className="inline-flex rounded-full border border-white/15 p-1 self-start lg:self-end bg-[#07080B]/70">
+            <div className="inline-flex rounded-full border border-white/15 p-1 self-start lg:self-end bg-[#07080B]/75">
               {(['grid', 'index'] as const).map((mode) => (
                 <button
                   key={mode}
@@ -64,7 +66,7 @@ export default function WorkPage() {
           </div>
 
           <div
-            className="flex flex-wrap gap-2 pt-5 border-t border-white/10"
+            className="flex flex-wrap gap-2.5 pt-6 border-t border-white/10"
             role="group"
             aria-label="Filter systems by engineering track"
           >
@@ -90,27 +92,27 @@ export default function WorkPage() {
       </section>
 
       {/* =====================================================================
-          02. CLEAN BALANCED 3-COLUMN GRID OR TECHNICAL INDEX
+          02. BALANCED 3-COLUMN GRID OR STRUCTURED TECHNICAL INDEX
           ===================================================================== */}
-      <section className="band-dom py-16 sm:py-22 min-h-[55vh]">
+      <section className="band-dom section-pad min-h-[55vh]">
         <div className="frame">
           {viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {visible.map((project) => (
                 <Link
                   key={project.slug}
                   href={`/work/${project.slug}`}
-                  className="group panel-obsidian rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#EF5514]/50 transition-colors"
+                  className="group panel-obsidian rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-[#EF5514]/50 transition-colors"
                 >
-                  <div className="space-y-3.5">
+                  <div className="space-y-4">
                     <ProjectVisual
                       src={project.visual}
                       alt={`${project.title} system preview`}
                       size="compact"
                     />
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <span className="micro-index block mb-1">
+                      <div className="space-y-1">
+                        <span className="micro-index block">
                           {categoryLabels[project.category]}
                         </span>
                         <h2 className="font-display font-bold text-lg sm:text-xl text-white group-hover:text-[#EF5514] transition-colors m-0">
@@ -128,12 +130,9 @@ export default function WorkPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/8">
+                  <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-white/[0.08]">
                     {project.tech.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[10px] text-[#A1AABD]"
-                      >
+                      <span key={t} className="tech-chip">
                         {t}
                       </span>
                     ))}
@@ -142,34 +141,41 @@ export default function WorkPage() {
               ))}
             </div>
           ) : (
-            <div className="divide-y divide-white/10 border-y border-white/10">
-              {visible.map((project) => (
-                <Link
-                  key={project.slug}
-                  href={`/work/${project.slug}`}
-                  className="group py-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#120094]/20 px-3 -mx-3 rounded-xl transition-colors"
-                >
-                  <div className="md:col-span-3">
-                    <h2 className="font-display font-bold text-lg text-white group-hover:text-[#EF5514] transition-colors m-0">
-                      {project.title}
-                    </h2>
-                  </div>
-                  <div className="md:col-span-6">
-                    <p className="text-sm text-[#A1AABD] m-0">{project.intent}</p>
-                  </div>
-                  <div className="md:col-span-3 flex items-center md:justify-end gap-3">
-                    <span className="micro-index">{categoryLabels[project.category]}</span>
-                    <ArrowUpRight size={17} className="text-[#EF5514]" aria-hidden="true" />
-                  </div>
-                </Link>
-              ))}
+            <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0A0C12]">
+              <div className="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 border-b border-white/10 bg-white/[0.02] micro-index">
+                <span className="md:col-span-3">System</span>
+                <span className="md:col-span-6">Engineering Intent</span>
+                <span className="md:col-span-3 text-right">Domain Track</span>
+              </div>
+              <div className="divide-y divide-white/10">
+                {visible.map((project) => (
+                  <Link
+                    key={project.slug}
+                    href={`/work/${project.slug}`}
+                    className="group px-6 py-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#120094]/20 transition-colors"
+                  >
+                    <div className="md:col-span-3">
+                      <h2 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-[#EF5514] transition-colors m-0">
+                        {project.title}
+                      </h2>
+                    </div>
+                    <div className="md:col-span-6">
+                      <p className="text-sm text-[#A1AABD] leading-relaxed m-0">{project.intent}</p>
+                    </div>
+                    <div className="md:col-span-3 flex items-center md:justify-end gap-3">
+                      <span className="micro-index">{categoryLabels[project.category]}</span>
+                      <ArrowUpRight size={17} className="text-[#EF5514] shrink-0" aria-hidden="true" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
         </div>
       </section>
 
-      <section className="band-dom-lift py-14 rule-top">
-        <div className="frame flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="band-dom-lift py-16 rule-top">
+        <div className="frame flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <p className="text-base text-[#CBD5E1] m-0">
             View systems grouped chronologically by academic and research timeline.
           </p>

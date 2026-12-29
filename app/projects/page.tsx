@@ -38,20 +38,22 @@ export default function ProjectsPage() {
       <SiteNav />
 
       {/* =====================================================================
-          01. COMPACT ARCHIVE HEADER
+          01. ARCHIVE HEADER
           ===================================================================== */}
-      <section className="pt-32 pb-12 sm:pt-38 sm:pb-16">
+      <section className="pt-32 pb-12 sm:pt-36 sm:pb-14">
         <div className="frame flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2.5">
+          <div className="max-w-3xl space-y-5">
+            <div className="eyebrow-pill">
               <MiniIsoCube />
-              <span className="micro-accent">Systems Catalogue · 23 Builds</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
+                Systems Catalogue · 23 Documented Builds
+              </span>
             </div>
-            <h1 className="display-giant text-[clamp(2.15rem,4.3vw,3.9rem)] m-0">
+            <h1 className="display-giant text-[clamp(2.1rem,3.8vw,3.55rem)] m-0">
               Architectural intent across{' '}
               <span className="text-[#EF5514]">every build</span>.
             </h1>
-            <p className="text-base text-[#A1AABD] max-w-[58ch] m-0">
+            <p className="text-base text-[#A1AABD] max-w-[58ch] leading-relaxed m-0">
               Organized chronologically from active edge-quantization research and multi-agent platforms back to foundational C and relational systems.
             </p>
           </div>
@@ -62,37 +64,42 @@ export default function ProjectsPage() {
       </section>
 
       {/* =====================================================================
-          02. COMPACT FLAGSHIP INSPECTOR
+          02. FLAGSHIP INSPECTOR
           ===================================================================== */}
-      <section className="pb-16 sm:pb-22">
+      <section className="pb-20 sm:pb-24">
         <div className="frame">
-          <div className="panel-cobalt rounded-3xl p-6 sm:p-8">
-            <div
-              className="flex flex-wrap gap-2 pb-6 mb-7 border-b border-white/12"
-              role="tablist"
-              aria-label="Flagship systems"
-            >
-              {featuredProjects.map((fp) => (
-                <button
-                  key={fp.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={fp.slug === active.slug}
-                  onClick={() => setSpotlightSlug(fp.slug)}
-                  className={`px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition-colors ${
-                    fp.slug === active.slug
-                      ? 'bg-[#EF5514] text-white'
-                      : 'border border-white/15 bg-black/25 text-[#CBD5E1] hover:text-white hover:border-white/35'
-                  }`}
-                >
-                  {fp.title}
-                </button>
-              ))}
+          <div className="panel-cobalt rounded-3xl p-7 sm:p-10">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/12">
+              <div
+                className="flex flex-wrap gap-2"
+                role="tablist"
+                aria-label="Flagship systems"
+              >
+                {featuredProjects.map((fp) => (
+                  <button
+                    key={fp.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={fp.slug === active.slug}
+                    onClick={() => setSpotlightSlug(fp.slug)}
+                    className={`px-3.5 py-1.5 rounded-full font-display text-xs font-semibold transition-colors ${
+                      fp.slug === active.slug
+                        ? 'bg-[#EF5514] text-white'
+                        : 'border border-white/15 bg-black/25 text-[#CBD5E1] hover:text-white hover:border-white/35'
+                    }`}
+                  >
+                    {fp.title}
+                  </button>
+                ))}
+              </div>
+              <span className="micro-index text-white/60 hidden xl:block">
+                01 // Featured Inspector
+              </span>
             </div>
 
             <Link
               href={`/work/${active.slug}`}
-              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
               <div className="lg:col-span-6">
                 <ProjectVisual
@@ -106,16 +113,16 @@ export default function ProjectsPage() {
                 <span className="micro-index text-white/70 block">
                   {categoryLabels[active.category]} · {active.chapter}
                 </span>
-                <h2 className="display-lg text-2xl sm:text-4xl m-0 group-hover:text-[#EF5514] transition-colors">
+                <h2 className="display-lg text-[clamp(1.75rem,3vw,2.45rem)] m-0 group-hover:text-[#EF5514] transition-colors">
                   {active.title}
                 </h2>
                 <p className="text-base font-medium text-white/95 leading-snug m-0">
                   {active.intent}
                 </p>
-                <p className="text-sm text-[#A1AABD] leading-relaxed m-0">
+                <p className="text-sm sm:text-base text-[#A1AABD] leading-relaxed m-0">
                   {active.summary}
                 </p>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#EF5514] pt-1">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#EF5514] pt-2">
                   Open System Specification <ArrowUpRight size={15} aria-hidden="true" />
                 </span>
               </div>
@@ -125,41 +132,45 @@ export default function ProjectsPage() {
       </section>
 
       {/* =====================================================================
-          03. COMPLETE CHAPTER ARCHIVE (UNIFORM COMPACT 2-COL CARDS)
+          03. COMPLETE CHAPTER ARCHIVE
           ===================================================================== */}
-      <section className="py-12 sm:py-18">
-        <div className="frame space-y-16">
-          {grouped.map((group) => (
+      <section className="section-pad rule-top">
+        <div className="frame space-y-20">
+          {grouped.map((group, gIdx) => (
             <div
               key={group.chapter}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 rule-top items-start"
+              className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start ${
+                gIdx > 0 ? 'pt-14 rule-top' : ''
+              }`}
             >
-              <div className="lg:col-span-3 lg:sticky lg:top-24">
-                <span className="micro-accent block mb-1.5">Timeline</span>
+              <div className="lg:col-span-3 lg:sticky lg:top-28 space-y-1.5">
+                <span className="micro-accent block">
+                  Chapter {String(gIdx + 1).padStart(2, '0')}
+                </span>
                 <h2 className="font-display font-bold text-xl sm:text-2xl text-white m-0">
                   {group.chapter}
                 </h2>
-                <span className="font-mono text-xs text-[#697388] mt-1 block">
-                  {group.items.length} {group.items.length === 1 ? 'system' : 'systems'}
+                <span className="font-mono text-xs text-[#697388] block">
+                  {group.items.length} {group.items.length === 1 ? 'documented system' : 'documented systems'}
                 </span>
               </div>
 
-              <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-7">
                 {group.items.map((project) => (
                   <Link
                     key={project.slug}
                     href={`/work/${project.slug}`}
-                    className="group panel-obsidian rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#EF5514]/50 transition-colors"
+                    className="group panel-obsidian rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-[#EF5514]/50 transition-colors"
                   >
-                    <div className="space-y-3.5">
+                    <div className="space-y-4">
                       <ProjectVisual
                         src={project.visual}
                         alt={`${project.title} technical viewport`}
                         size="compact"
                       />
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <span className="micro-index block mb-1">
+                        <div className="space-y-1">
+                          <span className="micro-index block">
                             {categoryLabels[project.category]}
                           </span>
                           <h3 className="font-display font-bold text-lg sm:text-xl text-white group-hover:text-[#EF5514] transition-colors m-0">
@@ -177,12 +188,9 @@ export default function ProjectsPage() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/8">
+                    <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-white/[0.08]">
                       {project.tech.slice(0, 4).map((t) => (
-                        <span
-                          key={t}
-                          className="px-2 py-0.5 rounded bg-white/[0.04] font-mono text-[10px] text-[#A1AABD]"
-                        >
+                        <span key={t} className="tech-chip">
                           {t}
                         </span>
                       ))}

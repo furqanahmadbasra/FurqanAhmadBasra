@@ -13,6 +13,21 @@ const channels = [
   { label: 'LinkedIn', value: 'linkedin.com/in/furqan-ahmad-basra', href: 'https://www.linkedin.com/in/furqan-ahmad-basra-1812b62a2/' },
 ];
 
+const engagementTracks = [
+  {
+    title: 'Applied AI & Edge Inference',
+    detail: 'Quantized neural models, RAG pipelines, and domain-adapted vector search.',
+  },
+  {
+    title: 'Distributed & Backend Systems',
+    detail: 'Low-latency APIs, CRDT collaborative state, and custom indexing services.',
+  },
+  {
+    title: 'Full-Stack & Workflow Automation',
+    detail: 'Production Next.js applications and n8n multi-agent orchestration.',
+  },
+];
+
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
@@ -47,30 +62,32 @@ export default function ContactPage() {
       <SiteNav />
 
       {/* =====================================================================
-          01. FAST HIGH-CONTRAST CONTACT HERO
+          01. CONTACT HERO
           ===================================================================== */}
-      <section className="relative pt-32 pb-16 sm:pt-38 sm:pb-22 overflow-hidden">
+      <section className="section-hero relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 55% 45% at 78% 28%, rgba(18, 0, 148, 0.32), transparent 70%)',
+              'radial-gradient(ellipse 55% 45% at 78% 28%, rgba(18, 0, 148, 0.30), transparent 70%)',
           }}
         />
 
         <div className="frame relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2.5">
+          <div className="eyebrow-pill">
             <MiniIsoCube />
-            <span className="micro-accent">Contact · Islamabad &amp; Global Remote</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
+              Contact · Islamabad &amp; Global Remote
+            </span>
           </div>
 
-          <h1 className="display-giant text-[clamp(2.15rem,4.4vw,4rem)] m-0 max-w-4xl">
+          <h1 className="display-giant text-[clamp(2.1rem,3.85vw,3.65rem)] m-0 max-w-4xl">
             Open for engineering roles, applied AI &amp;{' '}
             <span className="text-[#EF5514]">system builds</span>.
           </h1>
 
-          <p className="text-base sm:text-lg text-[#A1AABD] max-w-[54ch] m-0">
+          <p className="text-base sm:text-lg text-[#A1AABD] max-w-[56ch] leading-relaxed m-0">
             Available for Applied AI, Software Engineering, and Full-Stack opportunities, as well as custom RAG, n8n workflow automation, and web engagements.
           </p>
 
@@ -89,21 +106,21 @@ export default function ContactPage() {
       {/* =====================================================================
           02. DIRECT CHANNELS
           ===================================================================== */}
-      <section className="band-sec py-16 sm:py-22">
-        <div className="frame">
-          <span className="micro-accent block mb-6">Direct Channels</span>
+      <section className="band-sec py-16 sm:py-20">
+        <div className="frame space-y-7">
+          <span className="micro-accent block">01 // Direct Channels</span>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {channels.map((ch) => (
               <a
                 key={ch.label}
                 href={ch.href}
                 target={ch.href.startsWith('http') ? '_blank' : undefined}
                 rel={ch.href.startsWith('http') ? 'noreferrer' : undefined}
-                className="group rounded-2xl border border-white/12 bg-[#07080B]/80 p-5 flex items-center justify-between gap-4 hover:border-[#EF5514]/60 transition-colors"
+                className="group rounded-2xl border border-white/12 bg-[#07080B]/80 p-6 flex items-center justify-between gap-4 hover:border-[#EF5514]/60 transition-colors"
               >
-                <div className="min-w-0">
-                  <span className="micro-index block mb-1">{ch.label}</span>
+                <div className="min-w-0 space-y-1">
+                  <span className="micro-index block">{ch.label}</span>
                   <span className="font-display font-bold text-base sm:text-lg text-white group-hover:text-[#EF5514] transition-colors block truncate">
                     {ch.value}
                   </span>
@@ -120,26 +137,41 @@ export default function ContactPage() {
       </section>
 
       {/* =====================================================================
-          03. CLEAN INQUIRY FORM
+          03. STRUCTURED INQUIRY FORM & ENGAGEMENT SCOPE
           ===================================================================== */}
-      <section id="inquiry-form" className="band-dom py-18 sm:py-24 scroll-mt-24">
-        <div className="frame grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <span className="micro-accent block">Direct Inquiry</span>
-            <h2 className="display-lg text-2xl sm:text-3xl m-0">
-              Share role context or architectural scope.
-            </h2>
-            <p className="text-sm sm:text-base text-[#A1AABD] leading-relaxed m-0">
-              Messages launch directly in your email client addressed to my primary inbox with zero intermediary tracking.
-            </p>
+      <section id="inquiry-form" className="band-dom section-pad scroll-mt-24">
+        <div className="frame grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <span className="micro-accent block">02 // Direct Inquiry</span>
+              <h2 className="display-lg text-[clamp(1.75rem,3vw,2.35rem)] m-0">
+                Share role context or architectural scope.
+              </h2>
+              <p className="text-sm sm:text-base text-[#A1AABD] leading-relaxed m-0">
+                Messages launch directly in your email client addressed to my primary inbox with zero intermediary tracking.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-[#0A0C12] divide-y divide-white/10">
+              {engagementTracks.map((track) => (
+                <div key={track.title} className="p-5 space-y-1">
+                  <h3 className="font-display font-semibold text-sm text-white m-0">
+                    {track.title}
+                  </h3>
+                  <p className="text-xs text-[#A1AABD] leading-relaxed m-0">
+                    {track.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 panel-obsidian rounded-2xl p-6 sm:p-8 space-y-5"
+            className="lg:col-span-7 panel-obsidian rounded-3xl p-7 sm:p-9 space-y-6"
             noValidate
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-2">
                 <label htmlFor="c-name" className="micro-index text-white/80 block">
                   Name / Team
@@ -175,7 +207,7 @@ export default function ContactPage() {
               </label>
               <textarea
                 id="c-note"
-                rows={4}
+                rows={5}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Outline the engineering problem, system requirements, or role..."

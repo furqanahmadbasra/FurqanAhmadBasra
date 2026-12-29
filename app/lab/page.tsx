@@ -67,23 +67,25 @@ export default function LabPage() {
       {/* =====================================================================
           01. INTERACTIVE 3D RUBIK'S CUBE & STATE PLAYGROUND HERO
           ===================================================================== */}
-      <section className="relative pt-32 pb-16 sm:pt-38 sm:pb-22 overflow-hidden">
+      <section className="section-hero relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 55% 50% at 75% 35%, rgba(18, 0, 148, 0.34), transparent 70%)',
+              'radial-gradient(ellipse 55% 50% at 75% 35%, rgba(18, 0, 148, 0.30), transparent 70%)',
           }}
         />
 
-        <div className="frame relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2.5">
+        <div className="frame relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="eyebrow-pill">
               <MiniIsoCube />
-              <span className="micro-accent">Interactive Systems Lab</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
+                Interactive Systems Lab
+              </span>
             </div>
-            <h1 className="display-giant text-[clamp(2.1rem,4.1vw,3.7rem)] m-0">
+            <h1 className="display-giant text-[clamp(2.05rem,3.7vw,3.45rem)] m-0">
               Discrete states, permutations &amp;{' '}
               <span className="text-[#EF5514]">active research</span>.
             </h1>
@@ -93,53 +95,59 @@ export default function LabPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <RubiksCubeClient compact />
+            <div className="panel-obsidian rounded-3xl p-5 sm:p-6">
+              <RubiksCubeClient compact />
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          02. DUAL INTERACTIVE BOX & TERNARY LATTICE STUDIO
+          02. EQUAL-HEIGHT DUAL INTERACTIVE STUDIO
           ===================================================================== */}
-      <section className="band-sec py-18 sm:py-24">
-        <div className="frame grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="band-sec section-pad">
+        <div className="frame grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* Left: 3D Flipping Modular Box Matrix */}
-          <div className="lg:col-span-6 space-y-4">
-            <span className="micro-accent block">01 · Modular State Blocks</span>
-            <h2 className="display-lg text-2xl sm:text-3xl m-0">
-              3D subsystem flip matrix
-            </h2>
-            <p className="text-sm text-[#A1AABD] max-w-[46ch] m-0">
-              Click any block to rotate its 3D state across Obsidian, Cobalt, and Signal layers.
-            </p>
-            <div className="pt-2">
+          <div className="rounded-3xl border border-white/12 bg-[#07080B]/78 p-7 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-3 pb-5 border-b border-white/[0.08]">
+              <span className="micro-accent block">01 // Modular State Blocks</span>
+              <h2 className="display-lg text-2xl sm:text-[1.75rem] m-0">
+                3D subsystem flip matrix
+              </h2>
+              <p className="text-sm text-[#A1AABD] max-w-[46ch] leading-relaxed m-0">
+                Click any block to rotate its 3D state across Obsidian, Cobalt, and Signal layers.
+              </p>
+            </div>
+            <div className="my-auto">
               <KineticBoxMatrix />
             </div>
           </div>
 
           {/* Right: 5x5 Ternary Kernel Discretization Matrix */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <span className="micro-accent block">02 · Ternary Kernel Lattice</span>
-                <h2 className="display-lg text-2xl sm:text-3xl m-0">
-                  Weight alphabet {'{-1, 0, +1}'}
-                </h2>
+          <div className="rounded-3xl border border-white/12 bg-[#07080B]/78 p-7 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-3 pb-5 border-b border-white/[0.08]">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-2">
+                  <span className="micro-accent block">02 // Ternary Kernel Lattice</span>
+                  <h2 className="display-lg text-2xl sm:text-[1.75rem] m-0">
+                    Weight alphabet {'{-1, 0, +1}'}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGrid(INITIAL_GRID)}
+                  className="btn-outline !min-h-[36px] !px-3.5 !text-xs shrink-0"
+                >
+                  <RotateCcw size={13} aria-hidden="true" /> Reset
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setGrid(INITIAL_GRID)}
-                className="btn-outline !min-h-[38px] !px-4 !text-xs shrink-0"
-              >
-                <RotateCcw size={13} aria-hidden="true" /> Reset
-              </button>
+              <p className="text-sm text-[#A1AABD] max-w-[48ch] leading-relaxed m-0">
+                Tap cells to toggle discrete kernel states—replacing floating-point multiplications with pure integer accumulation.
+              </p>
             </div>
-            <p className="text-sm text-[#A1AABD] max-w-[48ch] m-0">
-              Tap cells to toggle discrete kernel states—replacing floating-point multiplications with pure integer accumulation.
-            </p>
 
             <div
-              className="grid grid-cols-5 gap-2.5 max-w-[390px] p-4 rounded-2xl border border-white/12 bg-[#07080B]/80 mt-2"
+              className="grid grid-cols-5 gap-2.5 max-w-[390px] w-full p-4 rounded-2xl border border-white/10 bg-[#0B0E16] my-auto"
               role="group"
               aria-label="Interactive ternary weight lattice"
             >
@@ -168,19 +176,21 @@ export default function LabPage() {
       {/* =====================================================================
           03. ACTIVE RESEARCH INQUIRIES
           ===================================================================== */}
-      <section className="band-dom py-18 sm:py-24">
+      <section className="band-dom section-pad">
         <div className="frame">
-          <div className="mb-10">
-            <span className="micro-accent block mb-2">Research Notes</span>
-            <h2 className="display-lg text-2xl sm:text-3xl m-0">
+          <div className="mb-12 space-y-2.5">
+            <span className="micro-accent block">03 // Research Notes</span>
+            <h2 className="display-lg text-[clamp(1.75rem,3vw,2.45rem)] m-0">
               Problems currently under investigation
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {activeInquiries.map((note, idx) => (
-              <div key={note.title} className="panel-obsidian rounded-2xl p-6 space-y-2.5">
-                <span className="font-mono text-xs text-[#EF5514]">0{idx + 1}</span>
+              <div key={note.title} className="panel-obsidian rounded-2xl p-7 space-y-3">
+                <span className="font-mono text-xs font-semibold text-[#EF5514] block">
+                  0{idx + 1}
+                </span>
                 <h3 className="font-display font-bold text-lg sm:text-xl text-white m-0">
                   {note.title}
                 </h3>
@@ -196,12 +206,12 @@ export default function LabPage() {
       {/* =====================================================================
           04. FOUNDATIONAL & EXPERIMENTAL SPECIMENS
           ===================================================================== */}
-      <section className="band-dom-lift py-18 sm:py-24 rule-top">
+      <section className="band-dom-lift section-pad rule-top">
         <div className="frame">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="micro-accent block mb-2">Systems Specimens</span>
-              <h2 className="display-lg text-2xl sm:text-3xl m-0">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="space-y-2.5">
+              <span className="micro-accent block">04 // Systems Specimens</span>
+              <h2 className="display-lg text-[clamp(1.75rem,3vw,2.45rem)] m-0">
                 Low-level &amp; research implementations
               </h2>
             </div>
@@ -210,25 +220,25 @@ export default function LabPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {labSpecimens.map((p) => (
               <Link
                 key={p.slug}
                 href={`/work/${p.slug}`}
-                className="group panel-obsidian rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 hover:border-[#EF5514]/50 transition-colors"
+                className="group panel-obsidian rounded-2xl p-6 flex flex-col gap-4 hover:border-[#EF5514]/50 transition-colors"
               >
                 <ProjectVisual
                   src={p.visual}
                   alt={`${p.title} system viewport`}
                   size="compact"
                 />
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-3 pt-1">
                   <h3 className="font-display font-bold text-lg sm:text-xl text-white group-hover:text-[#EF5514] transition-colors m-0">
                     {p.title}
                   </h3>
                   <ArrowUpRight size={18} className="text-[#EF5514] shrink-0" aria-hidden="true" />
                 </div>
-                <p className="text-xs sm:text-sm text-[#A1AABD] m-0">{p.intent}</p>
+                <p className="text-xs sm:text-sm text-[#A1AABD] leading-relaxed m-0">{p.intent}</p>
               </Link>
             ))}
           </div>

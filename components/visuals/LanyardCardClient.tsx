@@ -68,8 +68,19 @@ export function LanyardCardClient() {
     <div
       ref={host}
       aria-label="Furqan’s lanyard"
-      className="relative h-[400px] w-full select-none sm:h-[480px]"
+      className="relative h-[430px] w-full select-none sm:h-[490px] rounded-3xl border border-white/[0.08] bg-gradient-to-b from-[#0E121D]/70 via-[#090B11]/60 to-[#07080B]/90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] overflow-hidden"
     >
+      {/* Top Studio Header Strip */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-white/[0.06]">
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#697388]">
+          Identity Pass · NUST CS
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A1AABD]">
+          <span className="size-1.5 rounded-full bg-[#EF5514]" aria-hidden="true" />
+          Interactive 3D
+        </span>
+      </div>
+
       {!initialized && (
         <div
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"
@@ -103,14 +114,16 @@ export function LanyardCardClient() {
         </div>
       )}
       {initialized && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-1 flex items-center justify-center gap-3 text-xs text-[#A1AABD]">
-          <span>Drag the ID card</span>
+        <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0D0F15]/88 backdrop-blur-md px-4 py-2.5 max-w-[360px] mx-auto">
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A1AABD]">
+            Drag badge to release
+          </span>
           <button
             type="button"
-            className="pointer-events-auto rounded-md border border-white/25 px-3 py-2 hover:text-white focus-visible:outline"
+            className="pointer-events-auto inline-flex items-center px-3 py-1 rounded-lg bg-[#120094] text-white font-mono text-[10px] font-semibold hover:bg-[#1A08B8] transition-colors"
             onClick={() => setNudge((value) => value + 1)}
           >
-            Swing card
+            Swing Card
           </button>
         </div>
       )}

@@ -43,24 +43,32 @@ export function SiteNav() {
   };
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-[70] flex justify-center px-4 pointer-events-none">
-      <div className="pointer-events-auto w-full max-w-[820px] rounded-[24px] border border-white/12 bg-[#07080B]/88 backdrop-blur-xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.85)] overflow-hidden">
-        <div className="flex items-center justify-between px-3.5 py-2">
+    <header className="fixed top-4 left-0 right-0 z-[70] flex justify-center pointer-events-none">
+      <div className="pointer-events-auto frame rounded-2xl border border-white/10 bg-[#07080B]/86 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_18px_42px_-16px_rgba(0,0,0,0.9)] overflow-hidden">
+        <div className="flex items-center justify-between px-3.5 sm:px-5 py-2.5">
           <Link
             href="/"
             aria-label="Furqan Ahmad Basra Home"
-            className="flex items-center gap-2.5 group pr-2"
+            className="flex items-center gap-3 group"
             onClick={() => setOpenPath(null)}
           >
-            <span className="size-8 rounded-lg bg-[#EF5514] text-white font-display font-bold text-xs flex items-center justify-center transition-transform duration-200 group-hover:rotate-6">
+            <span className="size-8 rounded-lg bg-[#EF5514] text-white font-display font-bold text-xs flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
               FB
             </span>
-            <span className="hidden sm:block font-display text-sm font-semibold tracking-tight text-white">
-              Furqan Basra
-            </span>
+            <div className="hidden sm:flex flex-col">
+              <span className="font-display text-sm font-semibold tracking-tight text-white leading-tight">
+                Furqan Ahmad Basra
+              </span>
+              <span className="hidden lg:block font-mono text-[10px] uppercase tracking-[0.12em] text-[#697388] leading-tight">
+                Applied AI &amp; Systems
+              </span>
+            </div>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.02] p-1"
+          >
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -70,8 +78,8 @@ export function SiteNav() {
                   aria-current={active ? 'page' : undefined}
                   className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] font-display font-medium transition-colors duration-150 ${
                     active
-                      ? 'bg-[#120094] text-white font-semibold'
-                      : 'text-[#A1AABD] hover:text-white hover:bg-white/5'
+                      ? 'bg-[#120094] text-white font-semibold shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18)]'
+                      : 'text-[#A1AABD] hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
                   <span>{link.label}</span>
@@ -86,19 +94,21 @@ export function SiteNav() {
             })}
           </nav>
 
-          <Link
-            href="/contact"
-            className="hidden md:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white text-[#07080B] font-display text-xs font-bold hover:bg-[#EF5514] hover:text-white transition-colors"
-          >
-            Get in Touch
-          </Link>
+          <div className="hidden md:flex items-center">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-white text-[#07080B] font-display text-xs font-bold hover:bg-[#EF5514] hover:text-white transition-colors"
+            >
+              Get in Touch
+            </Link>
+          </div>
 
           <button
             type="button"
             onClick={() => setOpenPath(isOpen ? null : pathname)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className="md:hidden size-9 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+            className="md:hidden size-9 rounded-xl flex items-center justify-center text-white hover:bg-white/10 transition-colors"
           >
             {isOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
           </button>
@@ -112,7 +122,7 @@ export function SiteNav() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="md:hidden border-t border-white/10 px-3 pb-3.5 pt-2 flex flex-col gap-1"
+              className="md:hidden border-t border-white/10 px-3.5 pb-4 pt-2.5 flex flex-col gap-1"
             >
               {navLinks.map((link) => {
                 const active = isActive(link.href);
