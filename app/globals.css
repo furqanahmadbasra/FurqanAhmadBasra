@@ -46,7 +46,9 @@
   --accent: var(--acc);
   --accent-strong: var(--acc-bright);
 
-  /* Typography */
+  /* Typography: Syne for big display headings, Instrument Serif for editorial accents, Space Grotesk & Plus Jakarta for crisp UI/body */
+  --font-syne-display: var(--font-syne), var(--font-space-grotesk), 'Segoe UI Variable Display', system-ui, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
   --font-display: var(--font-space-grotesk), 'Segoe UI Variable Display', system-ui, sans-serif;
   --font-body: var(--font-jakarta), 'Segoe UI Variable Text', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), Consolas, ui-monospace, monospace;
@@ -152,6 +154,16 @@
 }
 
 /* Typography */
+.font-syne {
+  font-family: var(--font-syne-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+}
+
 .font-display {
   font-family: var(--font-display);
 }
@@ -161,19 +173,19 @@
 }
 
 .display-giant {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-syne-display);
+  font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 0.98;
   color: var(--ink-pure);
   text-wrap: balance;
 }
 
 .display-lg {
-  font-family: var(--font-display);
+  font-family: var(--font-syne-display);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  letter-spacing: -0.032em;
+  line-height: 1.04;
   color: var(--ink-pure);
   text-wrap: balance;
 }

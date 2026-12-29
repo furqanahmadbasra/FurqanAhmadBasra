@@ -67,7 +67,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <span className="micro-accent block">
                 {project.chapter} · {categoryLabels[project.category]}
               </span>
-              <h1 className="display-giant text-[clamp(2.2rem,4.8vw,3.9rem)] m-0">
+              <h1 className="display-giant text-[clamp(2rem,4vw,3.45rem)] m-0">
                 {project.title}
               </h1>
               <p className="text-base sm:text-lg font-medium text-white/95 leading-snug m-0">

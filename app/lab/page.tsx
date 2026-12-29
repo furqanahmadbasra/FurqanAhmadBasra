@@ -83,7 +83,7 @@ export default function LabPage() {
               <MiniIsoCube />
               <span className="micro-accent">Interactive Systems Lab</span>
             </div>
-            <h1 className="display-giant text-[clamp(2.4rem,5.2vw,4.3rem)] m-0">
+            <h1 className="display-giant text-[clamp(2.1rem,4.1vw,3.7rem)] m-0">
               Discrete states, permutations &amp;{' '}
               <span className="text-[#EF5514]">active research</span>.
             </h1>

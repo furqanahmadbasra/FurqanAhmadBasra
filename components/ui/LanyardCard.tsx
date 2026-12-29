@@ -155,12 +155,32 @@ function Band({
     nodes: Record<string, THREE.Mesh>;
   };
 
-  // Load string texture
-  const [stringTexture, setStringTexture] = useState<THREE.Texture | null>(null);
-  const [stringAspectRatio, setStringAspectRatio] = useState(1);
+  // Instant fallback woven strap texture + remote pattern load so strap is always visible
+  const [stringTexture, setStringTexture] = useState<THREE.Texture | null>(() => {
+    if (typeof document === 'undefined') return null;
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 64;
+    const g = c.getContext('2d');
+    if (!g) return null;
+    g.fillStyle = '#141720';
+    g.fillRect(0, 0, 128, 64);
+    g.fillStyle = '#F8FAFC';
+    g.beginPath();
+    g.arc(64, 32, 11, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#141720';
+    g.fillRect(60, 20, 14, 14);
+    const fallbackTex = new THREE.CanvasTexture(c);
+    applyTextureOptions(fallbackTex);
+    return fallbackTex;
+  });
+  const [stringAspectRatio, setStringAspectRatio] = useState(2);
   useEffect(() => {
     let mounted = true;
-    new THREE.TextureLoader().load(
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+    loader.load(
       STRING_IMAGE_URL,
       (tex) => {
         if (!mounted) return;
@@ -170,7 +190,7 @@ function Band({
         setStringTexture(tex);
       },
       undefined,
-      () => { /* ignore string texture errors */ }
+      () => { /* keep procedural strap fallback */ }
     );
     return () => { mounted = false; };
   }, []);
@@ -181,7 +201,7 @@ function Band({
     const mat = materialRef.current as unknown as Record<string, unknown>;
     mat.color = new THREE.Color(stringTexture ? '#FFFFFF' : stringColor);
     mat.depthTest = false;
-    mat.resolution = new THREE.Vector2(width, height);
+    mat.resolution = new THREE.Vector2(Math.max(width, 1), Math.max(height, 1));
     mat.useMap = stringTexture ? 1 : 0;
     mat.map = stringTexture ?? null;
     if (stringTexture) {
@@ -197,17 +217,23 @@ function Band({
     if (cardTexture) applyTextureOptions(cardTexture);
   }, [cardTexture]);
 
-  // Catmull-Rom curve for the rope
+  // Catmull-Rom curve for the rope (non-degenerate initial points prevent NaN boundingSphere)
   const [curve] = useState(() => {
     const c = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(),
-      new THREE.Vector3(),
-      new THREE.Vector3(),
-      new THREE.Vector3(),
+      new THREE.Vector3(0, 1, 0),
+      new THREE.Vector3(0, 2, 0),
+      new THREE.Vector3(0, 3, 0),
+      new THREE.Vector3(0, 4, 0),
     ]);
     c.curveType = 'chordal';
     return c;
   });
+
+  useEffect(() => {
+    if (band.current?.geometry) {
+      (band.current.geometry as MeshLineGeometry).setPoints(curve.getPoints(32));
+    }
+  }, [curve]);
 
   const [dragged, setDragged] = useState<THREE.Vector3 | false>(false);
   const [hovered, setHovered] = useState(false);
@@ -369,7 +395,7 @@ function Band({
       </group>
 
       {/* Rope */}
-      <mesh ref={band}>
+      <mesh ref={band} frustumCulled={false}>
         {/* @ts-expect-error meshline registered via extend() at runtime */}
         <meshLineGeometry />
         {/* @ts-expect-error meshline JSX types not fully compatible */}
@@ -430,63 +456,65 @@ function LanyardScene({
 
   return (
     <div ref={containerRef} style={{ width: '100%', height: '100%', position: 'relative' }}>
-      <Canvas
-        camera={{ position: new THREE.Vector3(...camPos), fov: 20 }}
-        gl={{ alpha: true }}
-        onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0), 0)}
-        style={{
-          width: dims.width,
-          height: dims.height,
-          touchAction: interactive ? 'none' : 'auto',
-        }}
-      >
-        <CameraController position={camPos} />
-        <ambientLight intensity={Math.PI * li} />
+      {dims.width > 0 && dims.height > 0 && (
+        <Canvas
+          camera={{ position: new THREE.Vector3(...camPos), fov: 20 }}
+          gl={{ alpha: true }}
+          onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0), 0)}
+          style={{
+            width: dims.width,
+            height: dims.height,
+            touchAction: interactive ? 'none' : 'auto',
+          }}
+        >
+          <CameraController position={camPos} />
+          <ambientLight intensity={Math.PI * li} />
 
-        <Physics gravity={[0, -gravity, 0]} timeStep={1 / 60}>
-          <Band
-            cardImageSrc={cardImageSrc}
-            cardColor={cardColor}
-            clipColor={clipColor}
-            stringColor={stringColor}
-            cardStartPosition={START_POSITION_MAP[startPosition]}
-            interactive={interactive}
-            width={dims.width}
-            height={dims.height}
-          />
-        </Physics>
+          <Physics gravity={[0, -gravity, 0]} timeStep={1 / 60}>
+            <Band
+              cardImageSrc={cardImageSrc}
+              cardColor={cardColor}
+              clipColor={clipColor}
+              stringColor={stringColor}
+              cardStartPosition={START_POSITION_MAP[startPosition]}
+              interactive={interactive}
+              width={dims.width}
+              height={dims.height}
+            />
+          </Physics>
 
-        <Environment blur={0.75}>
-          <Lightformer
-            intensity={2 * li}
-            color="white"
-            position={[0, -1, 5]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
-          <Lightformer
-            intensity={3 * li}
-            color="white"
-            position={[-1, -1, 1]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
-          <Lightformer
-            intensity={3 * li}
-            color="white"
-            position={[1, 1, 1]}
-            rotation={[0, 0, Math.PI / 3]}
-            scale={[100, 0.1, 1]}
-          />
-          <Lightformer
-            intensity={10 * li}
-            color="white"
-            position={[-10, 0, 14]}
-            rotation={[0, Math.PI / 2, Math.PI / 3]}
-            scale={[100, 10, 1]}
-          />
-        </Environment>
-      </Canvas>
+          <Environment blur={0.75}>
+            <Lightformer
+              intensity={2 * li}
+              color="white"
+              position={[0, -1, 5]}
+              rotation={[0, 0, Math.PI / 3]}
+              scale={[100, 0.1, 1]}
+            />
+            <Lightformer
+              intensity={3 * li}
+              color="white"
+              position={[-1, -1, 1]}
+              rotation={[0, 0, Math.PI / 3]}
+              scale={[100, 0.1, 1]}
+            />
+            <Lightformer
+              intensity={3 * li}
+              color="white"
+              position={[1, 1, 1]}
+              rotation={[0, 0, Math.PI / 3]}
+              scale={[100, 0.1, 1]}
+            />
+            <Lightformer
+              intensity={10 * li}
+              color="white"
+              position={[-10, 0, 14]}
+              rotation={[0, Math.PI / 2, Math.PI / 3]}
+              scale={[100, 10, 1]}
+            />
+          </Environment>
+        </Canvas>
+      )}
     </div>
   );
 }

@@ -47,7 +47,7 @@ export default function ProjectsPage() {
               <MiniIsoCube />
               <span className="micro-accent">Systems Catalogue · 23 Builds</span>
             </div>
-            <h1 className="display-giant text-[clamp(2.4rem,5.4vw,4.4rem)] m-0">
+            <h1 className="display-giant text-[clamp(2.15rem,4.3vw,3.9rem)] m-0">
               Architectural intent across{' '}
               <span className="text-[#EF5514]">every build</span>.
             </h1>

@@ -36,10 +36,14 @@ export default function AboutPage() {
               <span className="micro-accent">Profile · NUST Islamabad</span>
             </div>
 
-            <h1 className="display-giant text-[clamp(2.4rem,5.4vw,4.4rem)] m-0">
+            <h1 className="display-giant text-[clamp(2.15rem,4.3vw,3.85rem)] m-0">
               Connecting low-level systems rigor with{' '}
               <span className="text-[#EF5514]">applied intelligence</span>.
             </h1>
+
+            <p className="font-editorial text-xl sm:text-2xl text-white/85 m-0">
+              From raw compiler grammars and C++ heaps to quantized neural audio.
+            </p>
 
             <p className="text-base sm:text-lg text-[#A1AABD] leading-relaxed max-w-[56ch] m-0">
               I am Furqan Ahmad Basra, a final-year Computer Science undergraduate at NUST Islamabad. My engineering work spans quantized edge inference, contrastive retrieval pipelines, lock-free distributed canvases, and multi-pass compiler design.

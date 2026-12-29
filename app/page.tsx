@@ -3,9 +3,10 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { RubiksCubeClient } from '@/components/visuals/RubiksCubeClient';
+import { LanyardCardClient } from '@/components/visuals/LanyardCardClient';
 import { KineticBoxMatrix, MiniIsoCube } from '@/components/visuals/KineticBoxes';
 import { ProjectVisual } from '@/components/visuals/ProjectVisual';
-import { RevealBlock } from '@/components/visuals/GsapChoreography';
+import { EthosTypographySection, RevealBlock } from '@/components/visuals/GsapChoreography';
 import { categoryLabels, featuredProjects } from '@/data/projects';
 import { engineeringPrinciples, identityDisciplines } from '@/data/story';
 
@@ -17,9 +18,9 @@ export default function HomePage() {
       <SiteNav />
 
       {/* =====================================================================
-          01. FAST ARCHITECTURAL HERO + INTERACTIVE 3D RUBIK'S CUBE
+          01. ARCHITECTURAL SYNE HERO + INTERACTIVE 3D HANGING LANYARD CARD
           ===================================================================== */}
-      <section className="relative pt-28 pb-16 sm:pt-34 sm:pb-22 overflow-hidden">
+      <section className="relative pt-26 pb-14 sm:pt-30 sm:pb-18 overflow-hidden">
         {/* Zero-JS GPU CSS Radial Studio Lighting (70% Black / 20% Blue / 10% Orange) */}
         <div
           aria-hidden="true"
@@ -31,7 +32,7 @@ export default function HomePage() {
         />
 
         <div className="frame relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
               <MiniIsoCube />
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
@@ -39,10 +40,14 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="display-giant text-[clamp(2.6rem,5.8vw,4.9rem)] m-0 max-w-[16ch]">
+            <h1 className="display-giant text-[clamp(2.2rem,4.4vw,4.15rem)] m-0">
               Engineering intelligence beneath the{' '}
               <span className="text-[#EF5514]">abstraction</span>.
             </h1>
+
+            <p className="font-editorial text-xl sm:text-2xl text-white/90 m-0">
+              Where low-level systems discipline meets tactile digital craft.
+            </p>
 
             <p className="text-base sm:text-lg text-[#A1AABD] max-w-[54ch] leading-relaxed m-0">
               Designing quantized edge-inference pipelines, zero-STL retrieval engines, causal CRDT collaborative workspaces, and multi-pass compiler toolchains.
@@ -62,10 +67,15 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <RubiksCubeClient />
+            <LanyardCardClient />
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          02. ETHOS — BIG SYNE + INSTRUMENT SERIF SCROLL TYPOGRAPHY
+          ===================================================================== */}
+      <EthosTypographySection />
 
       {/* =====================================================================
           02. COMPACT FEATURED RESEARCH SPLIT (TERNARY-DIAGNOSTIC)
@@ -244,46 +254,56 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          04. ARCHITECTURAL PRINCIPLES + INTERACTIVE 3D MODULAR BOX MATRIX
+          04. ARCHITECTURAL PRINCIPLES + 3D RUBIK'S CUBE & MODULAR BOX STUDIO
           ===================================================================== */}
       <section className="band-sec py-20 sm:py-26">
-        <div className="frame grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-8">
-            <div>
-              <span className="micro-accent block mb-2">System Design Intent</span>
-              <h2 className="display-lg text-[clamp(1.9rem,3.8vw,3rem)] m-0">
-                Principles behind the architecture
-              </h2>
-            </div>
+        <div className="frame space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div>
+                <span className="micro-accent block mb-2">System Design Intent</span>
+                <h2 className="display-lg text-[clamp(1.8rem,3.4vw,2.75rem)] m-0">
+                  Principles behind the architecture
+                </h2>
+              </div>
 
-            <div className="space-y-6">
-              {engineeringPrinciples.map((item) => (
-                <div
-                  key={item.code}
-                  className="p-5 rounded-2xl border border-white/12 bg-[#07080B]/70 flex items-start gap-4"
-                >
-                  <span className="font-mono text-xs font-semibold text-[#EF5514] pt-1 shrink-0">
-                    {item.code}
-                  </span>
-                  <div className="space-y-1.5">
-                    <h3 className="font-display font-bold text-lg sm:text-xl text-white m-0">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#A1AABD] leading-relaxed m-0">
-                      {item.detail}
-                    </p>
+              <div className="space-y-4">
+                {engineeringPrinciples.map((item) => (
+                  <div
+                    key={item.code}
+                    className="p-5 rounded-2xl border border-white/12 bg-[#07080B]/75 flex items-start gap-4"
+                  >
+                    <span className="font-mono text-xs font-semibold text-[#EF5514] pt-1 shrink-0">
+                      {item.code}
+                    </span>
+                    <div className="space-y-1.5">
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-white m-0">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-[#A1AABD] leading-relaxed m-0">
+                        {item.detail}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-5 flex flex-col lg:items-end">
-            <div className="w-full max-w-[420px] space-y-3">
-              <span className="micro-index text-white/70 block">
-                Interactive State Blocks · Click to flip
-              </span>
-              <KineticBoxMatrix />
+            <div className="lg:col-span-6 space-y-6">
+              <div className="rounded-3xl border border-white/12 bg-[#07080B]/65 p-5 sm:p-6 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="micro-accent">Interactive 3D Cube Permutation</span>
+                  <span className="micro-index text-white/60">Three.js · Live Slices</span>
+                </div>
+                <RubiksCubeClient compact />
+              </div>
+
+              <div className="rounded-3xl border border-white/12 bg-[#07080B]/65 p-5 sm:p-6 space-y-3">
+                <span className="micro-index text-white/75 block">
+                  Modular State Matrix · Click blocks to flip
+                </span>
+                <KineticBoxMatrix />
+              </div>
             </div>
           </div>
         </div>

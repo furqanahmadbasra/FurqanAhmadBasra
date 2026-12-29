@@ -65,7 +65,7 @@ export default function ContactPage() {
             <span className="micro-accent">Contact · Islamabad &amp; Global Remote</span>
           </div>
 
-          <h1 className="display-giant text-[clamp(2.4rem,5.6vw,4.6rem)] m-0 max-w-4xl">
+          <h1 className="display-giant text-[clamp(2.15rem,4.4vw,4rem)] m-0 max-w-4xl">
             Open for engineering roles, applied AI &amp;{' '}
             <span className="text-[#EF5514]">system builds</span>.
           </h1>

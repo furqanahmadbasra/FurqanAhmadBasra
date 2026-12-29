@@ -39,7 +39,7 @@ export default function WorkPage() {
                 <MiniIsoCube />
                 <span className="micro-accent">Domain Filter</span>
               </div>
-              <h1 className="display-giant text-[clamp(2.3rem,5.2vw,4.2rem)] m-0">
+              <h1 className="display-giant text-[clamp(2.1rem,4.2vw,3.8rem)] m-0">
                 Inspect systems by{' '}
                 <span className="text-[#EF5514]">technical track</span>.
               </h1>
