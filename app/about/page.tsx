@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -5,15 +6,46 @@ import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { RevealBlock } from '@/components/visuals/GsapChoreography';
 import { MiniIsoCube } from '@/components/visuals/KineticBoxes';
+import { AEO_FAQS, getFaqJsonLd, serializeJsonLd, SITE_URL } from '@/data/seo';
 import {
   capabilityConstellations,
   chaptersOfJourney,
   craftSignals,
 } from '@/data/story';
 
+export const metadata: Metadata = {
+  title: 'About Furqan Ahmad Basra (Furqan Basra) — AI Developer & Systems Engineer',
+  description:
+    'Background, NUST Computer Science education, NSTP AI/cybersecurity internship, and full-stack & compiler engineering practice of Furqan Ahmad Basra (Furqan Basra).',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About Furqan Ahmad Basra — AI Developer & Systems Engineer',
+    description:
+      'Computer Science engineer at NUST Islamabad specializing in quantized edge AI, RAG retrieval systems, CRDT distributed apps, and C/C++ compilers.',
+    url: `${SITE_URL}/about`,
+    type: 'profile',
+    images: [
+      {
+        url: '/portrait.webp',
+        width: 900,
+        height: 1125,
+        alt: 'Furqan Ahmad Basra — AI Developer & Systems Software Engineer',
+      },
+    ],
+  },
+};
+
 export default function AboutPage() {
+  const faqJsonLd = getFaqJsonLd();
+
   return (
     <div className="canvas-shell band-dom">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      />
       <SiteNav />
 
       {/* =====================================================================
@@ -206,7 +238,35 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-14 flex flex-wrap gap-3.5">
+          <div className="mt-16 pt-14 rule-top">
+            <RevealBlock className="mb-8 space-y-2">
+              <span className="micro-accent block">04 // Quick Profile Reference</span>
+              <h2 className="display-lg text-[clamp(1.6rem,2.6vw,2.2rem)] m-0">
+                Common questions about my engineering work
+              </h2>
+            </RevealBlock>
+
+            <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#080A10]/85 overflow-hidden">
+              {AEO_FAQS.map((item) => (
+                <details key={item.question} className="group p-6">
+                  <summary className="list-none flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-base sm:text-lg text-white">
+                    <span>{item.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-sm text-[#EF5514] transition-transform duration-200 group-open:rotate-45 shrink-0"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3.5 text-sm sm:text-[0.95rem] text-[#A1AABD] leading-relaxed max-w-[74ch] m-0">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-wrap gap-3.5">
             <Link href="/projects" className="btn-vermilion">
               Explore Archive <ArrowRight size={16} aria-hidden="true" />
             </Link>

@@ -1,0 +1,240 @@
+# Furqan Ahmad Basra (Furqan Basra) — Complete Technical Dossier (llms-full.txt)
+
+> Comprehensive machine-readable profile of Furqan Ahmad Basra (aliases: Furqan Basra, Furqan Ahmad, Furqan, Basra), AI Developer, Applied Machine Learning Engineer, and Full-Stack Systems Software Engineer at NUST Islamabad.
+
+## Identity & Contact
+- Full Name: Furqan Ahmad Basra
+- Name Variations: Furqan Basra, Furqan Ahmad, Furqan, Basra
+- Roles: AI Developer | Applied ML & RAG Engineer | Full-Stack & Systems Software Engineer
+- Education: B.S. Computer Science, National University of Sciences and Technology (NUST), Islamabad, Pakistan
+- Website: https://furqanahmadbasra.vercel.app
+- Email: furqanacc5785@gmail.com
+- Phone: +92 334 6525807
+- GitHub: https://github.com/furqanahmadbasra
+- LinkedIn: https://www.linkedin.com/in/furqan-ahmad-basra-1812b62a2/
+- Availability: Open globally for Applied AI, Software Engineering, and Full-Stack roles & technical consulting.
+
+## Professional Experience & Applied Practice
+### Freelance AI & Automation Engineer — Independent Client Delivery (Current)
+Architecting retrieval-backed AI assistants, multi-step n8n & ETL workflows, analytical dashboards, and accessible production web systems.
+
+### AI / ML Cybersecurity Intern — Agritech Cybersecurity Zone · NSTP (Internship)
+Integrated machine-learning anomaly and web-attack classifiers alongside deterministic rule engines inside monitored Linux firewall pipelines.
+
+### B.S. Computer Science — NUST · Islamabad (Final Year)
+Researching ultra-low-bitwidth offline respiratory screening while building across compilers, distributed computing, and applied ML.
+
+## Technical Stack & Engineering Capabilities
+- **AI, Post-Training & Retrieval:** PyTorch, Knowledge Distillation, Ternary Quantization, LoRA / QLoRA, Faster-Whisper, BiLSTM Attention, Cross-Attention Reranking, ChromaDB, Pinecone
+- **Full-Stack & Spatial Interfaces:** Next.js, React, TypeScript, Konva.js, Leaflet.js, Tailwind CSS, Three.js / WebGL, Flutter, PySide6 / PyQt5
+- **Distributed Backends & Automation:** Node.js, FastAPI, Spring Boot, Crow C++, Socket.IO, Lamport Clocks & CRDTs, MQTT, n8n, PostgreSQL / Prisma, Redis
+- **Compilers, Big Data & Security:** C++, C, Flex & Bison, Three-Address Code, LLVM IR, Hadoop / MapReduce, MinHash / LSH, Hamming SEC-DED, Linux
+
+## Complete Engineering Systems Catalogue (23 Documented Systems)
+
+### 1. Ternary-Diagnostic
+- **URL:** https://furqanahmadbasra.vercel.app/work/ternary-diagnostic
+- **Domain Track:** AI & Signal Inference (Final Year Research)
+- **Technologies:** Python, PyTorch, Spectral Acoustics, Knowledge Distillation, Ternary Quantization
+- **Technical Intent:** Ultra-low-bitwidth multimodal edge inference for disconnected clinical respiratory triage.
+- **Engineering Objective:** Eliminating floating-point compute bottlenecks and cloud latency so diagnostic signal modeling operates deterministically offline.
+- **Architectural Summary:** Designed to bring decision-support screening to zero-connectivity environments by distilling spectral bio-acoustic representations into ternary-quantized neural kernels executable on constrained hardware.
+- **Execution Pipeline:** Bio-Acoustic Signal Conditioning -> Time-Frequency Spectral Tensor -> Teacher-Student Logit Distillation -> Ternary Weight Discretization -> Offline Decision-Support Runtime
+
+### 2. Clutch.ai
+- **URL:** https://furqanahmadbasra.vercel.app/work/clutch-ai
+- **Domain Track:** AI & Signal Inference (Semester 6)
+- **Technologies:** Python, PyTorch, Faster-Whisper, BiLSTM Attention, ChromaDB, QLoRA
+- **Technical Intent:** Context-gated real-time speech retrieval pairing quantized ASR with cross-attention reranking.
+- **Engineering Objective:** Decoupling continuous audio transcription from retrieval execution through neural intent filtering and hybrid local/cloud inference.
+- **Architectural Summary:** Built to prevent noisy, indiscriminate LLM invocations during live technical dialogue—gating vector lookup behind sequence-level intent classification and domain-tuned contrastive embeddings.
+- **Execution Pipeline:** Dual-Stream Audio & VAD -> Quantized Speech Transcription -> Attention-Based Intent Gate -> Contrastive Vector Lookup -> Cross-Attention Reranker & Overlay
+
+### 3. Axion Search Engine
+- **URL:** https://furqanahmadbasra.vercel.app/work/search-engine
+- **Domain Track:** Compilers & Low-Level (Semester 3)
+- **Technologies:** C++ (Zero-STL), Custom Hash Tables, Barrel Indexing, TF-IDF, Crow HTTP, React
+- **Technical Intent:** Zero-STL C++ information retrieval engine built over custom hash lexicons and barrel indexes.
+- **Engineering Objective:** Sustaining deterministic multi-term, phrase, and prefix lookup performance through manual memory partitioning.
+- **Architectural Summary:** Engineered without standard container abstractions to control heap layout, collision resolution, and partitioned inverted/positional posting traversal directly in memory.
+- **Execution Pipeline:** Stream Tokenizer -> Open-Addressed Hash Lexicon -> Forward Document Registry -> Barrel-Partitioned Inverted Index -> Positional Phrase & TF-IDF Ranker
+
+### 4. DreamHome
+- **URL:** https://furqanahmadbasra.vercel.app/work/dreamhome
+- **Domain Track:** Distributed & Web Systems (Semester 6)
+- **Technologies:** TypeScript, React, Konva.js, Socket.IO, Lamport Clocks, CRDTs, Redis, PostgreSQL
+- **Technical Intent:** Lock-free collaborative spatial canvas synchronized via Lamport logical clocks and LWW CRDTs.
+- **Engineering Objective:** Reconciling out-of-order distributed mutations locally at interactive frame rates with replicated snapshot persistence.
+- **Architectural Summary:** Architected to eliminate pessimistic object locking across concurrent peers manipulating shared 2D room scenes—guaranteeing eventual state convergence and fault-tolerant session hydration.
+- **Execution Pipeline:** Optimistic Scene Mutation -> Lamport Causal Timestamping -> WebSocket & Pub/Sub Relay -> Deterministic CRDT State Merge -> Replicated Relational Snapshots
+
+### 5. Mini Compiler & IR Optimizer
+- **URL:** https://furqanahmadbasra.vercel.app/work/compiler
+- **Domain Track:** Compilers & Low-Level (Semester 6)
+- **Technologies:** C, Flex, Bison, LL(1) Tables, Three-Address Code, Clang / LLVM IR
+- **Technical Intent:** Multi-pass language lowering toolchain spanning formal grammar parsing, TAC optimization, and LLVM IR.
+- **Engineering Objective:** Eliminating redundant computation and dead control paths through composable fixed-point intermediate representation passes.
+- **Architectural Summary:** Constructed to expose how high-level imperative constructs transform across lexical scanning, scoped semantic verification, intermediate representation passes, and target code emission.
+- **Execution Pipeline:** Lexical Token Scanner -> Formal Grammar & LL(1) Parsers -> Scoped Symbol & Type Checker -> Multi-Pass TAC Optimizer -> LLVM IR & Bytecode Backend
+
+### 6. Flowra
+- **URL:** https://furqanahmadbasra.vercel.app/work/flowra
+- **Domain Track:** Distributed & Web Systems (Semester 6)
+- **Technologies:** Node.js, AI Agents, REST Webhooks, GitHub API, Jira API, Slack / Discord APIs
+- **Technical Intent:** Event-driven agentic orchestration correlating repository telemetry with asynchronous team streams.
+- **Engineering Objective:** Grounding automated workflow state transitions in cross-platform commit, review, and communication evidence.
+- **Architectural Summary:** Conceived to bridge the gap between conversational standup claims and verifiable version-control activity—enforcing human-in-the-loop approval before mutating project tracking state.
+- **Execution Pipeline:** Multi-Platform Webhook Intake -> Event Normalization Bus -> Agentic Proof-of-Work Correlator -> Discrepancy Telemetry Engine -> Human-Gated State Sync
+
+### 7. Document Intelligence Pipeline
+- **URL:** https://furqanahmadbasra.vercel.app/work/document-intelligence
+- **Domain Track:** AI & Signal Inference (Semester 6)
+- **Technologies:** Python, Hadoop, MapReduce, MinHash / LSH, PageRank, RAG
+- **Technical Intent:** Distributed MapReduce deduplication and passage-cited hybrid retrieval over institutional corpora.
+- **Engineering Objective:** Preventing redundant corpus noise and ungrounded generation through probabilistic similarity filtering and inline citation binding.
+- **Architectural Summary:** Designed to prune near-duplicate document revisions via locality-sensitive hashing prior to structure-aware chunking, lexical-graph ranking, and provenance-grounded synthesis.
+- **Execution Pipeline:** Structure-Aware Document Parsing -> MapReduce Shingling & Cleaning -> MinHash / SimHash LSH Pruning -> Hybrid Lexical & Vector Index -> Passage-Cited Synthesis
+
+### 8. IntelliMail
+- **URL:** https://furqanahmadbasra.vercel.app/work/ai-email-reply
+- **Domain Track:** AI & Signal Inference (Semester 5)
+- **Technologies:** React, Node.js, n8n, LangChain, Pinecone, MongoDB
+- **Technical Intent:** Automated correspondence orchestration combining vector thread memory with intent-routed drafting.
+- **Engineering Objective:** Compressing repetitive triage latency while retaining editorial control and rollback safety.
+- **Architectural Summary:** Built to preserve longitudinal conversational context across multi-turn support threads using semantic embedding retrieval, deterministic workflow routing, and versioned human review.
+- **Execution Pipeline:** Inbound Webhook Orchestration -> Intent Classification Router -> Vector Thread Memory Lookup -> Context-Conditioned Draft Engine -> Versioned Review Workspace
+
+### 9. ECC Memory Scrubbing Simulator
+- **URL:** https://furqanahmadbasra.vercel.app/work/ecc-simulator
+- **Domain Track:** Compilers & Low-Level (Semester 5)
+- **Technologies:** Python, PySide6, Hamming SEC-DED, OS Reliability, Fault Simulation
+- **Technical Intent:** Operating-system fault-tolerance instrumentation modeling Hamming SEC-DED codes and patrol scrubbing.
+- **Engineering Objective:** Preventing latent single-bit upsets from accumulating into unrecoverable double-bit kernel corruption.
+- **Architectural Summary:** Engineered to study how proactive background memory sweeping interacts with single-error-correcting, double-error-detecting parity syndromes under stochastic bit-flip injection.
+- **Execution Pipeline:** Memory Controller & Parity Encoder -> Stochastic Fault Injection Engine -> Background Patrol Scrubber -> Syndrome Repair & Trap Decoder -> Desktop Reliability Telemetry UI
+
+### 10. Adaptive AI Firewall
+- **URL:** https://furqanahmadbasra.vercel.app/work/ai-firewall
+- **Domain Track:** Defensive Intelligence (NSTP Internship)
+- **Technologies:** Python, Linux CLI, Scikit-learn, Network Traffic Analysis, Telemetry Logging
+- **Technical Intent:** Hybrid network defense pipeline pairing deterministic packet rules with anomaly-scoring classifiers.
+- **Engineering Objective:** Layering behavioral anomaly inference behind low-overhead rule filtering inside live Linux traffic pipelines.
+- **Architectural Summary:** Developed during NSTP cybersecurity research to detect polymorphic web-traffic anomalies that evade static signatures while calibrating alert thresholds through operational feedback.
+- **Execution Pipeline:** Traffic Flow Capture -> Linux / Python Feature Extraction -> Deterministic Rule Filter -> ML Behavioral Anomaly Scorer -> Context-Adaptive Threshold Loop
+
+### 11. Agronomic Yield Forecaster
+- **URL:** https://furqanahmadbasra.vercel.app/work/crop-yield
+- **Domain Track:** AI & Signal Inference (Semester 5)
+- **Technologies:** Python, Scikit-learn, XGBoost, LightGBM, CatBoost, FastAPI, React
+- **Technical Intent:** Multi-source environmental regression fusing soil profiles, meteorology, and historical harvest records.
+- **Engineering Objective:** Capturing non-linear soil-moisture and thermal accumulation dynamics across heterogeneous geographies.
+- **Architectural Summary:** Structured around domain-engineered agro-climatic features and cross-validated gradient-boosted ensembles exposed through typed inference endpoints for scenario modeling.
+- **Execution Pipeline:** Spatial-Temporal Dataset Join -> Agro-Climatic Feature Synthesis -> Cross-Validated Ensemble Benchmarking -> FastAPI Inference Service -> Interactive Scenario Console
+
+### 12. Recruitment Analytics Warehouse
+- **URL:** https://furqanahmadbasra.vercel.app/work/fifa-analytics
+- **Domain Track:** AI & Signal Inference (Semester 5)
+- **Technologies:** Python, Pandas, NumPy, Plotly Dash, Unsupervised Clustering
+- **Technical Intent:** Large-scale longitudinal data normalization, unsupervised archetype clustering, and scouting BI.
+- **Engineering Objective:** Restoring statistical validity across longitudinal records prior to unsupervised role segmentation.
+- **Architectural Summary:** Transforms noisy multi-snapshot athletic archives into canonical analytical schemas to uncover tactical role clusters and valuation inefficiencies through interactive visual filtering.
+- **Execution Pipeline:** Longitudinal Snapshot Deduplication -> Schema & Entity Canonicalization -> Unsupervised Role Clustering -> Interactive Multi-Facet Dash UI
+
+### 13. Bayesian Diagnostic Network
+- **URL:** https://furqanahmadbasra.vercel.app/work/disease-prediction
+- **Domain Track:** AI & Signal Inference (Semester 3)
+- **Technologies:** Python, Bayesian Networks, Probabilistic Graphical Models, Inference
+- **Technical Intent:** Directed probabilistic graphical model performing belief propagation under partial clinical evidence.
+- **Engineering Objective:** Quantifying diagnostic uncertainty explicitly as incremental observations enter the graph.
+- **Architectural Summary:** Models conditional dependencies across overlapping symptom topologies to output calibrated posterior differential distributions rather brittle binary decisions.
+- **Execution Pipeline:** Directed Causal Graph Topology -> Conditional Probability Estimation -> Incremental Evidence Conditioning -> Posterior Belief Propagation
+
+### 14. Eventify
+- **URL:** https://furqanahmadbasra.vercel.app/work/eventify
+- **Domain Track:** Distributed & Web Systems (Semester 4)
+- **Technologies:** MongoDB, Express.js, React, Node.js, Leaflet.js, RBAC
+- **Technical Intent:** Geospatial event discovery and role-gated venture matching platform built on MERN and Leaflet.
+- **Engineering Objective:** Unifying geographic community discovery, registration concurrency, and structured venture networking.
+- **Architectural Summary:** Synchronizes interactive viewport map clustering with multi-axis facet filtering, automated capacity waitlists, and segmented founder-advisor-investor workspaces.
+- **Execution Pipeline:** Role-Based Identity & Profiles -> Geospatial Pin & Facet Engine -> Atomic Registration & Waitlist Queue -> Multi-Pane Venture Workspace
+
+### 15. Custom Cover Studio
+- **URL:** https://furqanahmadbasra.vercel.app/work/mobile-cover-store
+- **Domain Track:** Distributed & Web Systems (Semester 4)
+- **Technologies:** Next.js, TypeScript, PostgreSQL, Prisma ORM, Canvas Composition
+- **Technical Intent:** Browser-based vector/raster customization canvas backed by typed relational order fulfillment.
+- **Engineering Objective:** Preserving exact spatial composition metadata from interactive browser canvas to print fulfillment.
+- **Architectural Summary:** Pairs interactive client-side template masking and transform serialization with normalized Prisma/PostgreSQL schemas tracking production through dispatch.
+- **Execution Pipeline:** Hardware Cutout Mask Engine -> Interactive Layer & Transform Canvas -> Design State Serialization -> Normalized Relational Fulfillment
+
+### 16. MQTT Telemetry Fleet Console
+- **URL:** https://furqanahmadbasra.vercel.app/work/iot-dashboard
+- **Domain Track:** Distributed & Web Systems (Semester 4)
+- **Technologies:** React, Node.js, MongoDB, MQTT, Stream Processing
+- **Technical Intent:** Asynchronous pub/sub sensor ingestion broker with inline threshold evaluation and live stream UI.
+- **Engineering Objective:** Delivering low-overhead fleet observability and immediate excursion alerting over pub/sub transport.
+- **Architectural Summary:** Decouples high-frequency device heartbeats and environmental telemetry from HTTP polling by evaluating alert rules directly on incoming MQTT topic streams.
+- **Execution Pipeline:** MQTT Topic Broker Ingestion -> Inline Stream Rule Evaluator -> Time-Series Document Persistence -> Live Telemetry & Alert Console
+
+### 17. Realtime Mobile Messenger
+- **URL:** https://furqanahmadbasra.vercel.app/work/gmail-chat
+- **Domain Track:** Mobile Architecture (Independent Build)
+- **Technologies:** Flutter, Dart, Firebase Auth, Cloud Firestore, FCM
+- **Technical Intent:** Cross-platform Flutter messaging client featuring on-device history indexing and cloud push sync.
+- **Engineering Objective:** Maintaining instant local search responsiveness alongside synchronized real-time mobile streams.
+- **Architectural Summary:** Combines OAuth-verified identity, live Firestore document streams, presence signaling, and a local substring index for zero-latency offline conversation search.
+- **Execution Pipeline:** Google OAuth Identity Boundary -> Realtime Firestore Room Streams -> On-Device Inverted Chat Index -> Background FCM Push Delivery
+
+### 18. Vision & Detection Workflows
+- **URL:** https://furqanahmadbasra.vercel.app/work/computer-vision-suite
+- **Domain Track:** AI & Signal Inference (Independent Build)
+- **Technologies:** Python, OpenCV, YOLO, PyTorch, Image Conditioning
+- **Technical Intent:** Deterministic OpenCV conditioning pipelines and real-time YOLO object localization studies.
+- **Engineering Objective:** Eliminating preprocessing drift between training augmentation loops and live frame inference.
+- **Architectural Summary:** Establishes reproducible spatial filtering, color-space normalization, and augmentation hygiene supporting downstream medical and real-time detection models.
+- **Execution Pipeline:** Frame Acquisition & Hygiene -> Spatial & Color-Space Conditioning -> Augmentation Pipeline -> YOLO Localization & Evaluation
+
+### 19. Transactional Commerce ERP
+- **URL:** https://furqanahmadbasra.vercel.app/work/laptop-store-management
+- **Domain Track:** Distributed & Web Systems (Semester 2)
+- **Technologies:** Java, Spring Boot, MySQL, Thymeleaf, REST APIs
+- **Technical Intent:** Layered Java Spring Boot retail backend enforcing ACID inventory consistency and admin analytics.
+- **Engineering Objective:** Guaranteeing concurrent checkout and inventory state integrity through strict relational modeling.
+- **Architectural Summary:** Implements service-level transactional boundaries over relational MySQL schemas alongside dynamic server-rendered catalog filtering and executive stock reporting.
+- **Execution Pipeline:** Session & Role Security Layer -> Server-Rendered Facet Catalog -> ACID Order & Inventory Service -> Administrative Reporting Console
+
+### 20. Enterprise Security Risk Matrix
+- **URL:** https://furqanahmadbasra.vercel.app/work/information-security-risk-assessment
+- **Domain Track:** Defensive Intelligence (Semester 3)
+- **Technologies:** Information Security, Threat Modeling, Risk Governance, Security Controls
+- **Technical Intent:** Structured asset-threat-vulnerability modeling and prioritized defense-in-depth control architecture.
+- **Engineering Objective:** Translating raw technical vulnerabilities into prioritized residual-risk reduction controls.
+- **Architectural Summary:** Maps organizational trust boundaries, attack surfaces, and exposure vectors into an auditable remediation roadmap aligned with enterprise governance.
+- **Execution Pipeline:** Asset & Trust-Boundary Inventory -> Threat & Exposure Correlation -> Quantitative Severity Matrix -> Defense-in-Depth Control Plan
+
+### 21. Production Client Web & CMS
+- **URL:** https://furqanahmadbasra.vercel.app/work/client-website-development
+- **Domain Track:** Distributed & Web Systems (Client Delivery)
+- **Technologies:** React, Next.js, TypeScript, Tailwind CSS, Headless CMS
+- **Technical Intent:** Accessible, responsive commercial frontend architecture paired with schema-guarded self-serve CMS.
+- **Engineering Objective:** Decoupling day-to-day business content publishing from developer deployment cycles.
+- **Architectural Summary:** Engineered for commercial stakeholders requiring fast cross-device rendering, hardened lead-capture pipelines, and structured content autonomy without layout fragility.
+- **Execution Pipeline:** Information Architecture -> Accessible Responsive UI System -> Schema-Constrained Headless CMS -> Spam-Hardened Lead Pipeline
+
+### 22. Access Telemetry Simulator
+- **URL:** https://furqanahmadbasra.vercel.app/work/smart-door-monitoring
+- **Domain Track:** Distributed & Web Systems (Independent Build)
+- **Technologies:** TypeScript, State Machines, Telemetry UX, Simulation
+- **Technical Intent:** Deterministic state-machine UI and event-injection harness for residential access monitoring.
+- **Engineering Objective:** Validating high-trust glanceable security states and edge transitions prior to hardware binding.
+- **Architectural Summary:** Decouples security interface verification from physical lock hardware via controllable event simulation covering bolt states, power decay, and audit trails.
+- **Execution Pipeline:** Synthetic Event Injection Harness -> Deterministic Lock State Machine -> Real-Time Audit Ledger UI
+
+### 23. Zero-Heap C & Minimax Engine
+- **URL:** https://furqanahmadbasra.vercel.app/work/tic-tac-toe
+- **Domain Track:** Compilers & Low-Level (Semester 1)
+- **Technologies:** C, Raylib, Minimax Game Tree, Static Memory
+- **Technical Intent:** Stack-disciplined procedural C game loop driving an adversarial Minimax search tree in Raylib.
+- **Engineering Objective:** Enforcing strict stack-only memory safety across recursive adversarial tree traversal.
+- **Architectural Summary:** Constructed with zero dynamic heap allocation to combine deterministic 60fps native window rendering with exhaustive game-theoretic state evaluation.
+- **Execution Pipeline:** Native Raylib Frame Loop -> Stack-Allocated State Array -> Recursive Minimax Evaluator -> Deterministic State Reset

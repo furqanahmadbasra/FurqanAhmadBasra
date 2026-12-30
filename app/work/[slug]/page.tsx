@@ -6,6 +6,11 @@ import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { ProjectVisual } from '@/components/visuals/ProjectVisual';
 import { categoryLabels, projects } from '@/data/projects';
+import {
+  getProjectDetailJsonLd,
+  serializeJsonLd,
+  SITE_URL,
+} from '@/data/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -19,9 +24,42 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: 'System Not Found' };
+  const track = categoryLabels[project.category];
   return {
-    title: project.title,
-    description: project.intent,
+    title: `${project.title} — ${track}`,
+    description: `${project.intent} ${project.purpose} Engineered by Furqan Ahmad Basra.`,
+    keywords: [
+      project.title,
+      track,
+      ...project.tech,
+      'Furqan Ahmad Basra',
+      'Furqan Basra',
+      'AI Developer',
+      'Systems Software Engineer',
+    ],
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} · Furqan Ahmad Basra`,
+      description: `${project.intent} ${project.purpose}`,
+      url: `${SITE_URL}/work/${project.slug}`,
+      type: 'article',
+      images: [
+        {
+          url: project.visual,
+          width: 960,
+          height: 600,
+          alt: `${project.title} architecture diagram by Furqan Ahmad Basra`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} · Furqan Ahmad Basra`,
+      description: project.intent,
+      images: [project.visual],
+    },
   };
 }
 
@@ -36,9 +74,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const related = projects
     .filter((p) => p.category === project.category && p.slug !== project.slug)
     .slice(0, 2);
+  const projectJsonLd = getProjectDetailJsonLd(project);
 
   return (
     <div className="canvas-shell band-dom">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd) }}
+      />
       <SiteNav />
 
       {/* =====================================================================

@@ -3,6 +3,12 @@ import { Syne, Instrument_Serif, Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mon
 import { CustomCursor } from "@/components/interactive/CustomCursor";
 import { ClickSpark } from "@/components/interactive/ClickSpark";
 import { SmoothScroller } from "@/components/layout/SmoothScroller";
+import {
+  CORE_KEYWORDS,
+  SITE_URL,
+  getGlobalEntityGraph,
+  serializeJsonLd,
+} from "@/data/seo";
 import "./globals.css";
 
 const syne = Syne({
@@ -44,21 +50,52 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://furqanahmadbasra.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Furqan Ahmad Basra — Applied AI, Distributed Systems & Compilers",
+    default:
+      "Furqan Ahmad Basra (Furqan Basra) — AI Developer, Applied ML & Systems Engineer",
     template: "%s · Furqan Ahmad Basra",
   },
   description:
-    "Engineering portfolio of Furqan Ahmad Basra — quantized edge intelligence, low-latency retrieval architectures, CRDT distributed systems, and compiler toolchains.",
-  authors: [{ name: "Furqan Ahmad Basra" }],
+    "Furqan Ahmad Basra (Furqan Basra) is an AI Developer, Applied Machine Learning Engineer, and Systems Software Engineer building quantized edge AI, RAG retrieval engines, distributed CRDT full-stack web apps, and compiler toolchains.",
+  applicationName: "Furqan Ahmad Basra Portfolio",
+  authors: [{ name: "Furqan Ahmad Basra", url: SITE_URL }],
+  creator: "Furqan Ahmad Basra",
+  publisher: "Furqan Ahmad Basra",
+  category: "technology",
+  keywords: CORE_KEYWORDS,
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": "/llms.txt",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Furqan Ahmad Basra — Applied AI & Systems Engineering",
+    title:
+      "Furqan Ahmad Basra — AI Developer, Applied ML & Systems Software Engineer",
     description:
-      "Quantized edge intelligence, low-latency retrieval architectures, CRDT distributed systems, and compiler toolchains.",
-    url: "https://furqanahmadbasra.vercel.app",
+      "Official portfolio of Furqan Ahmad Basra (Furqan Basra): quantized edge intelligence, neural RAG search, distributed CRDT web systems, and compiler engineering.",
+    url: SITE_URL,
     siteName: "Furqan Ahmad Basra",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Furqan Ahmad Basra — AI Developer & Systems Software Engineer",
+    description:
+      "AI Developer & Systems Engineer building quantized edge AI, RAG retrieval engines, CRDT web platforms, and C/C++ compiler systems.",
   },
 };
 
@@ -67,6 +104,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const entityGraph = getGlobalEntityGraph();
+
   return (
     <html
       lang="en"
@@ -74,6 +113,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(entityGraph),
+          }}
+        />
         <a href="#main-canvas" className="skip-link">
           Skip to content
         </a>

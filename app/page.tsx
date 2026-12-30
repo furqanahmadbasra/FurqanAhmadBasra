@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
@@ -8,7 +9,25 @@ import { KineticBoxMatrix, MiniIsoCube } from '@/components/visuals/KineticBoxes
 import { ProjectVisual } from '@/components/visuals/ProjectVisual';
 import { EthosTypographySection, RevealBlock } from '@/components/visuals/GsapChoreography';
 import { categoryLabels, featuredProjects } from '@/data/projects';
+import { getHomePageJsonLd, serializeJsonLd, SITE_URL } from '@/data/seo';
 import { engineeringPrinciples, identityDisciplines } from '@/data/story';
+
+export const metadata: Metadata = {
+  title:
+    'Furqan Ahmad Basra (Furqan Basra) — AI Developer, Applied ML & Systems Engineer',
+  description:
+    'Official portfolio of Furqan Ahmad Basra (Furqan Basra), AI Developer and Systems Software Engineer building quantized edge AI, RAG retrieval engines, CRDT web platforms, and compiler toolchains.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Furqan Ahmad Basra — AI Developer & Systems Software Engineer',
+    description:
+      'Explore 23 AI, RAG, distributed CRDT, and C/C++ compiler systems engineered by Furqan Ahmad Basra.',
+    url: SITE_URL,
+    type: 'website',
+  },
+};
 
 const heroPillars = [
   { code: '01', label: 'Edge & Neural Inference', detail: 'Ternary & INT8 quantization' },
@@ -19,9 +38,14 @@ const heroPillars = [
 
 export default function HomePage() {
   const [primaryResearch, ...coreSystems] = featuredProjects;
+  const homeJsonLd = getHomePageJsonLd(featuredProjects);
 
   return (
     <div className="canvas-shell band-dom">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
+      />
       <SiteNav />
 
       {/* =====================================================================
