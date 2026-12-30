@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" role="presentation">
+  <defs>
+    <linearGradient id="pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#120094" stop-opacity="0" />
+      <stop offset="45%" stop-color="#120094" stop-opacity="0.9" />
+      <stop offset="75%" stop-color="#EF5514" stop-opacity="1" />
+      <stop offset="100%" stop-color="#EF5514" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="9" x2="1200" y2="9" stroke="#697388" stroke-opacity="0.22" stroke-width="1" />
+  <rect x="-220" y="8" width="220" height="2" rx="1" fill="url(#pulseBeam)">
+    <animate attributeName="x" values="-220;1200" dur="4.5s" repeatCount="indefinite" />
+  </rect>
+  <rect x="596" y="5" width="8" height="8" rx="1.5" transform="rotate(45 600 9)" fill="#EF5514" />
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236" role="img" aria-label="Technical Stack Matrix across AI, Retrieval, Full-Stack, and Systems Engineering">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace; }
+      @keyframes borderTrace {
+        from { stroke-dashoffset: 2800; }
+        to { stroke-dashoffset: 0; }
+      }
+      .trace-rect {
+        stroke-dasharray: 260 2540;
+        animation: borderTrace 9s linear infinite;
+      }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="232" rx="20" fill="#07080B" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="232" rx="20" fill="none" stroke="#EF5514" stroke-width="2" class="trace-rect" />
+
+  <!-- Column 1 -->
+  <g transform="translate(26, 24)">
+    <rect x="0" y="0" width="274" height="188" rx="14" fill="#0D1018" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <rect x="18" y="20" width="8" height="8" rx="2" fill="#EF5514" />
+    <text x="34" y="28" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">AI &amp; Neural Inference</text>
+    <line x1="18" y1="42" x2="256" y2="42" stroke="#FFFFFF" stroke-opacity="0.07" />
+
+    <text x="18" y="68" class="mono" font-size="11.5" fill="#CBD5E1">• PyTorch &amp; Deep Learning</text>
+    <text x="18" y="92" class="mono" font-size="11.5" fill="#CBD5E1">• Ternary / INT8 Quantization</text>
+    <text x="18" y="116" class="mono" font-size="11.5" fill="#CBD5E1">• Faster-Whisper &amp; Bio-Audio</text>
+    <text x="18" y="140" class="mono" font-size="11.5" fill="#CBD5E1">• YOLOv8 &amp; OpenCV Vision</text>
+    <text x="18" y="164" class="mono" font-size="11.5" fill="#8E98AD">• Knowledge Distillation</text>
+  </g>
+
+  <!-- Column 2 -->
+  <g transform="translate(316, 24)">
+    <rect x="0" y="0" width="274" height="188" rx="14" fill="#0D1018" stroke="#4D3BFF" stroke-opacity="0.35" />
+    <rect x="18" y="20" width="8" height="8" rx="2" fill="#1808C7" />
+    <text x="34" y="28" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">RAG &amp; Agentic Workflows</text>
+    <line x1="18" y1="42" x2="256" y2="42" stroke="#FFFFFF" stroke-opacity="0.07" />
+
+    <text x="18" y="68" class="mono" font-size="11.5" fill="#CBD5E1">• Cross-Attention Reranking</text>
+    <text x="18" y="92" class="mono" font-size="11.5" fill="#CBD5E1">• Pinecone &amp; Vector Memory</text>
+    <text x="18" y="116" class="mono" font-size="11.5" fill="#CBD5E1">• n8n Multi-Agent Pipelines</text>
+    <text x="18" y="140" class="mono" font-size="11.5" fill="#CBD5E1">• MapReduce &amp; MinHash LSH</text>
+    <text x="18" y="164" class="mono" font-size="11.5" fill="#8E98AD">• Cited Document Synthesis</text>
+  </g>
+
+  <!-- Column 3 -->
+  <g transform="translate(606, 24)">
+    <rect x="0" y="0" width="274" height="188" rx="14" fill="#0D1018" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <rect x="18" y="20" width="8" height="8" rx="2" fill="#F8FAFC" />
+    <text x="34" y="28" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">Full-Stack &amp; Distributed</text>
+    <line x1="18" y1="42" x2="256" y2="42" stroke="#FFFFFF" stroke-opacity="0.07" />
+
+    <text x="18" y="68" class="mono" font-size="11.5" fill="#CBD5E1">• Next.js 16, React &amp; TypeScript</text>
+    <text x="18" y="92" class="mono" font-size="11.5" fill="#CBD5E1">• FastAPI, Node.js &amp; Spring</text>
+    <text x="18" y="116" class="mono" font-size="11.5" fill="#CBD5E1">• Lamport &amp; LWW Spatial CRDTs</text>
+    <text x="18" y="140" class="mono" font-size="11.5" fill="#CBD5E1">• PostgreSQL, Redis &amp; Prisma</text>
+    <text x="18" y="164" class="mono" font-size="11.5" fill="#8E98AD">• Three.js, WebGL &amp; Docker</text>
+  </g>
+
+  <!-- Column 4 -->
+  <g transform="translate(896, 24)">
+    <rect x="0" y="0" width="278" height="188" rx="14" fill="#0D1018" stroke="#EF5514" stroke-opacity="0.38" />
+    <rect x="18" y="20" width="8" height="8" rx="2" fill="#EF5514" />
+    <text x="34" y="28" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">Compilers &amp; Core Systems</text>
+    <line x1="18" y1="42" x2="260" y2="42" stroke="#FFFFFF" stroke-opacity="0.07" />
+
+    <text x="18" y="68" class="mono" font-size="11.5" fill="#CBD5E1">• Modern C++ &amp; Strict C99</text>
+    <text x="18" y="92" class="mono" font-size="11.5" fill="#CBD5E1">• Zero-STL Barrel Search Index</text>
+    <text x="18" y="116" class="mono" font-size="11.5" fill="#CBD5E1">• Flex, Bison &amp; LL(1) Grammars</text>
+    <text x="18" y="140" class="mono" font-size="11.5" fill="#CBD5E1">• TAC Optimizer &amp; SSA LLVM IR</text>
+    <text x="18" y="164" class="mono" font-size="11.5" fill="#8E98AD">• Hamming SEC-DED &amp; Security</text>
+  </g>
+</svg>
