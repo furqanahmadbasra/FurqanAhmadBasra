@@ -1,5 +1,5 @@
 <a href="https://furqanahmadbasra.vercel.app">
-  <img src="./docs/assets/ascii-terminal.svg" width="100%" alt="Furqan Ahmad Basra — AI Developer & Systems Engineer" />
+  <img src="./docs/assets/dungeon-hero.svg" width="100%" alt="Furqan Ahmad Basra — AI Developer, Edge AI & SLMs, Systems" />
 </a>
 
 <p align="right">
@@ -8,34 +8,38 @@
   <a href="mailto:furqanacc5785@gmail.com">furqanacc5785@gmail.com</a>
 </p>
 
-### `~/about`
+### `~/whoami`
 
-- **Furqan Ahmad Basra** — AI Developer & Systems Software Engineer (**B.S. CS @ NUST**, Islamabad)
-- Building **quantized edge AI** (`{-1, 0, +1}` & INT8), **two-stage neural RAG**, **CRDT real-time systems**, and **C/C++ & LLVM IR toolchains**
-- Previously AI & cybersecurity engineering at **NSTP** + independent full-stack & automation builds
-- Full engineering archive & interactive lab → **[furqanahmadbasra.vercel.app](https://furqanahmadbasra.vercel.app)**
+- **Furqan Ahmad Basra** — AI Developer & Systems Software Engineer (**CS @ NUST**, Islamabad)
+- Currently working on **Edge AI & Small Language Models (SLMs)**
+- Building **low-latency RAG pipelines**, **agentic workflows**, **distributed CRDT systems**, and **C/C++ & compiler engines**
+- Previously AI & security engineering @ **NSTP** · live work at **[furqanahmadbasra.vercel.app](https://furqanahmadbasra.vercel.app)**
 
-### `~/stack`
+<img src="./docs/assets/skeleton-patrol.svg" width="100%" alt="" />
+
+### `~/inventory`
 
 ```txt
-lang      ::  Python · C++ · C · TypeScript · JavaScript · Java · SQL
-ai / ml   ::  PyTorch · RAG · Cross-Encoders · Faster-Whisper · Model Quantization · OpenCV
-systems   ::  Next.js · React · FastAPI · Node.js · WebSockets · CRDTs · Flex/Bison · LLVM IR
-infra     ::  PostgreSQL · Redis · Pinecone · Docker · Linux · n8n · Git
+languages  ::  Python · C++ · C · TypeScript · JavaScript · Java · SQL
+ai & slms  ::  PyTorch · Edge AI · SLMs · RAG · Faster-Whisper · Cross-Encoders · OpenCV
+systems    ::  Next.js · React · FastAPI · Node.js · WebSockets · CRDTs · Flex/Bison · LLVM IR
+tooling    ::  PostgreSQL · Redis · Pinecone · Docker · Linux · n8n · Git
 ```
 
-### `~/selected`
+### `~/quests`
 
-- **[Ternary-Diagnostic](https://furqanahmadbasra.vercel.app/work/ternary-diagnostic)** — ternary `{-1, 0, +1}` quantized bio-acoustic neural inference for offline edge hardware
-- **[Clutch.AI](https://furqanahmadbasra.vercel.app/work/clutch-ai)** — streaming INT8 Whisper ASR with BiLSTM intent gating & cross-attention RAG reranking
-- **[Axion](https://furqanahmadbasra.vercel.app/work/search-engine)** — zero-STL C++ inverted barrel search engine with custom memory arenas & positional postings
-- **[DreamHome](https://furqanahmadbasra.vercel.app/work/dreamhome)** — lock-free collaborative 2D spatial canvas powered by Lamport clocks & LWW CRDTs
-- **[Mini Compiler](https://furqanahmadbasra.vercel.app/work/compiler)** — C / Flex / Bison language frontend with TAC optimization passes lowering to SSA LLVM IR
+- **[Clutch.AI](https://furqanahmadbasra.vercel.app/work/clutch-ai)** — real-time streaming speech assistant with intent gating & neural RAG reranking
+- **[Axion](https://furqanahmadbasra.vercel.app/work/search-engine)** — zero-STL C++ inverted barrel search engine with custom memory arenas
+- **[DreamHome](https://furqanahmadbasra.vercel.app/work/dreamhome)** — real-time multi-peer 2D spatial workspace powered by CRDTs & WebSockets
+- **[Flowra](https://furqanahmadbasra.vercel.app/work/flowra)** — agentic engineering workflow orchestrator across Git & async team channels
+- **[Mini Compiler](https://furqanahmadbasra.vercel.app/work/compiler)** — C / Flex / Bison language frontend with TAC optimizer passes & LLVM IR backend
 
 ### `~/activity`
 
 <a href="https://github.com/furqanahmadbasra">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=furqanahmadbasra&bg_color=07080b&color=a1aabd&line=ef5514&point=ffffff&area=true&area_color=120094&hide_border=true&custom_title=commit%20telemetry%20//%20furqanahmadbasra" width="100%" alt="Furqan Ahmad Basra GitHub Contribution Graph" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=furqanahmadbasra&bg_color=07080b&color=a1aabd&line=ef5514&point=ffffff&area=true&area_color=120094&hide_border=true&custom_title=commit%20log%20//%20furqanahmadbasra" width="100%" alt="Furqan Ahmad Basra GitHub Contribution Graph" />
 </a>
 
-<img src="./docs/assets/ascii-wave.svg" width="100%" alt="" />
+<a href="https://furqanahmadbasra.vercel.app">
+  <img src="./docs/assets/campfire-footer.svg" width="100%" alt="Bonfire Lit — furqanahmadbasra.vercel.app" />
+</a>
