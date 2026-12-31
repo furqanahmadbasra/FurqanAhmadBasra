@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Instrument_Serif, Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { CustomCursor } from "@/components/interactive/CustomCursor";
-import { ClickSpark } from "@/components/interactive/ClickSpark";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SmoothScroller } from "@/components/layout/SmoothScroller";
+import { CommandMenu } from "@/components/layout/CommandMenu";
 import {
   CORE_KEYWORDS,
   SITE_URL,
@@ -11,40 +10,23 @@ import {
 } from "@/data/seo";
 import "./globals.css";
 
-const syne = Syne({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#07080B",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0B0B0A" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -53,11 +35,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Furqan Ahmad Basra (Furqan Basra) — AI Developer, Applied ML & Systems Engineer",
-    template: "%s · Furqan Ahmad Basra",
+      "Furqan Ahmad Basra (Furqan Basra) - AI Developer, Systems & Applied ML Engineer",
+    template: "%s | Furqan Ahmad Basra",
   },
   description:
-    "Furqan Ahmad Basra (Furqan Basra) is an AI Developer, Applied Machine Learning Engineer, and Systems Software Engineer building quantized edge AI, RAG retrieval engines, distributed CRDT full-stack web apps, and compiler toolchains.",
+    "Furqan Ahmad Basra (Furqan Basra) is an AI Developer, Applied Machine Learning Engineer, and Systems Software Engineer at NUST Islamabad building offline Edge AI and SLMs, neural RAG engines, distributed CRDT web platforms, and C/C++ compiler toolchains.",
   applicationName: "Furqan Ahmad Basra Portfolio",
   authors: [{ name: "Furqan Ahmad Basra", url: SITE_URL }],
   creator: "Furqan Ahmad Basra",
@@ -83,9 +65,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Furqan Ahmad Basra — AI Developer, Applied ML & Systems Software Engineer",
+      "Furqan Ahmad Basra - AI Developer, Systems & Applied ML Engineer",
     description:
-      "Official portfolio of Furqan Ahmad Basra (Furqan Basra): quantized edge intelligence, neural RAG search, distributed CRDT web systems, and compiler engineering.",
+      "Engineering portfolio of Furqan Ahmad Basra: offline Edge AI and SLMs, neural RAG search, distributed CRDT web systems, and C/C++ compiler toolchains.",
     url: SITE_URL,
     siteName: "Furqan Ahmad Basra",
     locale: "en_US",
@@ -93,11 +75,23 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Furqan Ahmad Basra — AI Developer & Systems Software Engineer",
+    title: "Furqan Ahmad Basra - AI Developer & Systems Software Engineer",
     description:
-      "AI Developer & Systems Engineer building quantized edge AI, RAG retrieval engines, CRDT web platforms, and C/C++ compiler systems.",
+      "AI Developer and Systems Engineer building offline Edge AI and SLMs, RAG retrieval engines, CRDT web platforms, and C/C++ compiler systems.",
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('fab-theme');
+    var theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -109,9 +103,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      data-theme="dark"
+      className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -120,11 +118,10 @@ export default function RootLayout({
           }}
         />
         <a href="#main-canvas" className="skip-link">
-          Skip to content
+          Skip to main content
         </a>
         <SmoothScroller />
-        <CustomCursor />
-        <ClickSpark />
+        <CommandMenu />
         <div id="main-canvas">{children}</div>
       </body>
     </html>

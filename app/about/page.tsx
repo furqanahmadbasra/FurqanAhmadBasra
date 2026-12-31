@@ -4,278 +4,331 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { RevealBlock } from '@/components/visuals/GsapChoreography';
-import { MiniIsoCube } from '@/components/visuals/KineticBoxes';
-import { AEO_FAQS, getFaqJsonLd, serializeJsonLd, SITE_URL } from '@/data/seo';
+import { certifications } from '@/data/certifications';
+import { experience } from '@/data/experience';
 import {
   capabilityConstellations,
   chaptersOfJourney,
-  craftSignals,
+  engineeringPrinciples,
 } from '@/data/story';
+import { SITE_URL } from '@/data/seo';
 
 export const metadata: Metadata = {
-  title: 'About Furqan Ahmad Basra (Furqan Basra) — AI Developer & Systems Engineer',
+  title: 'Engineering Story & Biography',
   description:
-    'Background, NUST Computer Science education, NSTP AI/cybersecurity internship, and full-stack & compiler engineering practice of Furqan Ahmad Basra (Furqan Basra).',
+    'How Furqan Ahmad Basra went from building zero-STL C++ search barrels and LLVM IR compilers at NUST Islamabad to shipping distributed CRDTs, NSTP AI firewall detectors, and offline Edge AI & SLMs.',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Furqan Ahmad Basra — AI Developer & Systems Engineer',
+    title: 'Story & Engineering Trajectory | Furqan Ahmad Basra',
     description:
-      'Computer Science engineer at NUST Islamabad specializing in quantized edge AI, RAG retrieval systems, CRDT distributed apps, and C/C++ compilers.',
+      'Education at NUST Islamabad, AI cybersecurity internship at NSTP, freelance client practice, and first-principles engineering philosophy.',
     url: `${SITE_URL}/about`,
     type: 'profile',
-    images: [
-      {
-        url: '/portrait.webp',
-        width: 900,
-        height: 1125,
-        alt: 'Furqan Ahmad Basra — AI Developer & Systems Software Engineer',
-      },
-    ],
   },
 };
 
-export default function AboutPage() {
-  const faqJsonLd = getFaqJsonLd();
+const CORE_COURSEWORK = [
+  'Artificial Intelligence',
+  'Machine Learning',
+  'Deep Learning',
+  'Compiler Construction',
+  'Operating Systems',
+  'Big Data Analytics',
+  'Data Structures & Algorithms',
+  'Database Systems',
+  'Computer Networks',
+  'Statistical Analysis',
+];
 
+const CURRENT_RESEARCH_BENCH = [
+  {
+    topic: 'Offline Edge AI & Small Language Models (SLMs)',
+    detail:
+      'Compressing high-capacity diagnostic and language teachers into low-bitwidth student runtimes capable of deterministic local execution without cloud GPUs.',
+  },
+  {
+    topic: 'Parameter-Efficient Post-Training (LoRA / QLoRA)',
+    detail:
+      'Adapting compact open-weight models for domain-specific retrieval synthesis, structured tool invocation, and local fallback execution.',
+  },
+  {
+    topic: 'Deterministic Guardrails Around Probabilistic Systems',
+    detail:
+      'Combining fast sequence classifiers, locality-sensitive hashing deduplication, and human-in-the-loop state commits so AI workflows behave predictably.',
+  },
+];
+
+export default function AboutPage() {
   return (
-    <div className="canvas-shell band-dom">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
-      />
+    <div className="canvas-shell">
       <SiteNav />
 
-      {/* =====================================================================
-          01. STUDIO PORTRAIT & TECHNICAL IDENTITY
-          ===================================================================== */}
-      <section className="section-hero relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 50% 45% at 80% 32%, rgba(18, 0, 148, 0.28), transparent 70%)',
-          }}
-        />
-
-        <div className="frame relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="eyebrow-pill">
-              <MiniIsoCube />
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
-                Profile · NUST Islamabad
-              </span>
-            </div>
-
-            <h1 className="display-giant text-[clamp(2.1rem,3.8vw,3.55rem)] m-0">
-              Connecting low-level systems rigor with{' '}
-              <span className="text-[#EF5514]">applied intelligence</span>.
-            </h1>
-
-            <p className="font-editorial text-xl sm:text-2xl text-white/85 m-0">
-              From raw compiler grammars and C++ heaps to quantized neural audio.
-            </p>
-
-            <div className="space-y-4 pt-1">
-              <p className="text-base sm:text-[1.05rem] text-[#A1AABD] leading-relaxed max-w-[58ch] m-0">
-                I am Furqan Ahmad Basra, a final-year Computer Science undergraduate at NUST Islamabad. My engineering work spans quantized edge inference, contrastive retrieval pipelines, lock-free distributed canvases, and multi-pass compiler design.
-              </p>
-
-              <p className="text-sm sm:text-base text-[#A1AABD] leading-relaxed max-w-[58ch] m-0">
-                Rather than treating models, databases, and user interfaces as isolated silos, I focus on end-to-end system coherence—where data representation, memory layout, and interactive clarity reinforce one another.
-              </p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[360px] panel-obsidian rounded-3xl p-3.5 space-y-3.5">
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#0D0F15]">
-                <Image
-                  src="/portrait.webp"
-                  alt="Furqan Ahmad Basra"
-                  fill
-                  sizes="(max-width: 1024px) 360px, 360px"
-                  className="object-cover object-top"
-                  priority
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl"
-                />
+      <main>
+        {/* =================================================================
+            HERO - BIOGRAPHY & PORTRAIT SPLIT
+            ================================================================= */}
+        <section className="hero-block rule-bottom">
+          <div className="frame grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-8 space-y-5">
+              <p className="rail-label m-0">Biography &amp; Trajectory</p>
+              <h1 className="heading-hero max-w-3xl m-0">
+                I learn how systems work by building the layer underneath them first.
+              </h1>
+              <div className="space-y-4 prose-body">
+                <p className="m-0">
+                  I am Furqan Ahmad Basra, a final-year Computer Science student at the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, and an independent AI and full-stack software engineer.
+                </p>
+                <p className="m-0">
+                  Over the past four years, my work has moved deliberately across two tracks that usually live in separate silos. On one side, I enjoy low-level mechanics: writing a 64-barrel C++ search engine without STL containers, lowering C-like grammars through five Three-Address Code optimization passes into Clang LLVM IR, and simulating Hamming SEC-DED patrol scrubbing against memory bit flips.
+                </p>
+                <p className="m-0">
+                  On the other side, I ship applied intelligence and distributed web products: intent-gated speech RAG assistants, Lamport-clock CRDT collaborative canvases, behavioral network anomaly detectors built at NSTP, and ongoing research into offline Edge AI and distilled Small Language Models.
+                </p>
               </div>
 
-              <div className="px-2 pb-1 flex items-center justify-between gap-3">
-                <div>
-                  <span className="font-display font-bold text-sm text-white block">
-                    Furqan Ahmad Basra
-                  </span>
-                  <span className="font-mono text-[11px] text-[#A1AABD]">
-                    B.S. Computer Science · NUST
-                  </span>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link href="/work" className="btn-primary">
+                  <span>Inspect 23 shipped systems</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link href="/contact" className="btn-secondary">
+                  <span>Get in touch</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4">
+              <figure className="m-0 surface-panel overflow-hidden p-3 space-y-3">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[var(--bg-subtle)]">
+                  <Image
+                    src="/your_picture.jpeg"
+                    alt="Furqan Ahmad Basra at NUST Islamabad"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 360px"
+                    className="object-cover object-center"
+                  />
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] font-mono text-[10px] text-white/80">
-                  <span className="size-1.5 rounded-full bg-[#EF5514]" aria-hidden="true" />
-                  ISB
-                </span>
-              </div>
+                <figcaption className="px-1 flex items-center justify-between font-mono-tech text-xs text-[var(--ink-muted)]">
+                  <span>Furqan Ahmad Basra</span>
+                  <span>Islamabad, PK</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* =====================================================================
-          02. APPLIED PRACTICE & ENVIRONMENTS
-          ===================================================================== */}
-      <section className="band-sec section-pad">
-        <div className="frame">
-          <RevealBlock className="mb-12 sm:mb-14 space-y-2.5">
-            <span className="micro-accent block">01 // Experience &amp; Practice</span>
-            <h2 className="display-lg text-[clamp(1.8rem,3.2vw,2.65rem)] m-0">
-              Environments where these systems ship
-            </h2>
-          </RevealBlock>
+        {/* =================================================================
+            4-STAGE EVOLUTION TIMELINE
+            ================================================================= */}
+        <section className="section-block rule-bottom">
+          <div className="frame editorial-grid">
+            <aside className="editorial-rail">
+              <div className="editorial-rail-sticky space-y-1.5">
+                <span className="rail-label block">Four-Year Arc</span>
+                <p className="text-xs text-[var(--ink-muted)] m-0">
+                  From Semester 1 C pointers to distilled Edge AI.
+                </p>
+              </div>
+            </aside>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {craftSignals.map((sig, i) => (
-              <article
-                key={sig.role}
-                className="rounded-2xl border border-white/12 bg-[#080A10]/85 p-7 flex flex-col justify-between gap-7"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-white/[0.08] font-mono text-[11px] text-[#A1AABD]">
-                    <span>{sig.place}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-white">
-                      {sig.time}
-                    </span>
+            <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+              {chaptersOfJourney.map((ch) => (
+                <div
+                  key={ch.period}
+                  className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6"
+                >
+                  <div className="sm:col-span-3 font-mono-tech text-xs text-[var(--accent)]">
+                    {ch.period}
                   </div>
-                  <h3 className="font-display font-bold text-xl text-white m-0">
-                    {sig.role}
-                  </h3>
-                  <p className="text-sm text-[#A1AABD] leading-relaxed m-0">
-                    {sig.line}
-                  </p>
+                  <div className="sm:col-span-9 space-y-2">
+                    <h2 className="heading-title m-0">{ch.heading}</h2>
+                    <p className="prose-body text-sm m-0">{ch.note}</p>
+                  </div>
                 </div>
-                <div
-                  aria-hidden="true"
-                  className={`h-1 w-12 rounded-full ${
-                    i === 0 ? 'bg-[#EF5514]' : i === 1 ? 'bg-[#3A2AEB]' : 'bg-white'
-                  }`}
-                />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          03. FOUR-STAGE PROGRESSION
-          ===================================================================== */}
-      <section className="band-dom section-pad">
-        <div className="frame">
-          <RevealBlock className="mb-12 sm:mb-14 space-y-2.5">
-            <span className="micro-accent block">02 // Progression</span>
-            <h2 className="display-lg text-[clamp(1.8rem,3.2vw,2.65rem)] m-0">
-              Technical evolution across layers
-            </h2>
-          </RevealBlock>
-
-          <div className="divide-y divide-white/10 border-y border-white/10">
-            {chaptersOfJourney.map((ch, i) => (
-              <div
-                key={ch.period}
-                className="py-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-baseline"
-              >
-                <div className="md:col-span-3 flex items-center gap-3">
-                  <span className="font-mono text-xs font-semibold text-[#EF5514]">0{i + 1}</span>
-                  <span className="micro-index text-white/80">{ch.period}</span>
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-white m-0">
-                    {ch.heading}
-                  </h3>
-                </div>
-                <div className="md:col-span-5">
-                  <p className="text-sm sm:text-[0.95rem] text-[#A1AABD] leading-relaxed m-0">
-                    {ch.note}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          04. TECHNICAL STACK MATRIX
-          ===================================================================== */}
-      <section className="band-dom-lift section-pad rule-top">
-        <div className="frame">
-          <RevealBlock className="mb-12 sm:mb-14 space-y-2.5">
-            <span className="micro-accent block">03 // Technical Inventory</span>
-            <h2 className="display-lg text-[clamp(1.8rem,3.2vw,2.65rem)] m-0">
-              Core languages, runtimes &amp; toolchains
-            </h2>
-          </RevealBlock>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {capabilityConstellations.map((group) => (
-              <div key={group.name} className="panel-obsidian rounded-2xl p-7">
-                <h3 className="font-display font-bold text-base text-white m-0 pb-4 mb-5 border-b border-white/[0.08] flex items-center gap-2.5">
-                  <span className="size-2 rounded-sm bg-[#EF5514]" aria-hidden="true" />
-                  {group.name}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span key={item} className="tech-chip !text-[#E2E8F0]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 pt-14 rule-top">
-            <RevealBlock className="mb-8 space-y-2">
-              <span className="micro-accent block">04 // Quick Profile Reference</span>
-              <h2 className="display-lg text-[clamp(1.6rem,2.6vw,2.2rem)] m-0">
-                Common questions about my engineering work
-              </h2>
-            </RevealBlock>
-
-            <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#080A10]/85 overflow-hidden">
-              {AEO_FAQS.map((item) => (
-                <details key={item.question} className="group p-6">
-                  <summary className="list-none flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-base sm:text-lg text-white">
-                    <span>{item.question}</span>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-sm text-[#EF5514] transition-transform duration-200 group-open:rotate-45 shrink-0"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3.5 text-sm sm:text-[0.95rem] text-[#A1AABD] leading-relaxed max-w-[74ch] m-0">
-                    {item.answer}
-                  </p>
-                </details>
               ))}
             </div>
           </div>
+        </section>
 
-          <div className="mt-12 flex flex-wrap gap-3.5">
-            <Link href="/projects" className="btn-vermilion">
-              Explore Archive <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link href="/contact" className="btn-outline">
-              Contact <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
+        {/* =================================================================
+            EXPERIENCE & EDUCATION LEDGER
+            ================================================================= */}
+        <section className="section-block rule-bottom bg-[var(--bg-subtle)]">
+          <div className="frame editorial-grid">
+            <aside className="editorial-rail">
+              <div className="editorial-rail-sticky space-y-1.5">
+                <span className="rail-label block">Experience &amp; Education</span>
+                <p className="text-xs text-[var(--ink-muted)] m-0">
+                  Production delivery, cybersecurity R&amp;D, and academic rigor.
+                </p>
+              </div>
+            </aside>
+
+            <div className="space-y-6">
+              {experience.map((item) => (
+                <article key={item.id} className="surface-panel p-6 space-y-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <h2 className="heading-title m-0">{item.title}</h2>
+                      <p className="text-sm text-[var(--ink-secondary)] m-0 mt-0.5">
+                        {item.organization} · {item.location}
+                      </p>
+                    </div>
+                    <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                      {item.timestamp}
+                    </span>
+                  </div>
+
+                  <p className="prose-body text-sm m-0">{item.summary}</p>
+
+                  <ul className="m-0 pl-4 space-y-1.5 text-sm text-[var(--ink-secondary)]">
+                    {item.details.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.stack.map((tech) => (
+                      <span key={tech} className="tech-chip">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* =================================================================
+            ENGINEERING PRINCIPLES & CURRENT RESEARCH BENCH
+            ================================================================= */}
+        <section className="section-block rule-bottom">
+          <div className="frame editorial-grid">
+            <aside className="editorial-rail">
+              <div className="editorial-rail-sticky space-y-1.5">
+                <span className="rail-label block">How I Work</span>
+              </div>
+            </aside>
+
+            <div className="space-y-12">
+              <div className="space-y-6">
+                <h2 className="heading-chapter m-0">Operating principles</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {engineeringPrinciples.map((p) => (
+                    <div
+                      key={p.title}
+                      className="surface-subtle p-5 space-y-2.5"
+                    >
+                      <h3 className="text-sm font-medium text-[var(--ink-primary)] m-0">
+                        {p.title}
+                      </h3>
+                      <p className="text-xs sm:text-[13.5px] leading-relaxed text-[var(--ink-secondary)] m-0">
+                        {p.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-5 pt-8 rule-top">
+                <h2 className="heading-chapter m-0">Now exploring</h2>
+                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                  {CURRENT_RESEARCH_BENCH.map((row) => (
+                    <div
+                      key={row.topic}
+                      className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6"
+                    >
+                      <div className="md:col-span-4 text-sm font-medium text-[var(--ink-primary)]">
+                        {row.topic}
+                      </div>
+                      <div className="md:col-span-8 text-sm text-[var(--ink-secondary)]">
+                        {row.detail}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
+            ACADEMIC COURSEWORK, CERTIFICATIONS & FULL TOOLING
+            ================================================================= */}
+        <section className="section-block">
+          <div className="frame editorial-grid">
+            <aside className="editorial-rail">
+              <div className="editorial-rail-sticky space-y-2">
+                <span className="rail-label block">Foundations &amp; Credentials</span>
+                <Link
+                  href="/lab"
+                  className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--accent)] hover:underline"
+                >
+                  <span>Test interactive lab</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </aside>
+
+            <div className="space-y-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <h2 className="heading-title m-0">NUST CS Core Coursework</h2>
+                  <div className="flex flex-wrap gap-1.5">
+                    {CORE_COURSEWORK.map((course) => (
+                      <span key={course} className="tech-chip">
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h2 className="heading-title m-0">Verified Certifications</h2>
+                  <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                    {certifications.map((cert) => (
+                      <div
+                        key={cert.title}
+                        className="py-2.5 flex items-center justify-between gap-3 text-sm"
+                      >
+                        <span className="font-medium text-[var(--ink-primary)]">
+                          {cert.title}
+                        </span>
+                        <span className="font-mono-tech text-xs text-[var(--ink-muted)] shrink-0">
+                          {cert.issuer} · {cert.platform}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                {capabilityConstellations.map((cat) => (
+                  <div key={cat.name} className="surface-panel p-5 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-sm font-medium text-[var(--ink-primary)] m-0">
+                        {cat.name}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {cat.items.map((skill) => (
+                        <span key={skill} className="tech-chip">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <SiteFooter />
     </div>

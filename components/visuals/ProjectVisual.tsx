@@ -1,47 +1,74 @@
-import Image from 'next/image';
+import { categoryLabels, type Project } from '@/data/projects';
 
 interface ProjectVisualProps {
-  src: string;
-  alt: string;
-  priority?: boolean;
+  project: Project;
   size?: 'compact' | 'featured' | 'detail';
   className?: string;
 }
 
 export function ProjectVisual({
-  src,
-  alt,
-  priority = false,
-  size = 'compact',
+  project,
+  size = 'featured',
   className = '',
 }: ProjectVisualProps) {
-  const heightClass =
-    size === 'featured'
-      ? 'aspect-[16/10] max-h-[320px]'
-      : size === 'detail'
-      ? 'aspect-[16/10] max-h-[350px]'
-      : 'aspect-[16/10] max-h-[215px]';
+  const steps = project.architecture.slice(0, size === 'compact' ? 4 : 5);
 
   return (
     <div
-      className={`relative w-full ${heightClass} overflow-hidden rounded-2xl border border-white/10 bg-[#06070B] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.9)] ${className}`}
+      className={`surface-panel overflow-hidden bg-[var(--bg-surface)] ${className}`}
+      aria-label={`${project.title} system topology schematic`}
     >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        sizes={
-          size === 'compact'
-            ? '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px'
-            : '(max-width: 1024px) 100vw, 680px'
-        }
-        className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl"
-      />
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="size-1.5 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true" />
+          <span className="truncate font-mono-tech text-[11px] text-[var(--ink-secondary)]">
+            {categoryLabels[project.category]}
+          </span>
+        </div>
+        <span className="font-mono-tech text-[11px] text-[var(--ink-muted)] shrink-0">
+          {project.year} · {steps.length}-Stage Pipeline
+        </span>
+      </div>
+
+      <div className={size === 'compact' ? 'p-3.5 space-y-2' : 'p-4 sm:p-5 space-y-2.5'}>
+        {steps.map((stage, idx) => {
+          const isTerminal = idx === steps.length - 1;
+          return (
+            <div key={stage} className="relative">
+              <div
+                className={`flex items-center justify-between gap-3 rounded-lg border px-3 py-2 ${
+                  isTerminal
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span
+                    className={`font-mono-tech text-[11px] shrink-0 ${
+                      isTerminal ? 'text-[var(--accent)] font-semibold' : 'text-[var(--ink-muted)]'
+                    }`}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="truncate text-xs sm:text-[13px] font-medium text-[var(--ink-primary)]">
+                    {stage}
+                  </span>
+                </div>
+                <span className="hidden sm:inline font-mono-tech text-[10.5px] text-[var(--ink-muted)] shrink-0">
+                  {project.tech[idx % project.tech.length]}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+
+        {size !== 'compact' && (
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] font-mono-tech text-[11px] text-[var(--ink-muted)]">
+            <span>Stack: {project.tech.slice(0, 4).join(' · ')}</span>
+            <span className="text-[var(--signal-ok)]">Deterministic Pipeline</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

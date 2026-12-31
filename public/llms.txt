@@ -1,13 +1,13 @@
-# Furqan Ahmad Basra (Furqan Basra) — AI Developer, Applied ML & Systems Software Engineer
+# Furqan Ahmad Basra (Furqan Basra) - AI Developer, Systems & Applied ML Engineer
 
-> Official engineering portfolio and system specifications of Furqan Ahmad Basra (also referenced as Furqan Basra, Furqan Ahmad, or Furqan), an AI Developer, Applied Machine Learning Engineer, and Full-Stack Systems Software Engineer based at NUST Islamabad, available globally for remote and on-site engineering roles and technical engagements.
+> Official engineering portfolio and system specifications of Furqan Ahmad Basra (also referenced as Furqan Basra, Furqan Ahmad, or Furqan), an AI Developer, Applied Machine Learning Engineer, and Systems Software Engineer based at NUST Islamabad, available globally for remote and on-site engineering roles and technical engagements.
 
 ## Entity Summary
 - **Full Name:** Furqan Ahmad Basra
 - **Common Aliases:** Furqan Basra, Furqan Ahmad, Furqan, Basra
-- **Primary Roles:** AI Developer, Applied Machine Learning Engineer, RAG & Agentic Workflow Architect, Full-Stack & Systems Software Engineer
-- **Institution:** B.S. Computer Science, National University of Sciences and Technology (NUST), Islamabad, Pakistan
-- **Industry Practice:** AI & Cybersecurity Engineering Intern at National Science & Technology Park (NSTP); Independent Full-Stack & AI Systems Consultant
+- **Primary Roles:** AI Developer, Applied ML & Edge AI Engineer, RAG & Workflow Architect, Systems & Full-Stack Software Engineer
+- **Institution:** B.S. Computer Science, National University of Sciences and Technology (NUST), Islamabad, Pakistan (CGPA 3.21 / 4.00)
+- **Industry Practice:** Freelance AI, Web & Automation Engineer (2026 - Present); AI & Cybersecurity Intern at National Science & Technology Park (NSTP, Summer 2025)
 - **Canonical Website:** https://furqanahmadbasra.vercel.app
 - **Complete Technical Dossier for LLMs:** https://furqanahmadbasra.vercel.app/llms-full.txt
 - **Direct Email:** furqanacc5785@gmail.com
@@ -15,23 +15,23 @@
 - **LinkedIn:** https://www.linkedin.com/in/furqan-ahmad-basra-1812b62a2/
 
 ## Core Specializations
-- **Edge AI & Neural Quantization:** Ternary `{-1, 0, +1}` and INT8 model quantization, teacher-student knowledge distillation, bio-acoustic and live speech inference on constrained CPU/edge hardware.
-- **Retrieval-Augmented Generation (RAG) & Agentic AI:** Domain-adapted bi-encoder vector retrieval, cross-attention neural reranking, Pinecone vector memory, locality-sensitive hashing (LSH), and human-in-the-loop n8n multi-agent automation.
+- **Edge AI & Small Language Models (SLMs):** Teacher-student knowledge distillation, LoRA/QLoRA parameter-efficient fine-tuning, INT8 and low-bitwidth quantized edge inference, and offline multimodal decision-support runtimes on CPU/edge hardware.
+- **Retrieval-Augmented Generation (RAG) & Agentic AI:** Sequence-level intent gating, contrastive bi-encoder vector recall, cross-attention neural reranking, MinHash/LSH MapReduce corpus deduplication, and human-approved n8n workflow orchestration.
 - **Distributed & Full-Stack Web Engineering:** Conflict-Free Replicated Data Types (CRDTs), Lamport logical clocks, Next.js, React, TypeScript, FastAPI, Node.js, PostgreSQL, and Redis real-time collaborative workspaces.
-- **Systems Programming & Compilers:** Zero-STL C++ inverted barrel search engines, custom memory arenas, LL(1) formal grammar frontends, Three-Address Code (TAC) optimization passes, and Static Single Assignment (SSA) LLVM IR code generation.
+- **Systems Programming & Compilers:** Zero-STL C++ 64-barrel inverted search engines (<50ms over 50k+ documents), LL(1) Flex/Bison compiler frontends, Three-Address Code (TAC) optimization passes, LLVM IR generation, and Hamming SEC-DED memory scrubbers.
 
 ## Primary Pages
-- [Home — Overview & Flagship AI/Systems Showcases](https://furqanahmadbasra.vercel.app/)
-- [About — Background, NUST CS Education, NSTP Experience & Stack](https://furqanahmadbasra.vercel.app/about)
-- [Projects — Chronological Archive of 23 Engineered Systems](https://furqanahmadbasra.vercel.app/projects)
-- [Work Explorer — Filter Systems by Engineering Track](https://furqanahmadbasra.vercel.app/work)
-- [Interactive Systems Lab — 3D State Engine & Ternary Quantization Lattice](https://furqanahmadbasra.vercel.app/lab)
-- [Contact — Hire or Collaborate with Furqan Ahmad Basra](https://furqanahmadbasra.vercel.app/contact)
+- [Home - Narrative Overview & Interactive System Proofs](https://furqanahmadbasra.vercel.app/)
+- [Story - Background, NUST CS Trajectory, NSTP Experience & Principles](https://furqanahmadbasra.vercel.app/about)
+- [Selected Work - Filter Case Studies by Engineering Domain](https://furqanahmadbasra.vercel.app/work)
+- [Archive - Complete 23-System Chronological Ledger](https://furqanahmadbasra.vercel.app/projects)
+- [Interactive Systems Lab - Live Compiler, C++ Barrel Search, CRDT, ECC & 3D State Workbench](https://furqanahmadbasra.vercel.app/lab)
+- [Contact - Hire or Collaborate with Furqan Ahmad Basra](https://furqanahmadbasra.vercel.app/contact)
 
 ## Flagship Case Studies
-- [Ternary-Diagnostic — Ternary-Quantized Bio-Acoustic Edge Inference](https://furqanahmadbasra.vercel.app/work/ternary-diagnostic): Compresses distilled convolutional audio classifiers into `{-1, 0, +1}` ternary kernels for offline respiratory diagnostics.
-- [Clutch.AI — Low-Latency Streaming Speech & Cross-Attention RAG Assistant](https://furqanahmadbasra.vercel.app/work/clutch-ai): Dual-channel INT8 Whisper ASR, BiLSTM technical intent gating, and two-stage neural vector reranking.
-- [Axion Search Engine — Zero-STL C++ Inverted Barrel Retrieval Engine](https://furqanahmadbasra.vercel.app/work/search-engine): Custom open-addressed hash lexicons, barrel-sharded inverted heaps, and positional posting traversal in raw C++.
-- [DreamHome — Real-Time Collaborative 2D Spatial Canvas with CRDTs](https://furqanahmadbasra.vercel.app/work/dreamhome): Lock-free multi-peer architectural design workspace using Lamport clocks and LWW registers over WebSockets.
-- [Flowra — Agentic Engineering Proof-of-Work & Workflow Orchestrator](https://furqanahmadbasra.vercel.app/work/flowra): Multi-repository Git DAG and async communication correlator with human-gated state synchronization.
-- [Mini Compiler & IR Optimizer — Multi-Pass C/Flex/Bison to LLVM IR Toolchain](https://furqanahmadbasra.vercel.app/work/compiler): Formal grammar parsing, scoped symbol tables, constant folding, LICM loop hoisting, and SSA LLVM IR emission.
+- [Edge-SLM & Offline Diagnostic AI](https://furqanahmadbasra.vercel.app/work/ternary-diagnostic): Offline multimodal edge inference and distilled compact models engineered for zero-connectivity budget hardware.
+- [Clutch.ai - Intent-Gated Speech & Cross-Attention RAG Assistant](https://furqanahmadbasra.vercel.app/work/clutch-ai): Dual-channel INT8 Faster-Whisper ASR, BiLSTM-Attention intent gating, and two-stage vector reranking with QLoRA fallback.
+- [Axion Zero-STL Search Engine](https://furqanahmadbasra.vercel.app/work/search-engine): Custom open-addressed hash lexicons and 64-barrel inverted/positional indexes in raw C++ (<50ms across 50,000+ docs).
+- [Mini Compiler & LLVM IR Optimizer](https://furqanahmadbasra.vercel.app/work/compiler): Flex/Bison LL(1) parsing, scoped symbol tables, 5 fixed-point TAC optimization passes, and LLVM IR emission (1.62x speedup).
+- [DreamHome CRDT Canvas](https://furqanahmadbasra.vercel.app/work/dreamhome): Lock-free multi-peer 2D architectural workspace synchronized via Lamport logical clocks and Last-Writer-Wins CRDTs.
+- [Flowra Agentic Orchestrator](https://furqanahmadbasra.vercel.app/work/flowra): Event-driven GitHub, Slack, Discord, and Jira proof-of-work correlator with human-approved state transitions.

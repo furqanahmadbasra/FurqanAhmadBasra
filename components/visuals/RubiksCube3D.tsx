@@ -68,11 +68,11 @@ export function RubiksCube3D({
     keyLight.position.set(6, 8, 7);
     scene.add(keyLight);
 
-    const cobaltRim = new THREE.PointLight(0x2b1bd8, 3.6, 22);
-    cobaltRim.position.set(-6, -4, 5);
-    scene.add(cobaltRim);
+    const warmFill = new THREE.PointLight(0xd6d1c4, 2.2, 22);
+    warmFill.position.set(-6, -4, 5);
+    scene.add(warmFill);
 
-    const orangeRim = new THREE.PointLight(0xef5514, 2.6, 20);
+    const orangeRim = new THREE.PointLight(0xe8551e, 2.4, 20);
     orangeRim.position.set(5, -5, -4);
     scene.add(orangeRim);
 
@@ -93,14 +93,14 @@ export function RubiksCube3D({
 
     const tileGeo = new THREE.PlaneGeometry(0.72, 0.72);
 
-    // Face Sticker Materials (70% Dark Carbon, 20% Cobalt #120094, 10% Orange #EF5514, Crisp White)
+    // Face Sticker Materials (Warm Carbon, Graphite, Bone Paper, Ember Vermilion)
     const faceMats = {
-      px: new THREE.MeshStandardMaterial({ color: 0xef5514, roughness: 0.22, metalness: 0.15 }), // Right: Signal Orange
-      nx: new THREE.MeshStandardMaterial({ color: 0x161b28, roughness: 0.3, metalness: 0.55 }),  // Left: Machined Carbon
-      py: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.18, metalness: 0.08 }), // Top: Crisp White
-      ny: new THREE.MeshStandardMaterial({ color: 0x120094, roughness: 0.24, metalness: 0.25 }), // Bottom: Royal Cobalt
-      pz: new THREE.MeshStandardMaterial({ color: 0x120094, roughness: 0.22, metalness: 0.25 }), // Front: Royal Cobalt
-      nz: new THREE.MeshStandardMaterial({ color: 0x10131c, roughness: 0.32, metalness: 0.6 }),  // Back: Deep Obsidian
+      px: new THREE.MeshStandardMaterial({ color: 0xe8551e, roughness: 0.24, metalness: 0.14 }), // Right: Ember Vermilion
+      nx: new THREE.MeshStandardMaterial({ color: 0x262521, roughness: 0.32, metalness: 0.45 }), // Left: Machined Graphite
+      py: new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.2, metalness: 0.08 }),  // Top: Warm Paper
+      ny: new THREE.MeshStandardMaterial({ color: 0x3b3933, roughness: 0.28, metalness: 0.35 }), // Bottom: Basalt
+      pz: new THREE.MeshStandardMaterial({ color: 0x706d65, roughness: 0.26, metalness: 0.28 }), // Front: Titanium Slate
+      nz: new THREE.MeshStandardMaterial({ color: 0x161613, roughness: 0.34, metalness: 0.55 }), // Back: Deep Carbon
     };
 
     const cubies: THREE.Mesh[] = [];
@@ -338,41 +338,30 @@ export function RubiksCube3D({
 
   return (
     <div className={`relative select-none ${className}`}>
-      {/* Subtle Cobalt/Orange Ambient Backlight */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-8 rounded-full pointer-events-none blur-3xl opacity-45"
-        style={{
-          background:
-            'radial-gradient(circle at 38% 40%, rgba(18, 0, 148, 0.75), rgba(239, 85, 20, 0.22) 58%, transparent 78%)',
-        }}
-      />
-
       <div
         ref={mountRef}
         className={`w-full ${
-          compact ? 'h-[300px] sm:h-[340px]' : 'h-[360px] sm:h-[430px] lg:h-[470px]'
+          compact ? 'h-[290px] sm:h-[330px]' : 'h-[340px] sm:h-[400px] lg:h-[430px]'
         } cursor-grab active:cursor-grabbing relative z-10`}
-        aria-label="Interactive 3D architectural Rubik's cube — drag to rotate or click controls to permute layers"
+        aria-label="Interactive 3D architectural Rubik's state cube - drag to rotate or click controls to permute layers"
       />
 
-      {/* Minimal Instrument Control Bar */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border border-white/10 bg-[#0D0F15]/85 backdrop-blur-md max-w-[400px] mx-auto -mt-2">
-        <span className="font-mono text-[10px] tracking-wider text-[#A1AABD] truncate">
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-3.5 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] max-w-[400px] mx-auto">
+        <span className="font-mono-tech text-[11px] text-[var(--ink-muted)] truncate">
           {moveLabel}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => enqueueRandomTurn(1)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#120094] text-white font-mono text-[10px] font-semibold hover:bg-[#1A08B8] transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-mono-tech text-[11px] font-medium hover:border-[var(--accent)] transition-colors duration-150"
           >
             <RotateCw size={11} aria-hidden="true" /> Turn
           </button>
           <button
             type="button"
             onClick={() => enqueueRandomTurn(4)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EF5514] text-white font-mono text-[10px] font-semibold hover:bg-[#FF6B2B] transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--accent)] text-white font-mono-tech text-[11px] font-medium hover:bg-[var(--accent-hover)] transition-colors duration-150"
           >
             <Shuffle size={11} aria-hidden="true" /> Permute
           </button>

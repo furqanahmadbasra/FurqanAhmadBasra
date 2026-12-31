@@ -6,16 +6,16 @@ import {
 } from '@/data/seo';
 
 export const metadata: Metadata = {
-  title: 'AI, Distributed Systems & Compiler Projects',
+  title: 'Complete 23-System Engineering Archive',
   description:
-    'Explore 23 documented AI, RAG, edge-quantization, CRDT distributed web, cybersecurity, and C/C++ compiler systems built by Furqan Ahmad Basra (Furqan Basra).',
+    'Complete chronological archive of 23 Edge AI, Small Language Model, RAG, distributed CRDT web, cybersecurity, and C/C++ compiler systems built by Furqan Ahmad Basra.',
   alternates: {
     canonical: '/projects',
   },
   openGraph: {
-    title: '23 AI, Full-Stack & Systems Projects · Furqan Ahmad Basra',
+    title: '23 AI, Full-Stack & Systems Projects | Furqan Ahmad Basra',
     description:
-      'Complete chronological engineering archive of AI, RAG, distributed CRDT, and compiler projects by Furqan Ahmad Basra.',
+      'Complete chronological engineering archive of Edge AI, RAG, distributed CRDT, and compiler projects by Furqan Ahmad Basra.',
     url: `${SITE_URL}/projects`,
     type: 'website',
   },

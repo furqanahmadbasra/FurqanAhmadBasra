@@ -1,99 +1,150 @@
 export const identityDisciplines = [
   {
-    title: 'Quantized & Multimodal Edge AI',
-    line: 'Distilling high-capacity acoustic, speech, and language models into compact bitwidths engineered for offline and low-latency hardware.',
+    title: 'Edge AI & Small Language Models',
+    line: 'Compressing acoustic, speech, and language pipelines via teacher-student distillation, LoRA/QLoRA, and quantized runtimes so intelligence runs offline on constrained hardware.',
+    anchorProject: 'Edge-SLM & Offline Diagnostic AI',
+    anchorSlug: 'ternary-diagnostic',
   },
   {
-    title: 'Retrieval & Agentic Pipelines',
-    line: 'Combining contrastive vector indexing, cross-attention reranking, and human-gated multi-agent orchestration for verifiable outputs.',
+    title: 'Intent-Gated RAG & Agents',
+    line: 'Decoupling live streams from noisy LLM invocations using fast sequence intent gates, contrastive embeddings, cross-attention reranking, and human-approved state mutations.',
+    anchorProject: 'Clutch.ai & Flowra',
+    anchorSlug: 'clutch-ai',
   },
   {
-    title: 'Distributed & Realtime State',
-    line: 'Architecting lock-free collaborative canvases and event-driven backends using Lamport logical clocks, CRDTs, and pub/sub streams.',
+    title: 'Distributed & Conflict-Free State',
+    line: 'Building multi-user spatial canvases and event-driven backends synchronized with Lamport logical clocks, Last-Writer-Wins CRDTs, Redis pub/sub, and PostgreSQL snapshots.',
+    anchorProject: 'DreamHome CRDT Canvas',
+    anchorSlug: 'dreamhome',
   },
   {
-    title: 'Compilers, Indexing & OS Systems',
-    line: 'Building zero-STL C++ search barrels, multi-pass AST-to-LLVM IR optimizers, and error-correcting memory simulators from first principles.',
+    title: 'Compilers, Indexing & OS Internals',
+    line: 'Writing zero-STL C++ barrel search engines (<50ms over 50k+ docs), multi-pass Flex/Bison-to-LLVM IR compilers (1.62x speedup), and Hamming SEC-DED memory scrubbers.',
+    anchorProject: 'Axion & Mini Compiler',
+    anchorSlug: 'compiler',
   },
 ];
 
 export const engineeringPrinciples = [
   {
-    code: '01',
-    title: 'Control the abstraction cost',
-    detail: 'From zero-STL hash barrels to ternary weight kernels, understand exact memory and compute behavior beneath high-level APIs.',
+    title: 'Know what the abstraction costs',
+    detail:
+      'Before reaching for managed libraries, I built open-addressed hash tables in zero-STL C++, lowered ASTs into Three-Address Code and LLVM IR, and simulated Hamming parity bits by hand. Understanding memory layout and instruction cost makes every higher-level Python or TypeScript system sharper.',
   },
   {
-    code: '02',
-    title: 'Design for disconnected & hostile edges',
-    detail: 'Systems should remain deterministic whether offline in a rural clinic, under concurrent network jitter, or facing anomalous traffic.',
+    title: 'Design for offline and contested edges',
+    detail:
+      'Real software rarely runs on a quiet localhost loop. Whether handling concurrent offline peer edits via Lamport CRDTs, filtering anomalous network packets inside an NSTP Linux firewall, or running distilled diagnostic models without internet, systems must stay deterministic under pressure.',
   },
   {
-    code: '03',
-    title: 'Gate automation behind provenance',
-    detail: 'Pair probabilistic models with passage citations, commit evidence, and human-in-the-loop state transitions.',
+    title: 'Gate probabilistic models behind hard evidence',
+    detail:
+      'Language models are strongest when paired with deterministic guardrails: sequence intent gates that block unnecessary retrieval, LSH deduplication that cleans noisy corpora, inline passage citations, and human-gated approval before mutating external tools.',
   },
 ];
 
 export const chaptersOfJourney = [
   {
-    period: 'Foundations',
-    heading: 'Stack-only C & transactional backends',
-    note: 'Procedural C with Raylib game-tree search, followed by ACID relational service layers in Java Spring Boot.',
+    period: '2023 - Foundations',
+    heading: 'Stack-only C and relational ACID backends',
+    note: 'Started BS Computer Science at NUST Islamabad writing procedural C with zero heap allocation in Raylib, followed by transactional Java Spring Boot and MySQL retail architectures.',
   },
   {
-    period: 'Internals',
-    heading: 'Zero-STL indexing & probabilistic graphs',
-    note: 'Custom C++ barrel-partitioned inverted indexes, Bayesian clinical inference networks, and enterprise threat modeling.',
+    period: '2024 - Internals',
+    heading: 'Zero-STL C++ search barrels and probabilistic graphs',
+    note: 'Engineered Axion (a 64-barrel inverted index searching 50,000+ documents in under 50ms without STL containers), Bayesian clinical inference networks, and quantitative enterprise threat models.',
   },
   {
-    period: 'Distributed & Defense',
-    heading: 'Live Linux firewall ML & realtime platforms',
-    note: 'Behavioral web-attack detection inside NSTP firewall pipelines, geospatial MERN architectures, and MQTT telemetry.',
+    period: '2025 - Defense & Scale',
+    heading: 'NSTP AI firewall internship, 10M-row ETL, and OS fault tolerance',
+    note: 'Joined Agritech Cybersecurity Zone at NSTP to wire ML anomaly detectors into live Linux firewall pipelines, cleaned 10M+ scouting records, cut email triage latency by 40% with IntelliMail, and simulated Hamming SEC-DED patrol scrubbing.',
   },
   {
-    period: 'Edge & Post-Training',
-    heading: 'CRDT synchronization, LLVM IR & quantized AI',
-    note: 'Lamport-ordered collaborative canvases, multi-pass compiler optimization, contrastive speech RAG, and offline ternary healthcare AI.',
+    period: '2026 - Edge & Distributed',
+    heading: 'LLVM IR compilers, Lamport CRDTs, and offline Edge AI & SLMs',
+    note: 'Built a 5-pass C-to-LLVM IR optimizing compiler, a lock-free CRDT collaborative workspace, an intent-gated speech RAG assistant, freelance AI automations, and ongoing final-year research on offline Edge AI and distilled Small Language Models.',
   },
 ];
 
 export const capabilityConstellations = [
   {
-    name: 'AI, Post-Training & Retrieval',
-    items: ['PyTorch', 'Knowledge Distillation', 'Ternary Quantization', 'LoRA / QLoRA', 'Faster-Whisper', 'BiLSTM Attention', 'Cross-Attention Reranking', 'ChromaDB', 'Pinecone'],
+    name: 'Edge AI, SLMs & Retrieval',
+    proof: 'Clutch.ai, Edge-SLM Research, Document Intelligence',
+    items: [
+      'PyTorch',
+      'Small Language Models (SLMs)',
+      'Knowledge Distillation',
+      'LoRA / QLoRA (Unsloth)',
+      'Quantized Edge Inference',
+      'Faster-Whisper (INT8)',
+      'BiLSTM Attention',
+      'Cross-Attention Reranking',
+      'ChromaDB & Pinecone',
+    ],
   },
   {
-    name: 'Full-Stack & Spatial Interfaces',
-    items: ['Next.js', 'React', 'TypeScript', 'Konva.js', 'Leaflet.js', 'Tailwind CSS', 'Three.js / WebGL', 'Flutter', 'PySide6 / PyQt5'],
+    name: 'Compilers & Low-Level Systems',
+    proof: 'Mini Compiler, Axion Search, Hamming ECC',
+    items: [
+      'C++ (Zero-STL)',
+      'C',
+      'Flex & Bison (LL(1))',
+      'Three-Address Code (TAC)',
+      'Clang / LLVM IR',
+      'Custom Hash & Barrel Indexes',
+      'Hamming SEC-DED Parity',
+      'Linux CLI & Bash',
+    ],
   },
   {
-    name: 'Distributed Backends & Automation',
-    items: ['Node.js', 'FastAPI', 'Spring Boot', 'Crow C++', 'Socket.IO', 'Lamport Clocks & CRDTs', 'MQTT', 'n8n', 'PostgreSQL / Prisma', 'Redis'],
+    name: 'Distributed Backends & Data',
+    proof: 'DreamHome CRDT, Flowra, 10M-Row Analytics',
+    items: [
+      'FastAPI',
+      'Node.js & Express',
+      'Java Spring Boot',
+      'Crow C++ HTTP',
+      'Lamport Clocks & CRDTs',
+      'Socket.IO & MQTT',
+      'PostgreSQL (Prisma) & Redis',
+      'Hadoop MapReduce & MinHash LSH',
+      'n8n Workflow Automation',
+    ],
   },
   {
-    name: 'Compilers, Big Data & Security',
-    items: ['C++', 'C', 'Flex & Bison', 'Three-Address Code', 'LLVM IR', 'Hadoop / MapReduce', 'MinHash / LSH', 'Hamming SEC-DED', 'Linux'],
+    name: 'Product Interfaces & Spatial Web',
+    proof: 'Portfolio Workbench, Custom Cover Studio, Flutter Chat',
+    items: [
+      'TypeScript',
+      'Next.js (App Router)',
+      'React 19',
+      'Tailwind CSS',
+      'Konva.js 2D Canvas',
+      'Three.js / WebGL',
+      'Leaflet.js Geospatial',
+      'Flutter & Dart',
+      'PySide6 Desktop Telemetry',
+    ],
   },
 ];
 
 export const craftSignals = [
   {
-    role: 'Freelance AI & Automation Engineer',
+    role: 'Freelance AI, Web & Automation Engineer',
     place: 'Independent Client Delivery',
-    time: 'Current',
-    line: 'Architecting retrieval-backed AI assistants, multi-step n8n & ETL workflows, analytical dashboards, and accessible production web systems.',
+    time: 'Jan 2026 - Present',
+    line: 'Shipping retrieval-backed AI assistants, n8n workflow automations, ETL analytics dashboards, and accessible Next.js production platforms directly for commercial clients.',
   },
   {
     role: 'AI / ML Cybersecurity Intern',
-    place: 'Agritech Cybersecurity Zone · NSTP',
-    time: 'Internship',
-    line: 'Integrated machine-learning anomaly and web-attack classifiers alongside deterministic rule engines inside monitored Linux firewall pipelines.',
+    place: 'Agritech Cybersecurity Zone - NSTP, Islamabad',
+    time: 'Jun 2025 - Aug 2025',
+    line: 'Cleaned large Linux network traffic captures, trained behavioral anomaly and web-attack classifiers, and integrated live ML scoring alongside deterministic firewall rules.',
   },
   {
-    role: 'B.S. Computer Science',
-    place: 'NUST · Islamabad',
-    time: 'Final Year',
-    line: 'Researching ultra-low-bitwidth offline respiratory screening while building across compilers, distributed computing, and applied ML.',
+    role: 'BS Computer Science (Final Year)',
+    place: 'National University of Sciences and Technology (NUST)',
+    time: '2023 - 2027',
+    line: 'CGPA 3.21 / 4.00. Focused on offline Edge AI, Small Language Model distillation, compiler construction, distributed systems, and high-speed information retrieval.',
   },
 ];

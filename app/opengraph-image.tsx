@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const alt =
-  'Furqan Ahmad Basra — AI Developer, Applied ML & Systems Software Engineer';
+  'Furqan Ahmad Basra - Systems & Applied AI Engineer';
 export const size = {
   width: 1200,
   height: 630,
@@ -19,10 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px 72px',
-          backgroundColor: '#07080B',
-          backgroundImage:
-            'radial-gradient(circle at 82% 24%, rgba(18, 0, 148, 0.55), transparent 58%), radial-gradient(circle at 18% 85%, rgba(239, 85, 20, 0.22), transparent 52%)',
-          color: '#FFFFFF',
+          backgroundColor: '#0B0B0A',
+          color: '#F3F2EE',
           fontFamily: 'sans-serif',
         }}
       >
@@ -36,75 +34,71 @@ export default function OpenGraphImage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div
               style={{
-                width: '48px',
-                height: '48px',
-                borderRadius: '12px',
-                backgroundColor: '#EF5514',
+                width: '44px',
+                height: '44px',
+                borderRadius: '10px',
+                backgroundColor: '#E8551E',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '20px',
-                fontWeight: 800,
+                fontSize: '18px',
+                fontWeight: 700,
                 color: '#FFFFFF',
               }}
             >
               FB
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '22px', fontWeight: 700, color: '#FFFFFF' }}>
+              <span style={{ fontSize: '21px', fontWeight: 600, color: '#F3F2EE' }}>
                 Furqan Ahmad Basra
               </span>
               <span
                 style={{
                   fontSize: '13px',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: '#A1AABD',
+                  color: '#A7A49B',
                 }}
               >
-                AI Developer · Applied ML &amp; Systems Engineer
+                Systems &amp; Applied AI Engineer · NUST Islamabad
               </span>
             </div>
           </div>
 
           <div
             style={{
-              padding: '10px 20px',
-              borderRadius: '999px',
-              backgroundColor: '#120094',
-              border: '1px solid rgba(255,255,255,0.18)',
+              padding: '8px 16px',
+              borderRadius: '8px',
+              backgroundColor: '#161613',
+              border: '1px solid #262521',
               fontSize: '14px',
-              fontWeight: 600,
-              color: '#FFFFFF',
+              fontWeight: 500,
+              color: '#A7A49B',
             }}
           >
             furqanahmadbasra.vercel.app
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '960px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '980px' }}>
           <div
             style={{
-              fontSize: '64px',
-              fontWeight: 800,
-              lineHeight: 1.06,
-              letterSpacing: '-0.03em',
-              display: 'flex',
-              flexWrap: 'wrap',
+              fontSize: '58px',
+              fontWeight: 600,
+              lineHeight: 1.08,
+              letterSpacing: '-0.035em',
+              color: '#F3F2EE',
             }}
           >
-            <span>Engineering AI &amp; software beneath the&nbsp;</span>
-            <span style={{ color: '#EF5514' }}>abstraction.</span>
+            Building from compilers and zero-STL C++ engines up to offline Edge AI.
           </div>
           <div
             style={{
-              fontSize: '24px',
+              fontSize: '22px',
               lineHeight: 1.45,
-              color: '#CBD5E1',
-              maxWidth: '880px',
+              color: '#A7A49B',
+              maxWidth: '900px',
             }}
           >
-            Quantized Edge Inference · Neural RAG &amp; Retrieval · Distributed CRDTs · Multi-Pass Compilers
+            Offline Edge AI &amp; SLMs · Intent-Gated RAG · Lamport CRDTs · Multi-Pass LLVM IR
           </div>
         </div>
 
@@ -114,34 +108,18 @@ export default function OpenGraphImage() {
             alignItems: 'center',
             justifyContent: 'space-between',
             paddingTop: '24px',
-            borderTop: '1px solid rgba(255,255,255,0.12)',
+            borderTop: '1px solid #262521',
+            fontSize: '15px',
+            color: '#757269',
           }}
         >
-          <div style={{ display: 'flex', gap: '12px' }}>
-            {['Python & PyTorch', 'Next.js & TypeScript', 'C++ & LLVM IR', 'RAG & Agentic AI'].map(
-              (tag) => (
-                <div
-                  key={tag}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    backgroundColor: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    fontSize: '15px',
-                    color: '#E2E8F0',
-                  }}
-                >
-                  {tag}
-                </div>
-              )
-            )}
-          </div>
-          <span style={{ fontSize: '15px', color: '#A1AABD' }}>
-            NUST · Islamabad · Global Remote
-          </span>
+          <span>23 Engineered Systems &amp; Executable Browser Proofs</span>
+          <span>Python · PyTorch · C/C++ · TypeScript · Next.js · LLVM IR</span>
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+    }
   );
 }

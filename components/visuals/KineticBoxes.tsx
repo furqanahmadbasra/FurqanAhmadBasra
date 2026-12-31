@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
-/* Lightweight GPU-composited 3D CSS Modular Box Matrix — interactive click/hover state blocks */
+/* Lightweight GPU-composited 3D CSS Modular Box Matrix - interactive click/hover state blocks */
 const INITIAL_BOXES = [
   { id: '01', label: 'AST → IR', state: 0, flips: 0 },
   { id: '02', label: 'TERNARY', state: 1, flips: 0 },
@@ -97,7 +97,7 @@ export function KineticBoxMatrix() {
                 </span>
               </span>
 
-              {/* Back Face (odd flips — counter-rotated 180deg in 3D so text is always upright) */}
+              {/* Back Face (odd flips - counter-rotated 180deg in 3D so text is always upright) */}
               <span
                 aria-hidden="true"
                 className={`absolute inset-0 rounded-2xl border p-3.5 flex flex-col justify-between shadow-[0_14px_30px_-14px_rgba(0,0,0,0.85)] ${st.bg} ${st.border} ${st.text}`}

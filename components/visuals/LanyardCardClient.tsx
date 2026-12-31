@@ -13,7 +13,7 @@ import {
 
 const LanyardCard = dynamic(
   () => import("@/components/ui/LanyardCard").then((m) => m.LanyardCard),
-  { ssr: false },
+  { ssr: false }
 );
 
 class GraphicsBoundary extends Component<
@@ -40,13 +40,15 @@ export function LanyardCardClient() {
   const [failed, setFailed] = useState(false);
   const [nudge, setNudge] = useState(0);
   const onReady = useCallback(() => setReady(true), []);
+
   useEffect(() => {
-    const element = host.current!;
+    const element = host.current;
+    if (!element) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () =>
       setAllowed(!motion.matches && Boolean(window.WebGL2RenderingContext));
     const observer = new IntersectionObserver(([entry]) =>
-      setVisible(entry.isIntersecting),
+      setVisible(entry.isIntersecting)
     );
     observer.observe(element);
     motion.addEventListener("change", syncMotion);
@@ -62,68 +64,66 @@ export function LanyardCardClient() {
       element.removeEventListener("webglcontextlost", contextLost, true);
     };
   }, []);
+
   const interactive = allowed && !failed;
   const initialized = interactive && ready;
+
   return (
     <div
       ref={host}
-      aria-label="Furqan’s lanyard"
-      className="relative h-[430px] w-full select-none sm:h-[490px] rounded-3xl border border-white/[0.08] bg-gradient-to-b from-[#0E121D]/70 via-[#090B11]/60 to-[#07080B]/90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] overflow-hidden"
+      aria-label="Interactive 3D NUST CS identity pass"
+      className="surface-panel relative h-[390px] sm:h-[440px] w-full select-none overflow-hidden bg-[var(--bg-subtle)]"
     >
-      {/* Top Studio Header Strip */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-white/[0.06]">
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#697388]">
-          Identity Pass · NUST CS
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A1AABD]">
-          <span className="size-1.5 rounded-full bg-[#EF5514]" aria-hidden="true" />
-          Interactive 3D
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 backdrop-blur-sm px-4 py-2.5 font-mono-tech text-[11px]">
+        <span className="text-[var(--ink-secondary)]">NUST Islamabad · BS CS</span>
+        <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)]">
+          <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          <span>Physics Badge</span>
         </span>
       </div>
 
       {!initialized && (
         <div
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-6"
           aria-hidden="true"
         >
-          <div className="h-[32%] w-3 border-x border-[#828794] bg-[#363b46]" />
-          <div className="h-5 w-5 rounded-full border-[3px] border-[#ef935d]" />
-          <div className="w-[115px] rounded-lg border border-white/25 bg-[#181b23] p-2 sm:w-[142px]">
+          <div className="h-24 w-2.5 border-x border-[var(--border-strong)] bg-[var(--bg-elevated)]" />
+          <div className="size-4 rounded-full border-2 border-[var(--accent)]" />
+          <div className="w-[144px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2.5 shadow-sm">
             <Image
               src="/portrait.webp"
-              width={130}
-              height={130}
+              width={136}
+              height={136}
               alt=""
-              className="aspect-square w-full object-cover"
+              className="aspect-square w-full rounded-lg object-cover"
             />
-            <p className="mb-0 mt-2 text-[11px] font-semibold text-white sm:text-xs">
+            <p className="mb-0 mt-2 text-xs font-medium text-[var(--ink-primary)]">
               Furqan Ahmad Basra
+            </p>
+            <p className="m-0 font-mono-tech text-[10px] text-[var(--ink-muted)]">
+              Systems &amp; Edge AI
             </p>
           </div>
         </div>
       )}
+
       {interactive && (
-        <div
-          className={
-            initialized ? "absolute inset-0" : "invisible absolute inset-0"
-          }
-        >
+        <div className={initialized ? "absolute inset-0" : "invisible absolute inset-0"}>
           <GraphicsBoundary onFailure={() => setFailed(true)}>
             <LanyardCard active={visible} nudge={nudge} onReady={onReady} />
           </GraphicsBoundary>
         </div>
       )}
+
       {initialized && (
-        <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0D0F15]/88 backdrop-blur-md px-4 py-2.5 max-w-[360px] mx-auto">
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A1AABD]">
-            Drag badge to release
-          </span>
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 backdrop-blur-sm px-3 py-2 font-mono-tech text-[11px]">
+          <span className="text-[var(--ink-muted)]">Drag card to swing</span>
           <button
             type="button"
-            className="pointer-events-auto inline-flex items-center px-3 py-1 rounded-lg bg-[#120094] text-white font-mono text-[10px] font-semibold hover:bg-[#1A08B8] transition-colors"
             onClick={() => setNudge((value) => value + 1)}
+            className="pointer-events-auto rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] transition-colors duration-150"
           >
-            Swing Card
+            Impulse
           </button>
         </div>
       )}

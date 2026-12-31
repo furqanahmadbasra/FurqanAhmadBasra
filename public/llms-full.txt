@@ -21,25 +21,25 @@ Architecting retrieval-backed AI assistants, multi-step n8n & ETL workflows, ana
 ### AI / ML Cybersecurity Intern — Agritech Cybersecurity Zone · NSTP (Internship)
 Integrated machine-learning anomaly and web-attack classifiers alongside deterministic rule engines inside monitored Linux firewall pipelines.
 
-### B.S. Computer Science — NUST · Islamabad (Final Year)
-Researching ultra-low-bitwidth offline respiratory screening while building across compilers, distributed computing, and applied ML.
+### B.S. Computer Science - NUST Islamabad (Final Year)
+Researching offline multimodal Edge AI and distilled Small Language Models (SLMs) while building across compilers, distributed computing, and applied ML.
 
 ## Technical Stack & Engineering Capabilities
-- **AI, Post-Training & Retrieval:** PyTorch, Knowledge Distillation, Ternary Quantization, LoRA / QLoRA, Faster-Whisper, BiLSTM Attention, Cross-Attention Reranking, ChromaDB, Pinecone
+- **AI, SLMs & Retrieval:** PyTorch, Small Language Models (SLMs), Knowledge Distillation, Quantized Edge Inference, LoRA / QLoRA, Faster-Whisper, BiLSTM Attention, Cross-Attention Reranking, ChromaDB, Pinecone
 - **Full-Stack & Spatial Interfaces:** Next.js, React, TypeScript, Konva.js, Leaflet.js, Tailwind CSS, Three.js / WebGL, Flutter, PySide6 / PyQt5
 - **Distributed Backends & Automation:** Node.js, FastAPI, Spring Boot, Crow C++, Socket.IO, Lamport Clocks & CRDTs, MQTT, n8n, PostgreSQL / Prisma, Redis
 - **Compilers, Big Data & Security:** C++, C, Flex & Bison, Three-Address Code, LLVM IR, Hadoop / MapReduce, MinHash / LSH, Hamming SEC-DED, Linux
 
 ## Complete Engineering Systems Catalogue (23 Documented Systems)
 
-### 1. Ternary-Diagnostic
+### 1. Edge-SLM & Offline Diagnostic AI
 - **URL:** https://furqanahmadbasra.vercel.app/work/ternary-diagnostic
-- **Domain Track:** AI & Signal Inference (Final Year Research)
-- **Technologies:** Python, PyTorch, Spectral Acoustics, Knowledge Distillation, Ternary Quantization
-- **Technical Intent:** Ultra-low-bitwidth multimodal edge inference for disconnected clinical respiratory triage.
-- **Engineering Objective:** Eliminating floating-point compute bottlenecks and cloud latency so diagnostic signal modeling operates deterministically offline.
-- **Architectural Summary:** Designed to bring decision-support screening to zero-connectivity environments by distilling spectral bio-acoustic representations into ternary-quantized neural kernels executable on constrained hardware.
-- **Execution Pipeline:** Bio-Acoustic Signal Conditioning -> Time-Frequency Spectral Tensor -> Teacher-Student Logit Distillation -> Ternary Weight Discretization -> Offline Decision-Support Runtime
+- **Domain Track:** Edge AI, SLMs & RAG (Final Year Research)
+- **Technologies:** Python, PyTorch, Edge AI, Small Language Models, Knowledge Distillation, Quantized Inference
+- **Technical Intent:** Offline multimodal edge inference and distilled compact models built for zero-connectivity hardware.
+- **Engineering Objective:** Removing cloud dependencies, recurring API cost, and connectivity bottlenecks for rural and edge environments.
+- **Architectural Summary:** Ongoing final-year research compressing high-capacity diagnostic and Small Language Model pipelines through teacher-student knowledge distillation and low-bitwidth edge quantization so local decision support runs deterministically offline on budget laptops.
+- **Execution Pipeline:** Local Signal & Stream Conditioning -> Compact Spectral / Token Representation -> Teacher-Student Knowledge Distillation -> Low-Bitwidth Edge Quantization -> Offline Decision-Support Runtime
 
 ### 2. Clutch.ai
 - **URL:** https://furqanahmadbasra.vercel.app/work/clutch-ai

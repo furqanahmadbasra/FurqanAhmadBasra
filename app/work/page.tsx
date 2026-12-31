@@ -1,189 +1,254 @@
 'use client';
 
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Search } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { ProjectVisual } from '@/components/visuals/ProjectVisual';
-import { MiniIsoCube } from '@/components/visuals/KineticBoxes';
-import { categoryLabels, projects, type ProjectCategory } from '@/data/projects';
+import {
+  categoryLabels,
+  projects,
+  type ProjectCategory,
+} from '@/data/projects';
 
-const filters: (ProjectCategory | 'all')[] = [
-  'all',
-  'ai-ml',
-  'full-stack',
-  'systems',
-  'security',
-  'mobile',
+const TRACKS: { id: 'all' | ProjectCategory; label: string }[] = [
+  { id: 'all', label: 'All Systems' },
+  { id: 'ai-ml', label: 'Edge AI, SLMs & RAG' },
+  { id: 'systems', label: 'Compilers & Low-Level' },
+  { id: 'full-stack', label: 'Distributed & Web' },
+  { id: 'security', label: 'Cybersecurity' },
+  { id: 'mobile', label: 'Mobile' },
 ];
 
 export default function WorkPage() {
-  const [active, setActive] = useState<ProjectCategory | 'all'>('all');
-  const [viewMode, setViewMode] = useState<'grid' | 'index'>('grid');
+  const [activeTrack, setActiveTrack] = useState<'all' | ProjectCategory>('all');
+  const [search, setSearch] = useState('');
 
-  const visible = active === 'all' ? projects : projects.filter((p) => p.category === active);
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return projects.filter((p) => {
+      const trackOk = activeTrack === 'all' || p.category === activeTrack;
+      if (!trackOk) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.intent.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        p.tech.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [activeTrack, search]);
+
+  const leadProject = filtered[0];
+  const restProjects = filtered.slice(1);
 
   return (
-    <div className="canvas-shell band-dom">
+    <div className="canvas-shell">
       <SiteNav />
 
-      {/* =====================================================================
-          01. FILTER CONSOLE HEADER
-          ===================================================================== */}
-      <section className="band-sec pt-32 pb-14 sm:pt-36 sm:pb-16">
-        <div className="frame space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl space-y-4">
-              <div className="eyebrow-pill">
-                <MiniIsoCube />
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
-                  Domain Filter · {visible.length} of {projects.length} Systems
-                </span>
-              </div>
-              <h1 className="display-giant text-[clamp(2.05rem,3.7vw,3.5rem)] m-0">
-                Inspect systems by{' '}
-                <span className="text-[#EF5514]">technical track</span>.
+      <main>
+        <section className="hero-block rule-bottom">
+          <div className="frame space-y-8">
+            <div className="max-w-3xl space-y-3">
+              <p className="rail-label m-0">Selected Work &amp; Domain Explorer</p>
+              <h1 className="heading-hero m-0">
+                Systems organized by the engineering problem they solve.
               </h1>
+              <p className="prose-lead m-0">
+                Filter across offline Edge AI and RAG retrieval, C/C++ compilers and memory systems, lock-free CRDT web platforms, and network defense pipelines.
+              </p>
             </div>
 
-            <div className="inline-flex rounded-full border border-white/15 p-1 self-start lg:self-end bg-[#07080B]/75">
-              {(['grid', 'index'] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setViewMode(mode)}
-                  className={`px-4 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-colors ${
-                    viewMode === mode
-                      ? 'bg-[#EF5514] text-white font-semibold'
-                      : 'text-[#A1AABD] hover:text-white'
-                  }`}
-                >
-                  {mode}
-                </button>
-              ))}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2">
+              <div
+                role="tablist"
+                aria-label="Filter projects by engineering domain"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {TRACKS.map((track) => {
+                  const active = activeTrack === track.id;
+                  const count =
+                    track.id === 'all'
+                      ? projects.length
+                      : projects.filter((p) => p.category === track.id).length;
+
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveTrack(track.id)}
+                      className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-[13px] font-medium transition-colors duration-150 ${
+                        active
+                          ? 'text-[var(--ink-primary)]'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="work-filter-pill"
+                          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                          className="absolute inset-0 -z-10 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)]"
+                        />
+                      )}
+                      <span>{track.label}</span>
+                      <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 w-full lg:w-72">
+                <Search className="size-3.5 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  aria-label="Search systems by keyword or technology"
+                  placeholder="Filter by stack (e.g. LLVM, CRDT, RAG)..."
+                  className="w-full bg-transparent text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                />
+              </div>
             </div>
           </div>
+        </section>
 
-          <div
-            className="flex flex-wrap gap-2.5 pt-6 border-t border-white/10"
-            role="group"
-            aria-label="Filter systems by engineering track"
-          >
-            {filters.map((cat) => {
-              const selected = active === cat;
-              return (
+        <section className="section-block">
+          <div className="frame space-y-12">
+            {!leadProject ? (
+              <div className="surface-panel p-10 text-center space-y-3">
+                <p className="text-sm text-[var(--ink-secondary)] m-0">
+                  No systems matched &ldquo;{search}&rdquo; in this track.
+                </p>
                 <button
-                  key={cat}
                   type="button"
-                  onClick={() => setActive(cat)}
-                  className={`px-4 py-2 rounded-full font-display text-xs sm:text-sm font-semibold transition-colors ${
-                    selected
-                      ? 'bg-white text-[#07080B]'
-                      : 'border border-white/15 bg-black/30 text-[#CBD5E1] hover:border-[#EF5514] hover:text-white'
-                  }`}
+                  onClick={() => {
+                    setActiveTrack('all');
+                    setSearch('');
+                  }}
+                  className="btn-secondary text-xs"
                 >
-                  {cat === 'all' ? `All Systems (${projects.length})` : categoryLabels[cat]}
+                  Reset filters
                 </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          02. BALANCED 3-COLUMN GRID OR STRUCTURED TECHNICAL INDEX
-          ===================================================================== */}
-      <section className="band-dom section-pad min-h-[55vh]">
-        <div className="frame">
-          {viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {visible.map((project) => (
-                <Link
-                  key={project.slug}
-                  href={`/work/${project.slug}`}
-                  className="group panel-obsidian rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-[#EF5514]/50 transition-colors"
-                >
-                  <div className="space-y-4">
-                    <ProjectVisual
-                      src={project.visual}
-                      alt={`${project.title} system preview`}
-                      size="compact"
-                    />
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <span className="micro-index block">
-                          {categoryLabels[project.category]}
-                        </span>
-                        <h2 className="font-display font-bold text-lg sm:text-xl text-white group-hover:text-[#EF5514] transition-colors m-0">
-                          {project.title}
-                        </h2>
-                      </div>
-                      <ArrowUpRight
-                        size={18}
-                        className="text-[#EF5514] shrink-0 mt-1"
-                        aria-hidden="true"
-                      />
+              </div>
+            ) : (
+              <>
+                {/* Lead Asymmetric Feature */}
+                <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pb-12 rule-bottom">
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="font-mono-tech text-xs text-[var(--accent)]">
+                      Lead Case Study · {categoryLabels[leadProject.category]} · {leadProject.year}
                     </div>
-                    <p className="text-xs sm:text-sm text-[#A1AABD] leading-relaxed m-0">
-                      {project.intent}
+                    <h2 className="heading-chapter m-0">
+                      <Link
+                        href={`/work/${leadProject.slug}`}
+                        className="hover:text-[var(--accent)] transition-colors duration-150"
+                      >
+                        {leadProject.title}
+                      </Link>
+                    </h2>
+                    <p className="text-[15.5px] font-medium text-[var(--ink-primary)] m-0">
+                      {leadProject.intent}
                     </p>
+                    <p className="prose-body text-sm m-0">{leadProject.summary}</p>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {leadProject.tech.map((t) => (
+                        <span key={t} className="tech-chip">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="pt-2">
+                      <Link href={`/work/${leadProject.slug}`} className="btn-primary">
+                        <span>Open technical specification</span>
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-white/[0.08]">
-                    {project.tech.slice(0, 4).map((t) => (
-                      <span key={t} className="tech-chip">
-                        {t}
-                      </span>
+                  <div className="lg:col-span-6">
+                    <Link href={`/work/${leadProject.slug}`} className="block group">
+                      <ProjectVisual
+                        project={leadProject}
+                        size="featured"
+                        className="transition-colors duration-150 group-hover:border-[var(--border-strong)]"
+                      />
+                    </Link>
+                  </div>
+                </article>
+
+                {/* 2-Column Architectural Dossier Grid (never 3 equal SaaS cards) */}
+                {restProjects.length > 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {restProjects.map((project) => (
+                      <article
+                        key={project.slug}
+                        className="surface-panel p-6 flex flex-col justify-between gap-6 hover:border-[var(--border-strong)] transition-colors duration-150"
+                      >
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between gap-2 font-mono-tech text-xs text-[var(--ink-muted)]">
+                            <span>{categoryLabels[project.category]}</span>
+                            <span>{project.year}</span>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h3 className="heading-title m-0">
+                              <Link
+                                href={`/work/${project.slug}`}
+                                className="hover:text-[var(--accent)] transition-colors duration-150"
+                              >
+                                {project.title}
+                              </Link>
+                            </h3>
+                            <p className="text-sm font-medium text-[var(--ink-primary)] m-0">
+                              {project.intent}
+                            </p>
+                            <p className="text-xs sm:text-[13.5px] leading-relaxed text-[var(--ink-secondary)] m-0">
+                              {project.summary}
+                            </p>
+                          </div>
+
+                          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 space-y-1.5">
+                            <div className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
+                              PIPELINE STAGES
+                            </div>
+                            <div className="font-mono-tech text-xs text-[var(--ink-secondary)]">
+                              {project.architecture.slice(0, 3).join(' -> ')}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.tech.slice(0, 5).map((t) => (
+                              <span key={t} className="tech-chip">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+
+                          <Link
+                            href={`/work/${project.slug}`}
+                            className="inline-flex items-center gap-1.5 text-xs font-mono-tech text-[var(--accent)] hover:underline w-fit"
+                          >
+                            <span>Inspect full architecture</span>
+                            <ArrowRight className="size-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </article>
                     ))}
                   </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0A0C12]">
-              <div className="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 border-b border-white/10 bg-white/[0.02] micro-index">
-                <span className="md:col-span-3">System</span>
-                <span className="md:col-span-6">Engineering Intent</span>
-                <span className="md:col-span-3 text-right">Domain Track</span>
-              </div>
-              <div className="divide-y divide-white/10">
-                {visible.map((project) => (
-                  <Link
-                    key={project.slug}
-                    href={`/work/${project.slug}`}
-                    className="group px-6 py-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#120094]/20 transition-colors"
-                  >
-                    <div className="md:col-span-3">
-                      <h2 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-[#EF5514] transition-colors m-0">
-                        {project.title}
-                      </h2>
-                    </div>
-                    <div className="md:col-span-6">
-                      <p className="text-sm text-[#A1AABD] leading-relaxed m-0">{project.intent}</p>
-                    </div>
-                    <div className="md:col-span-3 flex items-center md:justify-end gap-3">
-                      <span className="micro-index">{categoryLabels[project.category]}</span>
-                      <ArrowUpRight size={17} className="text-[#EF5514] shrink-0" aria-hidden="true" />
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="band-dom-lift py-16 rule-top">
-        <div className="frame flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-          <p className="text-base text-[#CBD5E1] m-0">
-            View systems grouped chronologically by academic and research timeline.
-          </p>
-          <Link href="/projects" className="btn-outline shrink-0">
-            Timeline Archive <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+      </main>
 
       <SiteFooter />
     </div>
