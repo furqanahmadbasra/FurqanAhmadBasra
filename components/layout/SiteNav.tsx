@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -61,9 +62,7 @@ export function SiteNav() {
           onClick={() => setOpenPath(null)}
           className="flex items-center gap-2.5 group"
         >
-          <span className="flex size-7 items-center justify-center rounded-md bg-[var(--accent)] font-mono-tech text-[11px] font-semibold text-white transition-transform duration-150 group-hover:scale-[1.03]">
-            FB
-          </span>
+          <Image src="/icon.svg" width={28} height={28} alt="" unoptimized className="size-7 shrink-0" />
           <span className="text-sm font-medium tracking-[-0.015em] text-[var(--ink-primary)]">
             Furqan Ahmad Basra
           </span>
