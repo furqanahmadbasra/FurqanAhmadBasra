@@ -12,10 +12,10 @@ import { EdgeInferenceProof } from '@/components/proofs/EdgeInferenceProof';
 const WORKBENCH_TABS = [
   {
     id: 'edge-rag',
-    label: 'Edge-SLM & Speech Gate',
+    label: 'Speech Intent Gate',
     slug: 'clutch-ai',
     caption:
-      'Test how a 6ms BiLSTM-Attention gate suppresses conversational noise before executing vector retrieval or offline distilled edge inference.',
+      'Compare sample speech inputs to see when Clutch.ai runs a document search.',
   },
   {
     id: 'compiler',

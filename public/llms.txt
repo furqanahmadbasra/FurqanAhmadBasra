@@ -15,7 +15,7 @@
 - **LinkedIn:** https://www.linkedin.com/in/furqan-ahmad-basra-1812b62a2/
 
 ## Core Specializations
-- **Edge AI & Small Language Models (SLMs):** Teacher-student knowledge distillation, LoRA/QLoRA parameter-efficient fine-tuning, INT8 and low-bitwidth quantized edge inference, and offline multimodal decision-support runtimes on CPU/edge hardware.
+- **Edge AI & Small Language Models (SLMs):** Research on distillation for resource-efficient AI on edge devices.
 - **Retrieval-Augmented Generation (RAG) & Agentic AI:** Sequence-level intent gating, contrastive bi-encoder vector recall, cross-attention neural reranking, MinHash/LSH MapReduce corpus deduplication, and human-approved n8n workflow orchestration.
 - **Distributed & Full-Stack Web Engineering:** Conflict-Free Replicated Data Types (CRDTs), Lamport logical clocks, Next.js, React, TypeScript, FastAPI, Node.js, PostgreSQL, and Redis real-time collaborative workspaces.
 - **Systems Programming & Compilers:** Zero-STL C++ 64-barrel inverted search engines (<50ms over 50k+ documents), LL(1) Flex/Bison compiler frontends, Three-Address Code (TAC) optimization passes, LLVM IR generation, and Hamming SEC-DED memory scrubbers.
@@ -29,7 +29,7 @@
 - [Contact - Hire or Collaborate with Furqan Ahmad Basra](https://furqanahmadbasra.vercel.app/contact)
 
 ## Flagship Case Studies
-- [Edge-SLM & Offline Diagnostic AI](https://furqanahmadbasra.vercel.app/work/ternary-diagnostic): Offline multimodal edge inference and distilled compact models engineered for zero-connectivity budget hardware.
+- [Resource-Efficient AI for Edge Devices](https://furqanahmadbasra.vercel.app/work/ternary-diagnostic): Final-year research on distillation, SLMs, and resource-efficient AI for edge devices.
 - [Clutch.ai - Intent-Gated Speech & Cross-Attention RAG Assistant](https://furqanahmadbasra.vercel.app/work/clutch-ai): Dual-channel INT8 Faster-Whisper ASR, BiLSTM-Attention intent gating, and two-stage vector reranking with QLoRA fallback.
 - [Axion Zero-STL Search Engine](https://furqanahmadbasra.vercel.app/work/search-engine): Custom open-addressed hash lexicons and 64-barrel inverted/positional indexes in raw C++ (<50ms across 50,000+ docs).
 - [Mini Compiler & LLVM IR Optimizer](https://furqanahmadbasra.vercel.app/work/compiler): Flex/Bison LL(1) parsing, scoped symbol tables, 5 fixed-point TAC optimization passes, and LLVM IR emission (1.62x speedup).

@@ -21,10 +21,10 @@ const SAMPLE_CORPUS: CorpusDoc[] = [
   },
   {
     docId: 2189,
-    title: 'Distilled Edge Acoustic Screening Without Cloud Connectivity',
+    title: 'Resource-Efficient AI for Edge Devices',
     domain: 'edge-ai/slm',
-    tokens: ['quantized', 'acoustic', 'distillation', 'edge', 'offline', 'slm', 'spectrogram', 'latency'],
-    snippet: 'Teacher-student distillation compresses diagnostic encoders for offline CPU execution.',
+    tokens: ['distillation', 'edge', 'offline', 'slm', 'resource', 'devices', 'memory'],
+    snippet: 'Research on model distillation and small language models for edge devices.',
   },
   {
     docId: 3094,
@@ -58,7 +58,7 @@ const SAMPLE_CORPUS: CorpusDoc[] = [
 
 const PRESET_QUERIES = [
   'barrel hash index latency',
-  'quantized edge distillation',
+  'edge model distillation',
   'lamport crdt sync',
   'llvm tac dead code',
 ];

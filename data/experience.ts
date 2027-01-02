@@ -53,7 +53,7 @@ export const experience: ExperienceEntry[] = [
     summary:
       'Final-year CS undergraduate (CGPA 3.21 / 4.00) specializing in Systems Engineering, Compiler Construction, Distributed Computing, and Offline Edge AI & Small Language Models.',
     details: [
-      'Final Year Research: Developing offline multimodal Edge AI and distilled compact models engineered for low-cost hardware without internet access.',
+      'Final-year research on model distillation and small language models for resource-efficient AI on edge devices.',
       'Systems & Architecture Depth: Built a zero-STL C++ search engine (<50ms on 50k+ docs), a 5-pass C-to-LLVM IR compiler (1.62x speedup), and an OS Hamming SEC-DED memory scrubber.',
       'Core Coursework: Artificial Intelligence, Deep Learning, Machine Learning, Big Data Analytics, Compiler Construction, Operating Systems, Database Systems, Computer Networks, and Data Structures & Algorithms.',
     ],

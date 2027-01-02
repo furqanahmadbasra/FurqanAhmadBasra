@@ -46,7 +46,7 @@ const CURRENT_RESEARCH_BENCH = [
   {
     topic: 'Offline Edge AI & Small Language Models (SLMs)',
     detail:
-      'I’m exploring distillation and quantization to see what smaller models can do on a local CPU.',
+      'My final-year project focuses on distillation and small language models, with the goal of running resource-efficient AI on edge devices.',
   },
   {
     topic: 'Parameter-Efficient Post-Training (LoRA / QLoRA)',

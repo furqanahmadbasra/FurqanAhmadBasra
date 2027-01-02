@@ -1,8 +1,8 @@
 export const identityDisciplines = [
   {
     title: 'Edge AI & Small Language Models',
-    line: 'Exploring distillation and quantization for speech and language models on local hardware.',
-    anchorProject: 'Edge-SLM & Offline Diagnostic AI',
+    line: 'Exploring model distillation and small language models for resource-efficient AI on edge devices.',
+    anchorProject: 'Resource-Efficient AI for Edge Devices',
     anchorSlug: 'ternary-diagnostic',
   },
   {
@@ -34,7 +34,7 @@ export const engineeringPrinciples = [
   {
     title: 'Design for offline and contested edges',
     detail:
-      'Real software rarely runs on a quiet localhost loop. Whether handling concurrent offline peer edits via Lamport CRDTs, filtering anomalous network packets inside an NSTP Linux firewall, or running distilled diagnostic models without internet, systems must stay deterministic under pressure.',
+      'Real software rarely runs on a quiet localhost loop. Whether handling concurrent offline peer edits via Lamport CRDTs, filtering anomalous network packets inside an NSTP Linux firewall, or running AI on edge devices, systems must stay deterministic under pressure.',
   },
   {
     title: 'Gate probabilistic models behind hard evidence',
@@ -62,7 +62,7 @@ export const chaptersOfJourney = [
   {
     period: '2026 - Edge & Distributed',
     heading: 'LLVM IR compilers, Lamport CRDTs, and offline Edge AI & SLMs',
-    note: 'Built a 5-pass C-to-LLVM IR optimizing compiler, a lock-free CRDT collaborative workspace, an intent-gated speech RAG assistant, freelance AI automations, and ongoing final-year research on offline Edge AI and distilled Small Language Models.',
+    note: 'Built a 5-pass C-to-LLVM IR optimizing compiler, a lock-free CRDT collaborative workspace, an intent-gated speech RAG assistant, freelance AI automations, and final-year research on resource-efficient AI for edge devices.',
   },
 ];
 

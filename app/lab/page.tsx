@@ -39,7 +39,7 @@ export default function LabPage() {
                 className="flex flex-wrap gap-2 pt-2 font-mono-tech text-xs"
               >
                 <a href="#edge-workbench" className="btn-secondary h-8 px-3 text-xs">
-                  Edge-SLM &amp; RAG Gate
+                  Speech Intent Gate
                 </a>
                 <a href="#compiler-workbench" className="btn-secondary h-8 px-3 text-xs">
                   LLVM IR Optimizer
@@ -67,7 +67,7 @@ export default function LabPage() {
             <aside className="editorial-rail">
               <div className="editorial-rail-sticky space-y-2">
                 <span className="rail-label block">Specimen 01</span>
-                <h2 className="heading-title m-0">Edge-SLM &amp; Intent Gate</h2>
+                <h2 className="heading-title m-0">Speech Intent Gate</h2>
                 <p className="text-xs text-[var(--ink-secondary)] m-0 leading-relaxed">
                   Try preset speech inputs and see when the example pipeline skips retrieval. The scores and timings are illustrative.
                 </p>

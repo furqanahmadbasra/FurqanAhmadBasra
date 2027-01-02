@@ -83,35 +83,6 @@ const SAMPLES: StreamSample[] = [
     response:
       'Gate Suppressed Execution: No retrieval or language model tokens wasted on non-actionable dialogue.',
   },
-  {
-    id: 'offline-edge',
-    label: 'Offline Edge Acoustic Screening',
-    utterance: '[4 kHz Local Acoustic Frame] Crackles & asymmetric spectral energy detected',
-    intentConfidence: 0.91,
-    gateAction: 'EXECUTE_EDGE_RAG',
-    gateLatencyMs: 4,
-    totalLatencyMs: 68,
-    ramMb: 210,
-    stageNotes: [
-      {
-        stage: '1. Local Spectral Conditioning',
-        detail: '4 kHz compact time-frequency tensor computed strictly on CPU',
-        metric: '19 ms',
-      },
-      {
-        stage: '2. Signal Quality Gate',
-        detail: 'SNR check passed without clipping or ambient dropout',
-        metric: '4 ms (VALID)',
-      },
-      {
-        stage: '3. Distilled Quantized Student',
-        detail: 'Teacher-distilled low-bitwidth encoder executes offline in L2/RAM',
-        metric: '45 ms',
-      },
-    ],
-    response:
-      'Offline Decision-Support Flag: Abnormal respiratory spectral pattern flagged locally (0 bytes sent over network).',
-  },
 ];
 
 export function EdgeInferenceProof() {
@@ -124,7 +95,7 @@ export function EdgeInferenceProof() {
         <div className="flex items-center gap-2.5">
           <span className="size-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
           <span className="font-mono-tech text-xs font-medium text-[var(--ink-primary)]">
-            Edge-SLM &amp; Clutch.ai Pipeline - Intent Gating + Offline Inference
+            Clutch.ai · Speech intent demo
           </span>
         </div>
 

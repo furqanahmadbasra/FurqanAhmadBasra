@@ -13,6 +13,17 @@ export function ProjectVisual({
 }: ProjectVisualProps) {
   const steps = project.architecture.slice(0, size === 'compact' ? 4 : 5);
 
+  if (steps.length === 0) {
+    return (
+      <div className={`surface-panel space-y-3 p-5 sm:p-6 ${className}`}>
+        <p className="rail-label m-0">Research focus</p>
+        <div className="flex flex-wrap gap-2">
+          {project.tech.map((topic) => <span className="tech-chip" key={topic}>{topic}</span>)}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`surface-panel overflow-hidden bg-[var(--bg-surface)] ${className}`}

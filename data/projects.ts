@@ -13,7 +13,7 @@ export interface Project {
   category: ProjectCategory;
   chapter: string;
   featured: boolean;
-  visual: string;
+  visual?: string;
   proofKind?: 'compiler' | 'barrel-search' | 'crdt' | 'edge-rag' | 'hamming-ecc';
 }
 
@@ -28,31 +28,17 @@ export const categoryLabels: Record<ProjectCategory, string> = {
 export const projects: Project[] = [
   {
     slug: 'ternary-diagnostic',
-    title: 'Edge-SLM & Offline Diagnostic AI',
+    title: 'Resource-Efficient AI for Edge Devices',
     year: '2026',
-    intent: 'Research on running smaller models offline.',
-    summary:
-      'I’m exploring how distillation and quantization affect memory use and model quality on ordinary laptops.',
-    purpose:
-      'Removing cloud dependencies, recurring API cost, and connectivity bottlenecks for rural and edge environments.',
-    decisions: [
-      'Transformed raw input streams into compact spectral and sequence representations tailored for CPU-bound edge execution.',
-      'Trained a compact student architecture via teacher-student knowledge distillation to preserve classification fidelity at a fraction of parameter memory.',
-      'Designed an offline-first inference runtime with deterministic local latency and zero external network calls.',
-    ],
-    architecture: [
-      'Local Signal & Stream Conditioning',
-      'Compact Spectral / Token Representation',
-      'Teacher-Student Knowledge Distillation',
-      'Low-Bitwidth Edge Quantization',
-      'Offline Decision-Support Runtime',
-    ],
-    tech: ['Python', 'PyTorch', 'Edge AI', 'Small Language Models', 'Knowledge Distillation', 'Quantized Inference'],
+    intent: 'Final-year research on model distillation, small language models, and edge AI.',
+    summary: 'I’m exploring how smaller models can run on devices with limited memory and compute.',
+    purpose: 'Build resource-efficient AI that can run directly on edge devices.',
+    decisions: [],
+    architecture: [],
+    tech: ['Model distillation', 'Small language models (SLMs)', 'Edge AI'],
     category: 'ai-ml',
     chapter: 'Final Year Research',
     featured: true,
-    visual: '/visuals/ternary-diagnostic.webp',
-    proofKind: 'edge-rag',
   },
   {
     slug: 'clutch-ai',

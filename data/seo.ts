@@ -224,7 +224,7 @@ export function getProjectDetailJsonLd(project: Project) {
         headline: project.intent,
         description: `${project.intent} ${project.summary}`,
         url: `${SITE_URL}/work/${project.slug}`,
-        image: `${SITE_URL}${project.visual}`,
+        ...(project.visual ? { image: `${SITE_URL}${project.visual}` } : {}),
         author: { '@id': PERSON_ID },
         creator: { '@id': PERSON_ID },
         programmingLanguage: project.tech,

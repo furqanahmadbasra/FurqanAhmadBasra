@@ -50,20 +50,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: `${project.intent} ${project.purpose}`,
       url: `${SITE_URL}/work/${project.slug}`,
       type: 'article',
-      images: [
+      images: project.visual ? [
         {
           url: project.visual,
           width: 960,
           height: 600,
           alt: `${project.title} architecture specification by Furqan Ahmad Basra`,
         },
-      ],
+      ] : undefined,
     },
     twitter: {
       card: 'summary_large_image',
       title: `${project.title} | Furqan Ahmad Basra`,
       description: project.intent,
-      images: [project.visual],
+      images: project.visual ? [project.visual] : undefined,
     },
   };
 }
@@ -133,147 +133,156 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* =================================================================
-            MAIN RFC TECHNICAL BODY WITH STICKY ANCHOR RAIL
-            ================================================================= */}
-        <section className="section-block rule-bottom">
-          <div className="frame editorial-grid">
-            <aside className="editorial-rail">
-              <nav
-                aria-label="Case study sections"
-                className="editorial-rail-sticky space-y-2 font-mono-tech text-xs text-[var(--ink-muted)]"
-              >
-                <div className="text-[var(--ink-primary)] font-medium pb-1">
-                  Specification
-                </div>
-                <a href="#overview" className="block hover:text-[var(--ink-primary)]">
-                  Overview &amp; Objective
-                </a>
-                <a href="#proof" className="block hover:text-[var(--ink-primary)]">
-                  {project.proofKind ? 'Interactive Proof' : 'System Topology'}
-                </a>
-                <a href="#decisions" className="block hover:text-[var(--ink-primary)]">
-                  Key Decisions
-                </a>
-                <a href="#pipeline" className="block hover:text-[var(--ink-primary)]">
-                  Execution Pipeline
-                </a>
-              </nav>
-            </aside>
-
-            <div className="space-y-14">
-              {/* Overview & Engineering Objective */}
-              <div id="overview" className="space-y-6 scroll-mt-24">
-                <div className="space-y-3">
-                  <h2 className="heading-chapter m-0">Problem &amp; architectural overview</h2>
-                  <p className="prose-body m-0">{project.summary}</p>
-                </div>
-
-                <div className="surface-subtle p-5 space-y-1.5">
-                  <div className="font-mono-tech text-[11px] text-[var(--accent)]">
-                    PROJECT GOAL
+        {project.architecture.length === 0 ? (
+          <section className="section-block rule-bottom">
+            <div className="frame editorial-grid">
+              <p className="rail-label m-0">Final-year project</p>
+              <div className="space-y-3">
+                <h2 className="heading-chapter m-0">Research goal</h2>
+                <p className="prose-body m-0">{project.purpose}</p>
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section className="section-block rule-bottom">
+            <div className="frame editorial-grid">
+              <aside className="editorial-rail">
+                <nav
+                  aria-label="Case study sections"
+                  className="editorial-rail-sticky space-y-2 font-mono-tech text-xs text-[var(--ink-muted)]"
+                >
+                  <div className="text-[var(--ink-primary)] font-medium pb-1">
+                    Specification
                   </div>
-                  <p className="text-sm sm:text-[15px] text-[var(--ink-primary)] leading-relaxed m-0">
-                    {project.purpose}
-                  </p>
-                </div>
-              </div>
+                  <a href="#overview" className="block hover:text-[var(--ink-primary)]">
+                    Overview &amp; Objective
+                  </a>
+                  <a href="#proof" className="block hover:text-[var(--ink-primary)]">
+                    {project.proofKind ? 'Interactive Proof' : 'System Topology'}
+                  </a>
+                  <a href="#decisions" className="block hover:text-[var(--ink-primary)]">
+                    Key Decisions
+                  </a>
+                  <a href="#pipeline" className="block hover:text-[var(--ink-primary)]">
+                    Execution Pipeline
+                  </a>
+                </nav>
+              </aside>
 
-              {/* Live Executable Proof OR Native System Topology Blueprint */}
-              <div id="proof" className="space-y-4 scroll-mt-24">
-                <div className="space-y-1">
-                  <h2 className="heading-chapter m-0">
-                    {project.proofKind
-                      ? 'Interactive algorithm workbench'
-                      : 'System execution topology'}
-                  </h2>
-                  <p className="prose-body text-sm m-0">
-                    {project.proofKind
-                      ? 'Try a simplified example in the browser. The demo illustrates one mechanism from the project.'
-                      : 'End-to-end dataflow across ingestion, processing, and output boundaries.'}
-                  </p>
-                </div>
+              <div className="space-y-14">
+                {/* Overview & Engineering Objective */}
+                <div id="overview" className="space-y-6 scroll-mt-24">
+                  <div className="space-y-3">
+                    <h2 className="heading-chapter m-0">Problem &amp; architectural overview</h2>
+                    <p className="prose-body m-0">{project.summary}</p>
+                  </div>
 
-                {project.proofKind === 'compiler' ? (
-                  <CompilerPassProof />
-                ) : project.proofKind === 'barrel-search' ? (
-                  <BarrelSearchProof />
-                ) : project.proofKind === 'crdt' ? (
-                  <CrdtSyncProof />
-                ) : project.proofKind === 'edge-rag' ? (
-                  <EdgeInferenceProof />
-                ) : project.proofKind === 'hamming-ecc' ? (
-                  <HammingEccProof />
-                ) : (
-                  <ProjectVisual project={project} size="detail" />
-                )}
-              </div>
-
-              {/* Key Engineering Decisions */}
-              <div id="decisions" className="space-y-5 scroll-mt-24">
-                <h2 className="heading-chapter m-0">Key engineering decisions</h2>
-                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-                  {project.decisions.map((decision, i) => (
-                    <div key={i} className="py-4 flex items-start gap-4">
-                      <span className="font-mono-tech text-xs text-[var(--accent)] pt-0.5 shrink-0">
-                        Decision {i + 1}
-                      </span>
-                      <p className="prose-body text-sm m-0 text-[var(--ink-primary)]">
-                        {decision}
-                      </p>
+                  <div className="surface-subtle p-5 space-y-1.5">
+                    <div className="font-mono-tech text-[11px] text-[var(--accent)]">
+                      PROJECT GOAL
                     </div>
-                  ))}
+                    <p className="text-sm sm:text-[15px] text-[var(--ink-primary)] leading-relaxed m-0">
+                      {project.purpose}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              {/* Step-by-Step Pipeline */}
-              <div id="pipeline" className="space-y-5 scroll-mt-24">
-                <h2 className="heading-chapter m-0">Pipeline stages &amp; primitives</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {project.architecture.map((stage, i) => (
-                    <div
-                      key={stage}
-                      className="surface-panel p-4 flex flex-col justify-between gap-2"
-                    >
-                      <div className="flex items-center justify-between font-mono-tech text-xs text-[var(--ink-muted)]">
-                        <span>Stage {String(i + 1).padStart(2, '0')}</span>
-                        <span>{project.tech[i % project.tech.length]}</span>
-                      </div>
-                      <div className="text-sm font-medium text-[var(--ink-primary)]">
-                        {stage}
-                      </div>
-                    </div>
-                  ))}
+                {/* Live Executable Proof OR Native System Topology Blueprint */}
+                <div id="proof" className="space-y-4 scroll-mt-24">
+                  <div className="space-y-1">
+                    <h2 className="heading-chapter m-0">
+                      {project.proofKind
+                        ? 'Interactive algorithm workbench'
+                        : 'System execution topology'}
+                    </h2>
+                    <p className="prose-body text-sm m-0">
+                      {project.proofKind
+                        ? 'Try a simplified example in the browser. The demo illustrates one mechanism from the project.'
+                        : 'End-to-end dataflow across ingestion, processing, and output boundaries.'}
+                    </p>
+                  </div>
+
+                  {project.proofKind === 'compiler' ? (
+                    <CompilerPassProof />
+                  ) : project.proofKind === 'barrel-search' ? (
+                    <BarrelSearchProof />
+                  ) : project.proofKind === 'crdt' ? (
+                    <CrdtSyncProof />
+                  ) : project.proofKind === 'edge-rag' ? (
+                    <EdgeInferenceProof />
+                  ) : project.proofKind === 'hamming-ecc' ? (
+                    <HammingEccProof />
+                  ) : (
+                    <ProjectVisual project={project} size="detail" />
+                  )}
                 </div>
-              </div>
 
-              {/* Related Systems in Domain */}
-              {related.length > 0 && (
-                <div className="space-y-4 pt-6 rule-top">
-                  <h2 className="heading-title m-0">
-                    Related work in {categoryLabels[project.category]}
-                  </h2>
-                  <div className="focus-ledger divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-                    {related.map((rel) => (
-                      <Link
-                        key={rel.slug}
-                        href={`/work/${rel.slug}`}
-                        className="focus-row flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-3 px-2"
-                      >
-                        <span className="text-sm font-medium text-[var(--ink-primary)]">
-                          {rel.title}
+                {/* Key Engineering Decisions */}
+                <div id="decisions" className="space-y-5 scroll-mt-24">
+                  <h2 className="heading-chapter m-0">Key engineering decisions</h2>
+                  <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                    {project.decisions.map((decision, i) => (
+                      <div key={i} className="py-4 flex items-start gap-4">
+                        <span className="font-mono-tech text-xs text-[var(--accent)] pt-0.5 shrink-0">
+                          Decision {i + 1}
                         </span>
-                        <span className="text-xs text-[var(--ink-muted)] sm:text-right">
-                          {rel.intent}
-                        </span>
-                      </Link>
+                        <p className="prose-body text-sm m-0 text-[var(--ink-primary)]">
+                          {decision}
+                        </p>
+                      </div>
                     ))}
                   </div>
                 </div>
-              )}
+
+                {/* Step-by-Step Pipeline */}
+                <div id="pipeline" className="space-y-5 scroll-mt-24">
+                  <h2 className="heading-chapter m-0">Pipeline stages &amp; primitives</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {project.architecture.map((stage, i) => (
+                      <div
+                        key={stage}
+                        className="surface-panel p-4 flex flex-col justify-between gap-2"
+                      >
+                        <div className="flex items-center justify-between font-mono-tech text-xs text-[var(--ink-muted)]">
+                          <span>Stage {String(i + 1).padStart(2, '0')}</span>
+                          <span>{project.tech[i % project.tech.length]}</span>
+                        </div>
+                        <div className="text-sm font-medium text-[var(--ink-primary)]">
+                          {stage}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Related Systems in Domain */}
+                {related.length > 0 && (
+                  <div className="space-y-4 pt-6 rule-top">
+                    <h2 className="heading-title m-0">
+                      Related work in {categoryLabels[project.category]}
+                    </h2>
+                    <div className="focus-ledger divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                      {related.map((rel) => (
+                        <Link
+                          key={rel.slug}
+                          href={`/work/${rel.slug}`}
+                          className="focus-row flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-3 px-2"
+                        >
+                          <span className="text-sm font-medium text-[var(--ink-primary)]">
+                            {rel.title}
+                          </span>
+                          <span className="text-xs text-[var(--ink-muted)] sm:text-right">
+                            {rel.intent}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* =================================================================
             SEQUENTIAL PREVIOUS / NEXT CASE STUDY NAV
