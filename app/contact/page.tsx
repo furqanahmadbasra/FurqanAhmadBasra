@@ -79,10 +79,10 @@ export default function ContactPage() {
           <div className="frame space-y-3">
             <p className="rail-label m-0">Direct Channel &amp; Inquiry Desk</p>
             <h1 className="heading-hero max-w-3xl m-0">
-              Let’s talk about applied AI, systems roles, or technical builds.
+              Get in touch
             </h1>
             <p className="prose-lead m-0">
-              Available for Applied AI, Edge AI, Systems Software, and Full-Stack Engineering opportunities as well as focused client engagements (Islamabad &amp; Remote).
+              I’m open to software engineering and applied AI roles, as well as freelance projects. I’m based in Islamabad and open to remote work.
             </p>
           </div>
         </section>
@@ -158,7 +158,7 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-2.5">
-                <h2 className="heading-title m-0">Where I add the most leverage</h2>
+                <h2 className="heading-title m-0">What I can help with</h2>
                 <ul className="m-0 pl-4 space-y-1.5 text-sm text-[var(--ink-secondary)]">
                   <li>
                     Offline Edge AI, distilled Small Language Models, and low-latency local inference.
@@ -186,7 +186,7 @@ export default function ContactPage() {
                 <div className="space-y-1">
                   <h2 className="heading-title m-0">Compose a structured inquiry</h2>
                   <p className="text-xs text-[var(--ink-muted)] m-0">
-                    Opens pre-filled in your mail client and generates a one-click copyable brief so nothing is ever lost.
+                    This prepares an email draft. You can also copy the message and send it yourself.
                   </p>
                 </div>
 
@@ -286,7 +286,7 @@ export default function ContactPage() {
 
                 <button type="submit" className="btn-primary">
                   <Send className="size-3.5" aria-hidden="true" />
-                  <span>Prepare &amp; launch email</span>
+                  <span>Open email draft</span>
                 </button>
 
                 {preparedBrief && (

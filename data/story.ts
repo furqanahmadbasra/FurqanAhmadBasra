@@ -1,25 +1,25 @@
 export const identityDisciplines = [
   {
     title: 'Edge AI & Small Language Models',
-    line: 'Compressing acoustic, speech, and language pipelines via teacher-student distillation, LoRA/QLoRA, and quantized runtimes so intelligence runs offline on constrained hardware.',
+    line: 'Exploring distillation and quantization for speech and language models on local hardware.',
     anchorProject: 'Edge-SLM & Offline Diagnostic AI',
     anchorSlug: 'ternary-diagnostic',
   },
   {
     title: 'Intent-Gated RAG & Agents',
-    line: 'Decoupling live streams from noisy LLM invocations using fast sequence intent gates, contrastive embeddings, cross-attention reranking, and human-approved state mutations.',
+    line: 'Using classifiers to decide when to search and rerankers to choose which passages to show.',
     anchorProject: 'Clutch.ai & Flowra',
     anchorSlug: 'clutch-ai',
   },
   {
     title: 'Distributed & Conflict-Free State',
-    line: 'Building multi-user spatial canvases and event-driven backends synchronized with Lamport logical clocks, Last-Writer-Wins CRDTs, Redis pub/sub, and PostgreSQL snapshots.',
+    line: 'Building shared editors and exploring how CRDTs reconcile changes after a disconnect.',
     anchorProject: 'DreamHome CRDT Canvas',
     anchorSlug: 'dreamhome',
   },
   {
     title: 'Compilers, Indexing & OS Internals',
-    line: 'Writing zero-STL C++ barrel search engines (<50ms over 50k+ docs), multi-pass Flex/Bison-to-LLVM IR compilers (1.62x speedup), and Hamming SEC-DED memory scrubbers.',
+    line: 'Building a C++ search index, a compiler for a subset of C, and a simulator for memory error correction.',
     anchorProject: 'Axion & Mini Compiler',
     anchorSlug: 'compiler',
   },
@@ -133,7 +133,7 @@ export const craftSignals = [
     role: 'Freelance AI, Web & Automation Engineer',
     place: 'Independent Client Delivery',
     time: 'Jan 2026 - Present',
-    line: 'Shipping retrieval-backed AI assistants, n8n workflow automations, ETL analytics dashboards, and accessible Next.js production platforms directly for commercial clients.',
+    line: 'Building document search tools, n8n workflows, dashboards, and websites for clients.',
   },
   {
     role: 'AI / ML Cybersecurity Intern',
@@ -145,6 +145,6 @@ export const craftSignals = [
     role: 'BS Computer Science (Final Year)',
     place: 'National University of Sciences and Technology (NUST)',
     time: '2023 - 2027',
-    line: 'CGPA 3.21 / 4.00. Focused on offline Edge AI, Small Language Model distillation, compiler construction, distributed systems, and high-speed information retrieval.',
+    line: 'Coursework in compilers and distributed systems, with research on smaller models for offline use.',
   },
 ];

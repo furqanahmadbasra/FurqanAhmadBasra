@@ -28,10 +28,10 @@ export default function LabPage() {
 
             <div className="space-y-5">
               <h1 className="heading-hero max-w-3xl m-0">
-                Test the systems directly by mutating inputs, flipping bits, and partitioning peers.
+                Small experiments from my projects.
               </h1>
               <p className="prose-lead m-0">
-                Inspired by design-engineering craft pages: every specimen below models an actual mechanism from my NUST systems, distributed computing, and Edge AI coursework and research.
+                Change one input and see what happens. These browser demos use sample data to explain the underlying ideas.
               </p>
 
               <nav
@@ -69,7 +69,7 @@ export default function LabPage() {
                 <span className="rail-label block">Specimen 01</span>
                 <h2 className="heading-title m-0">Edge-SLM &amp; Intent Gate</h2>
                 <p className="text-xs text-[var(--ink-secondary)] m-0 leading-relaxed">
-                  Demonstrates why gating live streams with a 6ms compact classifier saves compute before vector recall or offline distilled SLM inference.
+                  Try preset speech inputs and see when the example pipeline skips retrieval. The scores and timings are illustrative.
                 </p>
                 <Link
                   href="/work/clutch-ai"
@@ -122,7 +122,7 @@ export default function LabPage() {
                 <span className="rail-label block">Specimen 03</span>
                 <h2 className="heading-title m-0">64-Barrel Hash Router</h2>
                 <p className="text-xs text-[var(--ink-secondary)] m-0 leading-relaxed">
-                  Bit-exact FNV-1a barrel routing from Axion, showing how partitioning skips 90%+ of index memory on multi-term queries.
+                  See how FNV-1a routes search terms to buckets in a small model of Axion’s index.
                 </p>
                 <Link
                   href="/work/search-engine"
@@ -150,7 +150,7 @@ export default function LabPage() {
                 <span className="rail-label block">Specimen 04</span>
                 <h2 className="heading-title m-0">Lamport CRDT Convergence</h2>
                 <p className="text-xs text-[var(--ink-secondary)] m-0 leading-relaxed">
-                  Disconnect two spatial canvas peers, mutate overlapping fields offline, and verify lock-free convergence when the link heals.
+                  Disconnect two peers, edit the same field on both sides, then reconnect them and compare their state.
                 </p>
                 <Link
                   href="/work/dreamhome"

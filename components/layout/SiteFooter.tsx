@@ -40,10 +40,10 @@ export function SiteFooter() {
           <div className="lg:col-span-6 space-y-5">
             <p className="rail-label m-0">Collaboration &amp; Engineering Roles</p>
             <h2 className="heading-chapter max-w-lg m-0">
-              Need someone who can build both the model pipeline and the underlying systems?
+              Have a role or project in mind?
             </h2>
             <p className="prose-body m-0">
-              Open to Applied AI, Edge AI, Systems Software, and Full-Stack Engineering roles or select client architectures, remotely or in Islamabad.
+              I’m interested in software engineering and applied AI roles, and I’m open to hearing about freelance projects.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link href="/contact" className="btn-primary">

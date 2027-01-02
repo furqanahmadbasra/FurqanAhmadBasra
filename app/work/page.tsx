@@ -54,10 +54,10 @@ export default function WorkPage() {
             <div className="max-w-3xl space-y-3">
               <p className="rail-label m-0">Selected Work &amp; Domain Explorer</p>
               <h1 className="heading-hero m-0">
-                Systems organized by the engineering problem they solve.
+                Projects and case studies
               </h1>
               <p className="prose-lead m-0">
-                Filter across offline Edge AI and RAG retrieval, C/C++ compilers and memory systems, lock-free CRDT web platforms, and network defense pipelines.
+                Browse by area or search for a tool. Each case study explains what the project does and why it was built that way.
               </p>
             </div>
 

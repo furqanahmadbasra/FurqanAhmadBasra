@@ -50,11 +50,11 @@ export default function HomePage() {
                 </p>
 
                 <h1 className="heading-hero max-w-3xl m-0">
-                  Building from compilers and zero-STL C++ engines up to offline Edge AI.
+                  I build software for search, collaboration, and on-device AI.
                 </h1>
 
                 <p className="prose-lead m-0">
-                  Final-year Computer Science undergraduate at NUST Islamabad. I care equally about what happens inside memory barrels, IR optimization passes, and Lamport CRDTs as how compact Small Language Models and RAG pipelines behave in production.
+                  I study computer science at NUST in Islamabad. I’m interested in how software behaves when memory, compute, or connectivity is limited.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -70,26 +70,26 @@ export default function HomePage() {
                 <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-[var(--border-hairline)]">
                   <div>
                     <div className="font-mono-tech text-sm font-medium text-[var(--ink-primary)]">
-                      &lt; 50 ms
+                      C++ search
                     </div>
                     <div className="text-xs text-[var(--ink-muted)]">
-                      Zero-STL search over 50k+ docs
+                      Custom index and hash tables
                     </div>
                   </div>
                   <div>
                     <div className="font-mono-tech text-sm font-medium text-[var(--ink-primary)]">
-                      1.62x IR Speedup
+                      Compiler passes
                     </div>
                     <div className="text-xs text-[var(--ink-muted)]">
-                      5-pass C-to-LLVM compiler
+                      C subset to LLVM IR
                     </div>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
                     <div className="font-mono-tech text-sm font-medium text-[var(--ink-primary)]">
-                      Offline Edge SLMs
+                      On-device AI
                     </div>
                     <div className="text-xs text-[var(--ink-muted)]">
-                      Distilled models for local hardware
+                      Research on smaller models
                     </div>
                   </div>
                 </div>
@@ -109,9 +109,9 @@ export default function HomePage() {
           <div className="frame editorial-grid">
             <aside className="editorial-rail">
               <div className="editorial-rail-sticky space-y-2">
-                <span className="rail-label block">Engineering Thesis</span>
+                <span className="rail-label block">Technical interests</span>
                 <p className="text-xs text-[var(--ink-muted)] m-0 max-w-[22ch]">
-                  Why low-level systems discipline makes applied AI reliable.
+                  The problems I keep coming back to.
                 </p>
               </div>
             </aside>
@@ -119,10 +119,10 @@ export default function HomePage() {
             <div className="space-y-10">
               <div className="space-y-4 max-w-3xl">
                 <h2 className="heading-chapter m-0">
-                  Most AI prototypes fail at the systems boundary: slow retrieval, noisy corpora, or cloud-only latency.
+                  I’m interested in what happens under the hood.
                 </h2>
                 <p className="prose-body m-0">
-                  At NUST, I started by writing stack-only procedural C, open-addressed hash tables without the C++ Standard Template Library, Hamming parity memory scrubbers, and Flex/Bison-to-LLVM IR compilers. That foundation changed how I build modern AI and web products: measure memory, gate noisy inputs early, and make distributed state converge deterministically.
+                  Working on C and C++ projects made me pay closer attention to memory and how data moves through a program. I bring those questions to newer projects, from deciding which speech should trigger a search to keeping shared edits in sync.
                 </p>
               </div>
 
@@ -140,7 +140,7 @@ export default function HomePage() {
                       href={`/work/${item.anchorSlug}`}
                       className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors duration-150 w-fit"
                     >
-                      <span>Proof: {item.anchorProject}</span>
+                      <span>Project: {item.anchorProject}</span>
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </Link>
                   </div>
@@ -156,12 +156,12 @@ export default function HomePage() {
         <section className="section-block rule-bottom bg-[var(--bg-subtle)]">
           <div className="frame space-y-8">
             <div className="max-w-3xl space-y-3">
-              <span className="rail-label block">Executable Proofs</span>
+              <span className="rail-label block">Browser demos</span>
               <h2 className="heading-chapter m-0">
-                Inspect the algorithms directly instead of trusting static screenshots.
+                Try a few ideas from the projects.
               </h2>
               <p className="prose-body m-0">
-                Toggle compiler optimization passes, route terms across 64 FNV-1a hash barrels, simulate a WebSocket partition between two Lamport CRDT peers, or test a 6ms speech intent gate right here in the browser.
+                Switch compiler passes on and off, see where a search term lands, or disconnect two peers and then reconnect them. Each demo models one part of a larger project.
               </p>
             </div>
 
@@ -178,14 +178,14 @@ export default function HomePage() {
               <div className="space-y-2 max-w-2xl">
                 <h2 className="heading-chapter m-0">Selected engineering case studies</h2>
                 <p className="prose-body m-0">
-                  Six flagship builds spanning offline Edge AI, intent-gated speech retrieval, zero-STL C++ indexing, LLVM compilers, and lock-free collaborative state.
+                  Six projects in search, compilers, collaborative software, and applied AI.
                 </p>
               </div>
               <Link
                 href="/work"
                 className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--accent)] hover:underline shrink-0"
               >
-                <span>Filter all 23 systems</span>
+                <span>Browse all 23 projects</span>
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -239,7 +239,7 @@ export default function HomePage() {
                           href={`/work/${project.slug}`}
                           className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent)] transition-colors duration-150"
                         >
-                          <span>Read technical architecture</span>
+                          <span>Read case study</span>
                           <ArrowRight className="size-4" aria-hidden="true" />
                         </Link>
                       </div>
@@ -272,7 +272,7 @@ export default function HomePage() {
           <div className="frame editorial-grid">
             <aside className="editorial-rail">
               <div className="editorial-rail-sticky space-y-2">
-                <span className="rail-label block">Practice &amp; Trajectory</span>
+                <span className="rail-label block">Experience</span>
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-1 font-mono-tech text-xs text-[var(--accent)] hover:underline"
@@ -330,7 +330,7 @@ export default function HomePage() {
             <div className="max-w-2xl space-y-2">
               <h2 className="heading-chapter m-0">Technical stack mapped to shipped work</h2>
               <p className="prose-body m-0">
-                No arbitrary skill percentages: every tool below powers one or more documented systems in the archive.
+                Tools I’ve used and the projects where I used them.
               </p>
             </div>
 

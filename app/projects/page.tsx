@@ -39,10 +39,10 @@ export default function ProjectsArchivePage() {
             <div className="max-w-3xl space-y-3">
               <p className="rail-label m-0">Master Engineering Index</p>
               <h1 className="heading-hero m-0">
-                Twenty-three builds across four years of systems and AI work.
+                Project archive
               </h1>
               <p className="prose-lead m-0">
-                Every entry opens a complete architectural specification covering problem context, pipeline stages, and technical tradeoffs.
+                Browse coursework, research, and independent projects. Search by title, year, or technology.
               </p>
             </div>
 

@@ -72,13 +72,13 @@ export function LanyardCardClient() {
     <div
       ref={host}
       aria-label="Interactive 3D NUST CS identity pass"
-      className="surface-panel relative h-[390px] sm:h-[440px] w-full select-none overflow-hidden bg-[var(--bg-subtle)]"
+      className="lanyard-panel relative h-[420px] w-full min-w-0 select-none overflow-hidden sm:h-[500px] xl:h-[545px]"
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 backdrop-blur-sm px-4 py-2.5 font-mono-tech text-[11px]">
-        <span className="text-[var(--ink-secondary)]">NUST Islamabad · BS CS</span>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between lanyard-panel-bar min-h-12 gap-2 border-b px-3 py-2 font-mono-tech text-[11px] sm:px-4 sm:text-xs">
+        <span className="text-[var(--ink-secondary)]">[ NUST Islamabad · BS CS ]</span>
         <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)]">
           <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-          <span>Physics Badge</span>
+          <span>3D Physics Pass</span>
         </span>
       </div>
 
@@ -116,14 +116,14 @@ export function LanyardCardClient() {
       )}
 
       {initialized && (
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 backdrop-blur-sm px-3 py-2 font-mono-tech text-[11px]">
-          <span className="text-[var(--ink-muted)]">Drag card to swing</span>
+        <div className="pointer-events-none absolute lanyard-panel-bar inset-x-3 bottom-3 z-10 flex items-center justify-between gap-2 rounded-lg border px-3 py-2 font-mono-tech text-[11px] sm:text-xs">
+          <span className="text-[var(--ink-muted)]">Drag the pass to swing it</span>
           <button
             type="button"
             onClick={() => setNudge((value) => value + 1)}
-            className="pointer-events-auto rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] transition-colors duration-150"
+            className="pointer-events-auto shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] transition-colors duration-150"
           >
-            Impulse
+            [ Swing ]
           </button>
         </div>
       )}

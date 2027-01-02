@@ -46,17 +46,17 @@ const CURRENT_RESEARCH_BENCH = [
   {
     topic: 'Offline Edge AI & Small Language Models (SLMs)',
     detail:
-      'Compressing high-capacity diagnostic and language teachers into low-bitwidth student runtimes capable of deterministic local execution without cloud GPUs.',
+      'I’m exploring distillation and quantization to see what smaller models can do on a local CPU.',
   },
   {
     topic: 'Parameter-Efficient Post-Training (LoRA / QLoRA)',
     detail:
-      'Adapting compact open-weight models for domain-specific retrieval synthesis, structured tool invocation, and local fallback execution.',
+      'I’m interested in using LoRA and QLoRA to adapt small models for retrieval and tool use.',
   },
   {
     topic: 'Deterministic Guardrails Around Probabilistic Systems',
     detail:
-      'Combining fast sequence classifiers, locality-sensitive hashing deduplication, and human-in-the-loop state commits so AI workflows behave predictably.',
+      'I want to keep testing when simple classifiers, better source data, and human review improve a model workflow.',
   },
 ];
 
@@ -74,23 +74,23 @@ export default function AboutPage() {
             <div className="lg:col-span-8 space-y-5">
               <p className="rail-label m-0">Biography &amp; Trajectory</p>
               <h1 className="heading-hero max-w-3xl m-0">
-                I learn how systems work by building the layer underneath them first.
+                How I got into systems and applied AI.
               </h1>
               <div className="space-y-4 prose-body">
                 <p className="m-0">
-                  I am Furqan Ahmad Basra, a final-year Computer Science student at the National University of Sciences and Technology (NUST) in Islamabad, Pakistan, and an independent AI and full-stack software engineer.
+                  I’m Furqan Ahmad Basra, a computer science student at NUST in Islamabad. I also take on freelance web, automation, and applied AI projects.
                 </p>
                 <p className="m-0">
-                  Over the past four years, my work has moved deliberately across two tracks that usually live in separate silos. On one side, I enjoy low-level mechanics: writing a 64-barrel C++ search engine without STL containers, lowering C-like grammars through five Three-Address Code optimization passes into Clang LLVM IR, and simulating Hamming SEC-DED patrol scrubbing against memory bit flips.
+                  I started with C and C++, including a search index and a compiler for a subset of C. More recently I’ve worked on speech retrieval and a shared room planner that reconciles edits after a disconnect.
                 </p>
                 <p className="m-0">
-                  On the other side, I ship applied intelligence and distributed web products: intent-gated speech RAG assistants, Lamport-clock CRDT collaborative canvases, behavioral network anomaly detectors built at NSTP, and ongoing research into offline Edge AI and distilled Small Language Models.
+                  I’d like to keep working on software infrastructure and applied machine learning. In particular, I want to explore how smaller models can run on ordinary hardware and how to measure the tradeoffs in speed, memory, and quality.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link href="/work" className="btn-primary">
-                  <span>Inspect 23 shipped systems</span>
+                  <span>Browse my projects</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
                 <Link href="/contact" className="btn-secondary">
@@ -162,7 +162,7 @@ export default function AboutPage() {
               <div className="editorial-rail-sticky space-y-1.5">
                 <span className="rail-label block">Experience &amp; Education</span>
                 <p className="text-xs text-[var(--ink-muted)] m-0">
-                  Production delivery, cybersecurity R&amp;D, and academic rigor.
+                  Freelance work, internship, and university.
                 </p>
               </div>
             </aside>

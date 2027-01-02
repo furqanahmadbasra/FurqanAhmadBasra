@@ -30,9 +30,9 @@ export const projects: Project[] = [
     slug: 'ternary-diagnostic',
     title: 'Edge-SLM & Offline Diagnostic AI',
     year: '2026',
-    intent: 'Offline multimodal edge inference and distilled compact models built for zero-connectivity hardware.',
+    intent: 'Research on running smaller models offline.',
     summary:
-      'Ongoing final-year research focused on compressing high-capacity diagnostic and Small Language Model pipelines through teacher-student distillation and aggressive low-bitwidth quantization so clinical and local decision support runs completely offline on budget laptops.',
+      'I’m exploring how distillation and quantization affect memory use and model quality on ordinary laptops.',
     purpose:
       'Removing cloud dependencies, recurring API cost, and connectivity bottlenecks for rural and edge environments.',
     decisions: [
@@ -58,9 +58,9 @@ export const projects: Project[] = [
     slug: 'clutch-ai',
     title: 'Clutch.ai',
     year: '2026',
-    intent: 'Intent-gated real-time speech RAG assistant pairing INT8 Whisper transcription with cross-attention reranking.',
+    intent: 'A speech assistant that searches documents when it detects a question.',
     summary:
-      'Continuous meeting assistants fail when every casual sentence triggers an expensive LLM lookup. Clutch.ai decouples live Faster-Whisper transcription from vector search using a fast BiLSTM-Attention intent gate, triplet-loss tuned embeddings, and a cross-attention reranker.',
+      'Faster-Whisper transcribes speech. A BiLSTM classifier decides whether to search, and a reranker sorts the retrieved passages.',
     purpose:
       'Filtering non-question conversational noise in milliseconds before executing retrieval and local QLoRA fallback generation.',
     decisions: [
@@ -86,9 +86,9 @@ export const projects: Project[] = [
     slug: 'search-engine',
     title: 'Axion Zero-STL Search Engine',
     year: '2024',
-    intent: 'C++ search engine written from scratch without STL containers, indexing 50,000+ documents with sub-50ms query latency.',
+    intent: 'A C++ search engine with a custom inverted index.',
     summary:
-      'Built every data structure manually in C++ without std::unordered_map or std::vector for core indexing. Uses custom open-addressed hash lexicons, forward document registries, and 64 barrel-partitioned inverted and positional indexes exposed over a C++ Crow HTTP server.',
+      'I built the core index without standard library containers. It uses open-addressed hash tables, 64 index partitions, and word positions for phrase searches.',
     purpose:
       'Controlling heap allocation, cache locality, and barrel partition traversal directly in memory for multi-term and phrase queries.',
     decisions: [
@@ -114,9 +114,9 @@ export const projects: Project[] = [
     slug: 'compiler',
     title: 'Mini Compiler & LLVM IR Optimizer',
     year: '2026',
-    intent: 'Multi-pass C-subset compiler spanning Flex/Bison LL(1) parsing, semantic scope checking, TAC optimization, and LLVM IR.',
+    intent: 'A compiler for a subset of C that emits LLVM IR.',
     summary:
-      'Implements a complete language lowering toolchain from raw source files to executable bytecode and Clang LLVM IR. Features three Bison grammar frontends, FIRST/FOLLOW and LL(1) table computation, scoped symbol tables, and five composable IR optimization passes.',
+      'The project covers parsing, scope checks, and five optimization passes over three-address code.',
     purpose:
       'Eliminating redundant instructions, loop-invariant expressions, and unreachable branches across fixed-point IR passes (1.62x speedup).',
     decisions: [
@@ -142,9 +142,9 @@ export const projects: Project[] = [
     slug: 'dreamhome',
     title: 'DreamHome CRDT Canvas',
     year: '2026',
-    intent: 'Lock-free multi-user 2D spatial architecture canvas synchronized via Lamport logical clocks and LWW CRDTs.',
+    intent: 'A shared room planner that can reconcile offline edits.',
     summary:
-      'Pessimistic object locks ruin collaborative design tools as soon as latency spikes. DreamHome lets multiple users manipulate shared 2D room layouts concurrently on a Konva.js canvas, resolving out-of-order edits deterministically with Lamport timestamps and Last-Writer-Wins CRDT registers.',
+      'The editor uses Lamport timestamps and last-writer-wins registers to resolve competing updates when peers reconnect.',
     purpose:
       'Guaranteeing eventual state convergence across concurrent or temporarily offline peers with Redis pub/sub and replicated PostgreSQL snapshots.',
     decisions: [
@@ -170,9 +170,9 @@ export const projects: Project[] = [
     slug: 'flowra',
     title: 'Flowra Agentic Orchestrator',
     year: '2026',
-    intent: 'Event-driven engineering workflow agent correlating GitHub commit activity against Slack, Discord, and Jira state.',
+    intent: 'A tool that compares project updates across GitHub, chat, and Jira.',
     summary:
-      'Built across three structured Agile sprints (40 issues, 97 subtasks completed) to bridge the gap between chat standup claims and actual version-control evidence. Ingests webhooks across developer tools, flags status discrepancies, and gates Jira ticket updates behind human approval.',
+      'It collects events from those tools, flags inconsistent status updates, and asks for approval before changing a Jira issue.',
     purpose:
       'Grounding automated project-management mutations in verifiable commit and pull-request telemetry rather than unverified LLM guesses.',
     decisions: [
@@ -197,9 +197,9 @@ export const projects: Project[] = [
     slug: 'document-intelligence',
     title: 'MapReduce Document Intelligence',
     year: '2026',
-    intent: 'Distributed Hadoop MapReduce deduplication and passage-cited hybrid RAG over 50,000+ documents.',
+    intent: 'A document search pipeline with answers that cite source passages.',
     summary:
-      'Large institutional corpora contain heavy near-duplicate noise that poisons vector search. This pipeline runs distributed shingling and MinHash/SimHash Locality-Sensitive Hashing (LSH) in Hadoop MapReduce before indexing clean passages with TF-IDF, PageRank, and inline citation synthesis.',
+      'The pipeline uses Hadoop MapReduce to find near-duplicate documents before indexing them for retrieval.',
     purpose:
       'Pruning near-duplicate corpus noise at scale while sustaining sub-50ms ranked passage lookup and cited answers.',
     decisions: [
@@ -224,9 +224,9 @@ export const projects: Project[] = [
     slug: 'ai-email-reply',
     title: 'IntelliMail Workflow Engine',
     year: '2025',
-    intent: 'Automated email triage and vector thread-memory assistant that cut average response time by 40%.',
+    intent: 'An assistant for sorting email and drafting replies.',
     summary:
-      'Combines n8n webhook automation, Pinecone thread-history retrieval, and LangChain intent routing inside a React/Node review workspace so multi-turn correspondence retains historical context while preserving human editorial control.',
+      'The workflow retrieves earlier messages in a thread to give reply drafts context.',
     purpose:
       'Eliminating repetitive context-hunting across long email threads while keeping humans in control of outbound replies.',
     decisions: [
@@ -251,9 +251,9 @@ export const projects: Project[] = [
     slug: 'ecc-simulator',
     title: 'Hamming ECC Memory Scrubber',
     year: '2025',
-    intent: 'OS memory reliability simulator modeling Hamming SEC-DED parity codes and patrol scrubbing under 40% fault rates.',
+    intent: 'A simulator for detecting and correcting memory errors.',
     summary:
-      'Models how operating-system memory controllers protect physical RAM against cosmic-ray and hardware bit flips. Pairs Single-Error-Correcting, Double-Error-Detecting (SEC-DED) Hamming codes with periodic background patrol scrubbing in a PySide6 telemetry console.',
+      'It models Hamming SEC-DED and shows what happens when one or two bits are flipped.',
     purpose:
       'Repairing latent single-bit upsets proactively (<1% CPU overhead) before a second bit flip causes unrecoverable kernel panic.',
     decisions: [
@@ -279,9 +279,9 @@ export const projects: Project[] = [
     slug: 'ai-firewall',
     title: 'Adaptive AI Firewall',
     year: '2025',
-    intent: 'Hybrid Linux network defense pipeline pairing deterministic packet rules with ML anomaly classifiers at NSTP.',
+    intent: 'An internship project on network traffic classification.',
     summary:
-      'Built during my AI/ML cybersecurity internship at NUST National Science & Technology Park (Agritech Cybersecurity Zone). Cleaned raw network traffic logs in Linux/Python, benchmarked anomaly and web-attack classifiers, and wired live inference behind deterministic firewall rules.',
+      'I worked with network captures and evaluated machine learning alongside existing Linux firewall rules.',
     purpose:
       'Catching obfuscated web attacks and traffic anomalies that evade static signature rules while logging actionable telemetry.',
     decisions: [
@@ -306,9 +306,9 @@ export const projects: Project[] = [
     slug: 'crop-yield',
     title: 'Agronomic Yield Forecaster',
     year: '2025',
-    intent: 'Multi-source agro-climatic regression merging USDA harvests, weather, and SSURGO soil profiles (R2 = 0.986).',
+    intent: 'A crop yield prediction project using weather, soil, and harvest data.',
     summary:
-      'Joined county-level USDA yield archives with climate summaries and SSURGO soil properties, engineered domain features (growing degree days, moisture stress, soil quality score), benchmarked 15+ models, and served top ensemble predictions via FastAPI and React.',
+      'The project joins datasets from different sources and compares regression results.',
     purpose:
       'Translating heterogeneous soil and meteorological variables into calibrated county-level harvest forecasts.',
     decisions: [
@@ -333,9 +333,9 @@ export const projects: Project[] = [
     slug: 'fifa-analytics',
     title: '10M-Row Recruitment Analytics',
     year: '2025',
-    intent: 'Data engineering pipeline normalizing 10M+ raw scouting records into an unsupervised tactical clustering platform.',
+    intent: 'A data pipeline for exploring football scouting records.',
     summary:
-      'Cleaned and deduplicated a 10M+ record, 110-column longitudinal FIFA dataset down to a canonical 160,515 x 117 analytical warehouse, applying unsupervised clustering and Plotly Dash visual filtering to uncover undervalued player archetypes.',
+      'The pipeline cleans player records and groups similar playing profiles for a dashboard.',
     purpose:
       'Eliminating longitudinal snapshot leakage and schema drift prior to statistical scouting and cluster analysis.',
     decisions: [
@@ -359,9 +359,9 @@ export const projects: Project[] = [
     slug: 'disease-prediction',
     title: 'Bayesian Diagnostic Network',
     year: '2024',
-    intent: 'Probabilistic graphical model performing belief propagation across 25+ symptoms and 10+ clinical conditions.',
+    intent: 'A coursework model for reasoning with partial symptom data.',
     summary:
-      'Models uncertainty explicitly using a directed Bayesian Network with learned conditional probability tables, updating posterior differential rankings dynamically as partial symptom evidence is observed.',
+      'A Bayesian network updates probabilities as new observations are entered.',
     purpose:
       'Providing calibrated probability distributions under incomplete clinical observations instead of brittle binary rules.',
     decisions: [
@@ -385,9 +385,9 @@ export const projects: Project[] = [
     slug: 'eventify',
     title: 'Eventify Geospatial Platform',
     year: '2025',
-    intent: 'MERN and Leaflet geospatial event discovery platform with role-gated founder, advisor, and investor workspaces.',
+    intent: 'A map-based event browser with registration and waitlists.',
     summary:
-      'Combines interactive Leaflet map viewport filtering with atomic registration waitlists and role-based venture networking dashboards across founders, advisors, and investors.',
+      'The app uses Leaflet to filter by location and separates access for founders, advisors, and investors.',
     purpose:
       'Unifying geographic event discovery, capacity concurrency, and structured ecosystem introductions.',
     decisions: [
@@ -411,9 +411,9 @@ export const projects: Project[] = [
     slug: 'mobile-cover-store',
     title: 'Custom Cover Design Studio',
     year: '2025',
-    intent: 'Browser-based hardware-mask customization canvas backed by Prisma and PostgreSQL order fulfillment.',
+    intent: 'A browser editor for designing custom phone covers.',
     summary:
-      'Pairs a live client-side layer/transform customization studio (camera cutout masks, image scaling, typography) with normalized PostgreSQL/Prisma schemas tracking print serialization through dispatch.',
+      'The editor saves artwork positions and device cutouts with each order so the design can be reproduced for printing.',
     purpose:
       'Preserving exact spatial transform coordinates from the customer browser canvas to fulfillment production.',
     decisions: [
@@ -437,9 +437,9 @@ export const projects: Project[] = [
     slug: 'iot-dashboard',
     title: 'MQTT Telemetry Fleet Console',
     year: '2025',
-    intent: 'Asynchronous MQTT pub/sub sensor ingestion pipeline with inline threshold alerting and live React streams.',
+    intent: 'A dashboard that receives sensor updates over MQTT.',
     summary:
-      'Replaces wasteful HTTP sensor polling with a persistent MQTT broker ingestion service in Node.js, evaluating excursion rules inline before persisting time-series documents and pushing live UI updates.',
+      'A Node.js service stores readings, checks thresholds, and sends updates to the React interface.',
     purpose:
       'Sustaining low-overhead IoT fleet observability and sub-second threshold alerts.',
     decisions: [
@@ -463,9 +463,9 @@ export const projects: Project[] = [
     slug: 'gmail-chat',
     title: 'Realtime Flutter Messenger',
     year: '2025',
-    intent: 'Cross-platform Flutter messaging app combining Google OAuth, Firestore streams, and on-device chat indexing.',
+    intent: 'A Flutter messaging app with local conversation search.',
     summary:
-      'Delivers synchronized real-time mobile messaging backed by Firebase Auth, Firestore live listeners, FCM background push delivery, and an on-device local index for instant conversation search.',
+      'Firebase handles sign-in and message sync. A local index makes past messages searchable on the device.',
     purpose:
       'Pairing cloud-synchronized chat presence with zero-latency local message history lookup.',
     decisions: [
@@ -489,9 +489,9 @@ export const projects: Project[] = [
     slug: 'computer-vision-suite',
     title: 'OpenCV & YOLO Vision Suite',
     year: '2025',
-    intent: 'Reproducible OpenCV spatial conditioning pipelines and real-time YOLO object localization workflows.',
+    intent: 'Experiments in image preprocessing and object detection.',
     summary:
-      'Standardizes frame normalization, denoising, augmentation hygiene, and real-time YOLO bounding-box evaluation across medical and live-camera detection experiments.',
+      'I used OpenCV to standardize inputs and YOLO to test detection on images and live video.',
     purpose:
       'Eliminating preprocessing drift between offline training datasets and live inference streams.',
     decisions: [
@@ -515,9 +515,9 @@ export const projects: Project[] = [
     slug: 'laptop-store-management',
     title: 'Spring Boot Commerce ERP',
     year: '2024',
-    intent: 'Layered Java Spring Boot and MySQL retail ERP enforcing ACID inventory transactions and executive reporting.',
+    intent: 'A retail inventory and ordering app built with Spring Boot and MySQL.',
     summary:
-      'Implements controller-service-repository separation in Java Spring Boot over normalized MySQL tables, guaranteeing concurrent checkout stock integrity alongside server-rendered catalog filtering.',
+      'Order creation and stock deductions run in one transaction to keep inventory consistent.',
     purpose:
       'Preventing inventory oversell and race conditions through relational ACID transaction boundaries.',
     decisions: [
@@ -541,9 +541,9 @@ export const projects: Project[] = [
     slug: 'information-security-risk-assessment',
     title: 'Enterprise Security Risk Matrix',
     year: '2024',
-    intent: 'Quantitative asset-threat-vulnerability audit and prioritized defense-in-depth control architecture.',
+    intent: 'A structured assessment of information security risks.',
     summary:
-      'Conducted a structured enterprise security assessment mapping critical data assets, trust boundaries, exposure vectors, and likelihood-impact scores into a prioritized mitigation roadmap.',
+      'The assessment maps assets and threats, ranks risks by likelihood and impact, and proposes controls.',
     purpose:
       'Converting raw technical vulnerabilities into an auditable, risk-ranked engineering remediation plan.',
     decisions: [
@@ -567,9 +567,9 @@ export const projects: Project[] = [
     slug: 'client-website-development',
     title: 'Production Client Web & CMS',
     year: '2026',
-    intent: 'Responsive commercial Next.js web platforms paired with schema-guarded CMS editing and hardened lead pipelines.',
+    intent: 'Client websites with editable content and contact forms.',
     summary:
-      'Delivered tailored production web presences for freelance clients, focusing on fast Core Web Vitals, accessible cross-device layouts, spam-protected inquiry flows, and non-technical content autonomy.',
+      'I used Next.js and a CMS so clients could update content within the site’s layout.',
     purpose:
       'Allowing commercial teams to publish structured updates safely without breaking typography or layout rhythm.',
     decisions: [
@@ -593,9 +593,9 @@ export const projects: Project[] = [
     slug: 'smart-door-monitoring',
     title: 'Access State-Machine Simulator',
     year: '2025',
-    intent: 'Deterministic finite-state machine and synthetic event harness for smart-lock telemetry monitoring.',
+    intent: 'A simulator for door and lock events.',
     summary:
-      'Models physical door, bolt, tamper, and battery-decay transitions inside a deterministic TypeScript finite-state machine so security monitoring interfaces can be stress-tested prior to hardware binding.',
+      'A TypeScript state machine models door position, bolt state, tamper alerts, and battery level.',
     purpose:
       'Verifying illegal state rejection and alert clarity across edge-case hardware event sequences.',
     decisions: [
@@ -618,9 +618,9 @@ export const projects: Project[] = [
     slug: 'tic-tac-toe',
     title: 'Zero-Heap C & Minimax Engine',
     year: '2023',
-    intent: 'Stack-only procedural C game loop driving an unbeatable Minimax search tree at 60fps in Raylib.',
+    intent: 'A tic-tac-toe game in C with a Minimax opponent.',
     summary:
-      'My first Semester 1 systems project in C: zero dynamic heap allocations, deterministic 60fps native window rendering via Raylib, and a recursive Minimax game-tree solver.',
+      'I used fixed-size arrays for the board and kept move selection separate from the Raylib drawing loop.',
     purpose:
       'Mastering stack memory discipline, native frame loops, and recursive adversarial search in raw C.',
     decisions: [

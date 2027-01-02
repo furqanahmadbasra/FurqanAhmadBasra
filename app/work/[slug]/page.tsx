@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const track = categoryLabels[project.category];
   return {
     title: `${project.title} - ${track}`,
-    description: `${project.intent} ${project.purpose} Engineered by Furqan Ahmad Basra.`,
+    description: `${project.intent} ${project.purpose}`,
     keywords: [
       project.title,
       track,
@@ -171,7 +171,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
                 <div className="surface-subtle p-5 space-y-1.5">
                   <div className="font-mono-tech text-[11px] text-[var(--accent)]">
-                    PRIMARY ENGINEERING OBJECTIVE
+                    PROJECT GOAL
                   </div>
                   <p className="text-sm sm:text-[15px] text-[var(--ink-primary)] leading-relaxed m-0">
                     {project.purpose}
@@ -189,7 +189,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   </h2>
                   <p className="prose-body text-sm m-0">
                     {project.proofKind
-                      ? 'Step through the core mechanism live in your browser to inspect how state and data transform.'
+                      ? 'Try a simplified example in the browser. The demo illustrates one mechanism from the project.'
                       : 'End-to-end dataflow across ingestion, processing, and output boundaries.'}
                   </p>
                 </div>

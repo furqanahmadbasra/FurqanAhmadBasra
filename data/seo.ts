@@ -37,22 +37,22 @@ export const AEO_FAQS = [
   {
     question: 'Who is Furqan Ahmad Basra (Furqan Basra)?',
     answer:
-      'Furqan Ahmad Basra (also known as Furqan Basra or Furqan Ahmad) is an AI Developer, Applied Machine Learning Engineer, and Systems Software Engineer at NUST Islamabad. He builds offline Edge AI and Small Language Models (SLMs), intent-gated Retrieval-Augmented Generation (RAG) engines, distributed CRDT collaborative web applications, and C/C++ compiler and indexing systems.',
+      'I’m a computer science student at NUST in Islamabad. My projects include C++ search, compilers, and applied machine learning.',
   },
   {
     question: 'What kind of AI and software systems does Furqan build?',
     answer:
-      'Furqan engineers systems spanning both low-level internals and production AI: distilled offline Edge AI pipelines, real-time speech RAG assistants (Clutch.ai), MapReduce corpus deduplication (Document Intelligence), agentic workflow orchestrators (Flowra, IntelliMail), Lamport-clock CRDT collaborative canvases (DreamHome), zero-STL C++ search engines (Axion), and C/Flex/Bison-to-LLVM IR optimizing compilers.',
+      'I’ve worked on a C++ search engine, a shared editor that syncs offline changes, and a speech assistant that searches documents when it detects a question.',
   },
   {
     question: 'What is Furqan Ahmad Basra’s core technical stack?',
     answer:
-      'His primary stack includes Python, PyTorch, C, C++, TypeScript, Next.js, React, FastAPI, Node.js, PostgreSQL, Redis, Pinecone, ChromaDB, Docker, n8n, OpenCV, and Clang/LLVM IR.',
+      'I use C and C++ for systems projects, Python and PyTorch for machine learning, and TypeScript for web applications.',
   },
   {
     question: 'How can companies or clients hire Furqan Ahmad Basra?',
     answer:
-      'Furqan is open to Applied AI, Edge AI, Systems Software, and Full-Stack Engineering roles as well as custom RAG, AI automation, and web architecture engagements remotely or in Islamabad. Contact him directly at furqanacc5785@gmail.com or via furqanahmadbasra.vercel.app/contact.',
+      'I’m open to software engineering and applied AI roles, as well as freelance projects. Use the contact page to reach me.',
   },
 ];
 
